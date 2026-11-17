@@ -22,6 +22,8 @@ include:
       - "/includes/include.drupalci.workflows.yml"
 
 variables:
+  # PHP 8.5 for the drupalci job images (the template default is PHP 8.3).
+  _TARGET_PHP: "8.5"
   # This branch targets Drupal core 11.4; the static jobs validate against it.
   # 11.4.9 rather than 11.4.0: Twig 3.30 makes every page a fatal TypeError on
   # core below 11.4.8 (fixed in core #3625969).
