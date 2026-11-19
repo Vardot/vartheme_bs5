@@ -25,7 +25,9 @@
           } %}
         {% endif %}
       {% else %}
+        {% if item.url %}
         {{ link(item.title, item.url, { 'class': nav_link_classes }) }}
+        {% endif %}
       {% endif %}
     </li>
   {% endfor %}
