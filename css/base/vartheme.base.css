@@ -16,7 +16,7 @@ em.placeholder {
   margin: 0 0.3em;
   content: "";
   vertical-align: super;
-  background-image: url("..//[object%20Module]");
+  background-image: url(../../images/required.svg);
   background-repeat: no-repeat;
   background-size: calc(calc(1.5em + 0.75rem + calc(var(--bs-border-width) * 2)) * 0.1666666667) calc(calc(1.5em + 0.75rem + calc(var(--bs-border-width) * 2)) * 0.1666666667);
 }

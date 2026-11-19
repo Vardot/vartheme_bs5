@@ -43,20 +43,6 @@ module.exports = {
   module: {
     rules: [
       {
-        test: /\.(png|jpe?g|gif|svg)$/,
-        exclude: /sprite\.svg$/,
-        type: 'javascript/auto',
-        use: [
-          {
-            loader: 'file-loader',
-            options: {
-              name: '[path][name].[ext]', //?[contenthash]
-              outputPath: '../../',
-            },
-          },
-        ],
-      },
-      {
         test: /\.(css|scss)$/,
         use: [
           {
@@ -68,14 +54,12 @@ module.exports = {
               sourceMap: isDev,
               importLoaders: 2,
               url: {
-                filter: (url) => {
-                  // Don't handle sprite svg
-                  if (url.includes('sprite.svg')) {
-                    return false;
-                  }
-
-                  return true;
-                },
+                // Keep file url()s as written: the paths in scss/ are already
+                // relative to the compiled css/ files, and the images ship in
+                // the theme's images/ folder. Handing them to webpack compiled
+                // url(../../images/required.svg) to [object Module]. Only
+                // inline data: URIs are still processed.
+                filter: (url) => url.startsWith('data:'),
               },
             },
           },
