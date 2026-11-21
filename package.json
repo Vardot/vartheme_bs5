@@ -19,7 +19,7 @@
     "lint:css": "stylelint \"**/*.css\"",
     "lint:yaml": "node ./node_modules/eslint/bin/eslint.js --ext .yml .",
     "spellcheck": "cspell lint .",
-    "test": "cucumber-js --config cucumber.js"
+    "test": "node ./node_modules/@cucumber/cucumber/bin/cucumber.js --config cucumber.js"
   },
   "license": "GPL-2.0-or-later",
   "keywords": [
@@ -38,11 +38,9 @@
     "@babel/core": "^7.26.0",
     "@babel/eslint-parser": "^7.0.0",
     "@babel/preset-env": "^7.26.0",
-    "@cucumber/cucumber": "^12.0.0",
-    "@cucumber/pretty-formatter": "^1.0.1",
     "@fortawesome/fontawesome-free": "^5.0.0",
     "@popperjs/core": "^2.0.0",
-    "@vardot/varbase-e2e": "^2.0.0",
+    "@vardot/varbase-e2e": "^2.0.8",
     "autoprefixer": "^10.4.20",
     "babel-loader": "^9.2.1",
     "bootstrap": "^5.3.9",
@@ -76,7 +74,6 @@
     "loadjs": "^4.2.0",
     "mini-css-extract-plugin": "^2.9.2",
     "normalize.css": "^8.0.0",
-    "playwright": "^1.60.0",
     "postcss": "^8.4.49",
     "postcss-cli": "^11.0.0",
     "postcss-discard-comments": "^7.0.5",
@@ -106,7 +103,6 @@
     "tabbable": "^6.0.0",
     "terser": "^5.37.0",
     "terser-webpack-plugin": "^5.3.11",
-    "tsx": "^4.22.1",
     "underscore": "^1.13.7",
     "url-loader": "^4.1.1",
     "webpack": "^5.97.1",
@@ -115,11 +111,6 @@
     "webpack-merge": "^6.0.1",
     "webpack-notifier": "^1.15.0",
     "webpack-remove-empty-scripts": "^1.0.4"
-  },
-  "resolutions": {
-    "@cucumber/cucumber": "^12.0.0",
-    "@cucumber/pretty-formatter": "^1.0.1",
-    "playwright": "1.60.0"
   },
   "browserslist": [
     "last 2 Chrome major versions",
