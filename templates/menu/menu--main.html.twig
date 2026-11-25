@@ -8,6 +8,11 @@
  * the toggler/collapse via CSS so the same template works in both regions.
  */
 #}
+{# Menu items arrive keyed by plugin id; nav-menu wants a list. #}
+{% set menu_items = [] %}
+{% for item in items %}
+  {% set menu_items = menu_items|merge([item]) %}
+{% endfor %}
 {% set collapse_id = 'main-menu-collapse-' ~ random(99999) %}
 <nav class="navbar navbar-expand-lg w-100 p-0">
   <button class="navbar-toggler ms-auto" type="button"
@@ -20,6 +25,7 @@
   </button>
   <div id="{{ collapse_id }}" class="collapse navbar-collapse">
     {% include 'vartheme_bs5:nav-menu' with {
+      items: menu_items,
       nav_menu_utility_classes: [
         'navbar-nav',
       ],
