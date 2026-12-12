@@ -15,6 +15,9 @@ regions:
   footer: Footer
 libraries:
   - vartheme_bs5/framework
+libraries-extend:
+  better_exposed_filters/auto_submit:
+    - vartheme_bs5/better-exposed-filters-auto-submit
 
 ckeditor_stylesheets: false
 ckeditor5-stylesheets:

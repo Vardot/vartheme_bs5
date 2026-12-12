@@ -267,3 +267,6 @@ accordion-scripts:
   js:
     components/molecules/accordion-container/accordion-container.js: {}
 
+better-exposed-filters-auto-submit:
+  dependencies:
+    - core/jquery
