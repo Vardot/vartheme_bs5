@@ -1,11 +1,14 @@
 [![Varbase](https://raw.githubusercontent.com/Vardot/varbase/11.0.x/images/varbase-logo.png)](https://www.drupal.org/project/varbase)
 
 # Vartheme BS5
-[![pipeline status](https://git.drupalcode.org/project/vartheme_bs5/badges/5.0.x/pipeline.svg)](https://git.drupalcode.org/project/vartheme_bs5/-/pipelines)
+[![pipeline status](https://git.drupalcode.org/project/vartheme_bs5/badges/5.1.x/pipeline.svg)](https://git.drupalcode.org/project/vartheme_bs5/-/pipelines)
 [![Vartheme BS5](https://img.shields.io/badge/Vartheme%20BS5-5.0.0-0d6efc?labelColor=001d38&style=flat-square)](https://git.drupalcode.org/project/vartheme_bs5/-/pipelines?ref=5.0.0)
 [![Automated Functional Testing](https://git.drupalcode.org/project/varbase_project/badges/11.0.x/pipeline.svg)](https://git.drupalcode.org/project/varbase_project/-/pipelines)
 
 A Starterkit theme for Varbase websites.
+
+**The 5.1.x line is for Drupal 12 only.** A Drupal 11 site moves to the `5.0.x` line
+(Drupal `^11.4 || ^12`) first, updates core to Drupal 12, then moves to `5.1.x`.
 
 A new generation of theming based on **Bootstrap 5**, **Single Directory Components (SDC)** with **Drupal**, and **UI Patterns** `~2.0`.
 
@@ -13,7 +16,7 @@ A new generation of theming based on **Bootstrap 5**, **Single Directory Compone
 # Installation
 Require the theme in a Drupal
 ```
-composer require 'drupal/vartheme_bs5:~5.0.0'
+composer require 'drupal/vartheme_bs5:5.1.x-dev'
 ```
 
 ## Content Security Policy

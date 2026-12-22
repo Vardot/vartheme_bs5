@@ -16,8 +16,8 @@
     "source": "http://cgit.drupalcode.org/vartheme_bs5"
   },
   "require": {
-    "drupal/core": "^11.4 || ^12.0",
+    "drupal/core": "^12",
     "drupal/canvas": "^1.14",
-    "drupal/cva": "^1"
+    "drupal/cva": "^1.0.2"
   }
 }

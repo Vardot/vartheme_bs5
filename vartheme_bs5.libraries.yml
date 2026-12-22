@@ -171,7 +171,7 @@ global-scripts:
     - core/jquery
     - core/once
 
-# Sticky header styles + behavior. Attached from vartheme_bs5.theme only when
+# Sticky header styles + behavior. Attached from src/Hook/ThemeHooks.php only when
 # the "Sticky header" theme setting is enabled, so it never loads otherwise.
 sticky-header:
   css:
