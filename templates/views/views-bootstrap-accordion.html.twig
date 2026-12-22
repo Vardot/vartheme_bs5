@@ -15,18 +15,18 @@
       ) ? true : false
   %}
 
-  {% set accordion_item = {'header': accordion_item_header, 'body': accordion_item_body, 'expanded': accordion_item_expanded } %}
+  {% set accordion_item = {header: accordion_item_header, body: accordion_item_body, expanded: accordion_item_expanded} %}
   {% set views_accordion_items = views_accordion_items|merge([accordion_item]) %}
 
 {% endfor %}
 
-{%
-  include 'vartheme_bs5:accordion' with {
+{{
+  include('vartheme_bs5:accordion', {
     accordion_id: id,
     items: views_accordion_items,
     header_tag: 'h4',
     flush: false,
     accordion_utility_classes: classes,
     toggle_all: true,
-  }
-%}
+  },
+) }}

@@ -53,7 +53,7 @@
    # Then add the href attribute with url link value.
    #}
   {% if url != '' %}
-    {% set attributes = attributes.setAttribute('href', url ) %}
+    {% set attributes = attributes.setAttribute('href', url) %}
   {% endif %}
 
   {# Set the role for the anchor link as a button #}
@@ -64,7 +64,7 @@
    # be given a `role="button"` to appropriately convey their purpose to
    # assistive technologies such as screen readers.
   #}
-  {% set attributes = attributes.setAttribute('role', 'button' ) %}
+  {% set attributes = attributes.setAttribute('role', 'button') %}
 
   {# When the link is disabled
    # Then add more accessibility attributes for aria-disabled
@@ -75,8 +75,8 @@
    #
    #}
   {% if disabled == true %}
-    {% set attributes = attributes.setAttribute('aria-disabled', 'true' ) %}
-    {% set attributes = attributes.setAttribute('tabindex', '-1' ) %}
+    {% set attributes = attributes.setAttribute('aria-disabled', 'true') %}
+    {% set attributes = attributes.setAttribute('tabindex', '-1') %}
   {% endif %}
 {% endif %}
 

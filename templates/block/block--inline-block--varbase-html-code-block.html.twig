@@ -4,8 +4,8 @@
  * Template for the inline Varbase HTML code block.
  */
 #}
-{% include "vartheme_bs5:block-html" with {
+{{ include('vartheme_bs5:block-html', {
   title_tag: 'h3',
-  label: label,
-  content: content
-} %}
+  label,
+  content,
+}) }}

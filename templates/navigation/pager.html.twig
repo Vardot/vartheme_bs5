@@ -30,8 +30,8 @@
  * @see template_preprocess_pager()
  */
 #}
-{% include 'vartheme_bs5:pagination' with {
-  items: items | default([]),
+{{ include('vartheme_bs5:pagination', {
+  items: items|default([]),
   alignment: 'center',
-  pagination_utility_classes: ['mt-3']
-} %}
+  pagination_utility_classes: ['mt-3'],
+}) }}

@@ -8,14 +8,14 @@
   html_tag: 'div',
 } %}
 
-	{% block content %}
-		{% include 'vartheme_bs5:navbar-brand' with {
+  {% block content %}
+    {{ include('vartheme_bs5:navbar-brand', {
     text: site_name,
     image_path: site_logo,
     height: 'auto',
     path: path('<front>'),
-    alt: elements.content.site_name['#markup'] ~ ' logo' ,
-  } %}
-	{% endblock %}
+    alt: elements.content.site_name['#markup'] ~ ' logo',
+  }) }}
+  {% endblock %}
 
 {% endembed %}

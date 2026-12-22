@@ -8,23 +8,24 @@ use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\DependencyInjection\ContainerInjectionInterface;
 use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\Extension\ThemeExtensionList;
+use Drupal\Core\Extension\ThemeSettingsProvider;
+use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\Core\Language\LanguageInterface;
 use Drupal\Core\Language\LanguageManagerInterface;
+use Drupal\Core\Link;
 use Drupal\Core\Path\PathMatcherInterface;
+use Drupal\Core\StringTranslation\StringTranslationTrait;
+use Drupal\Core\Url;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\HttpFoundation\RequestStack;
 
 /**
  * Hook implementations for the Vartheme BS5 theme.
- *
- * Themes are not scanned by the object-oriented hook attribute discovery
- * (\Drupal\Core\Hook\HookCollectorPass collects from modules only), so the
- * thin procedural functions in vartheme_bs5.theme delegate every hook to this
- * class through the class resolver. The #[Hook] attributes are kept so the
- * implementations switch over automatically once core adds theme support.
  */
 class VarthemeBs5Hooks implements ContainerInjectionInterface {
+
+  use StringTranslationTrait;
 
   /**
    * Constructs a VarthemeBs5Hooks object.
@@ -41,6 +42,8 @@ class VarthemeBs5Hooks implements ContainerInjectionInterface {
    *   The module handler.
    * @param \Drupal\Core\Language\LanguageManagerInterface $languageManager
    *   The language manager.
+   * @param \Drupal\Core\Extension\ThemeSettingsProvider $themeSettings
+   *   The theme settings provider.
    */
   public function __construct(
     protected ThemeExtensionList $themeExtensionList,
@@ -49,6 +52,7 @@ class VarthemeBs5Hooks implements ContainerInjectionInterface {
     protected PathMatcherInterface $pathMatcher,
     protected ModuleHandlerInterface $moduleHandler,
     protected LanguageManagerInterface $languageManager,
+    protected ThemeSettingsProvider $themeSettings,
   ) {}
 
   /**
@@ -62,6 +66,7 @@ class VarthemeBs5Hooks implements ContainerInjectionInterface {
       $container->get('path.matcher'),
       $container->get('module_handler'),
       $container->get('language_manager'),
+      $container->get(ThemeSettingsProvider::class),
     );
   }
 
@@ -203,7 +208,7 @@ class VarthemeBs5Hooks implements ContainerInjectionInterface {
     ];
 
     foreach ($vartheme_bs5_contained_regions as $contained_region) {
-      $theme_settings_for_contained_region = theme_get_setting($contained_region);
+      $theme_settings_for_contained_region = $this->themeSettings->getSetting($contained_region);
       if (isset($theme_settings_for_contained_region)
         && $theme_settings_for_contained_region !== '') {
         $variables[$contained_region] = $theme_settings_for_contained_region;
@@ -299,6 +304,95 @@ class VarthemeBs5Hooks implements ContainerInjectionInterface {
     $language = $this->languageManager->getCurrentLanguage(LanguageInterface::TYPE_CONTENT);
     $language_direction = $language->getDirection();
     $variables['lang_dir'] = $language_direction;
+  }
+
+  /**
+   * Implements hook_form_FORM_ID_alter() for system_theme_settings.
+   */
+  #[Hook('form_system_theme_settings_alter')]
+  public function formSystemThemeSettingsAlter(array &$form, FormStateInterface $form_state): void {
+    // The theme being edited: vartheme_bs5 or a sub-theme of it.
+    $theme = $form_state->getBuildInfo()['args'][0] ?? 'vartheme_bs5';
+    $setting = fn (string $name) => $this->themeSettings->getSetting($name, $theme);
+
+    // Bootstrap 5 responsive container options.
+    $container_options = [
+      '' => $this->t('- none -'),
+      'no-container' => $this->t('No Container'),
+      'container' => $this->t('Container'),
+      'container-md' => $this->t('Container Medium'),
+      'container-lg' => $this->t('Container Large'),
+      'container-xl' => $this->t('Container Extra Large'),
+      'container-xxl' => $this->t('Container Extra Extra Large'),
+      'container-fluid' => $this->t('Container Fluid'),
+    ];
+
+    $form['containers'] = [
+      '#type' => 'details',
+      '#title' => $this->t('Containers'),
+      '#open' => FALSE,
+      '#description' => $this->t('Containers are a fundamental building block of Bootstrap that contain, pad, and align your content within a given device or viewport. Have a look at @containers_link.', [
+        '@containers_link' => Link::fromTextAndUrl('Containers in the Bootstrap 5 documentation', Url::fromUri('https://getbootstrap.com/docs/5.3/layout/containers/#responsive-containers', ['absolute' => TRUE, 'fragment' => 'containers']))->toString(),
+      ]),
+    ];
+
+    $contained_regions = [
+      'top_bar' => $this->t('Top bar'),
+      'content_above' => $this->t('Content above'),
+      'content' => $this->t('Content'),
+      'content_below' => $this->t('Content below'),
+      'footer_top' => $this->t('Footer top'),
+      'footer_bottom' => $this->t('Footer bottom'),
+    ];
+    foreach ($contained_regions as $region => $title) {
+      $name = 'container_' . $region;
+      $form['containers'][$name] = [
+        '#type' => 'select',
+        '#title' => $this->t('Container for @region region', ['@region' => $title]),
+        '#default_value' => $setting($name) ?? 'container',
+        '#options' => $container_options,
+      ];
+    }
+
+    // Email logo settings, used by the Varbase Email module.
+    $form['email_logo'] = [
+      '#type' => 'details',
+      '#title' => $this->t('Email Logo'),
+      '#open' => FALSE,
+      '#description' => $this->t('Email logo settings to be used with Varbase Email module. Have a look at @varbase_docs_link.', [
+        '@varbase_docs_link' => Link::fromTextAndUrl('Set the Email Logo for Symfony Mailer Template', Url::fromUri('https://docs.varbase.vardot.com/v/10.1.x/developers/understanding-varbase/core-components/varbase-email', ['absolute' => TRUE, 'fragment' => 'containers']))->toString(),
+      ]),
+    ];
+    $form['email_logo']['email_logo_default'] = [
+      '#type' => 'checkbox',
+      '#title' => $this->t('Use the logo supplied by the theme'),
+      '#default_value' => $setting('email_logo_default'),
+    ];
+    $form['email_logo']['email_logo_settings'] = [
+      '#type' => 'container',
+      '#states' => [
+        'invisible' => [
+          'input[name="email_logo_default"]' => ['checked' => TRUE],
+        ],
+      ],
+    ];
+    $form['email_logo']['email_logo_settings']['email_logo_path'] = [
+      '#type' => 'textfield',
+      '#title' => $this->t('Path to custom logo'),
+      '#default_value' => $setting('email_logo_path'),
+      '#description' => $this->t('Examples: <code>@external-file</code>', ['@external-file' => 'http://www.example.com/logo.png']),
+    ];
+    $form['email_logo']['email_logo_settings']['email_logo_upload'] = [
+      '#type' => 'managed_file',
+      '#title' => $this->t('Upload logo image'),
+      '#description' => $this->t("If you don't have direct file access to the server, use this field to upload your logo."),
+      '#required' => FALSE,
+      '#upload_location' => $this->configFactory->get('system.file')->get('default_scheme') . '://theme/email_logo/',
+      '#default_value' => $setting('email_logo_upload'),
+      '#upload_validators' => [
+        'FileExtension' => ['extensions' => 'gif png jpg jpeg'],
+      ],
+    ];
   }
 
 }

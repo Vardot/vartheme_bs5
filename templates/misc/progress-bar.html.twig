@@ -22,11 +22,11 @@
  */
 #}
 
-{% include 'vartheme_bs5:progress-bar' with {
+{{ include('vartheme_bs5:progress-bar', {
   color: '',
   striped: true,
   animated: true,
-  label: label,
-  percent: percent,
-  message: message
-} %}
+  label,
+  percent,
+  message,
+}) }}

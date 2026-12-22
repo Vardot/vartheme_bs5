@@ -43,23 +43,23 @@
 
   {% set accordion_item_header = accordion_item_paragraph.entity.field_title.value %}
   {% set accordion_item_body = {
-    '#type':   'processed_text',
-    '#text':    accordion_item_paragraph.entity.field_body.value,
-    '#format':  accordion_item_paragraph.entity.field_body.format,
+    '#type': 'processed_text',
+    '#text': accordion_item_paragraph.entity.field_body.value,
+    '#format': accordion_item_paragraph.entity.field_body.format,
   } %}
   {% set accordion_item_expanded = (accordion_item_paragraph.entity.field_expanded and accordion_item_paragraph.entity.field_expanded.value == true) ? true : false %}
 
-  {% set accordion_item = {'header': accordion_item_header, 'body': accordion_item_body, 'expanded': accordion_item_expanded } %}
+  {% set accordion_item = {header: accordion_item_header, body: accordion_item_body, expanded: accordion_item_expanded} %}
   {% set accordion_items = accordion_items|merge([accordion_item]) %}
 
 {% endfor %}
 
 {% set accordion_toggle_all = (content['field_toggle_all'] and content['field_toggle_all']['#items'].value == 1) ? true : false %}
 
-{% include "vartheme_bs5:block-accordion" with {
+{{ include('vartheme_bs5:block-accordion', {
   title_tag: 'h2',
   heading: label,
   items: accordion_items,
   toggle_all: accordion_toggle_all,
   block_accordion_utility_classes: classes,
-} %}
+}) }}

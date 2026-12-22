@@ -1,5 +1,7 @@
 # Vartheme BS5
 
+> **4.2.x is the Drupal 12 line** for Varbase 10.2.x (`4.2.x-dev`, no release yet). It supports Drupal 12 only. Drupal 11 sites update to 4.1.x first, upgrade to Drupal 12, then move to 4.2.x.
+
 A Starterkit theme for Varbase websites.
 
 A new generation of theming based on **Bootstrap 5**, **Single Directory Components (SDC)** with **Drupal** `~11.2.0`, and **UI Patterns** `~2.0`.

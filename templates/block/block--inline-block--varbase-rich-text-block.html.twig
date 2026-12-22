@@ -4,9 +4,9 @@
  * Template for the inline Varbase Rich Text block content.
  */
 #}
-{% include 'vartheme_bs5:block-rich-text' with {
+{{ include('vartheme_bs5:block-rich-text', {
   title_tag: 'h3',
   html_tag: 'div',
   heading: label,
-  content: content
-} %}
+  content,
+}) }}

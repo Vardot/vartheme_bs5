@@ -4,8 +4,8 @@
  * Template for a Figure.
  */
 #}
-{% include 'vartheme_bs5:figure' with {
+{{ include('vartheme_bs5:figure', {
   image: node,
-  caption: caption,
+  caption,
   figure_utility_classes: classes|split(' '),
-} %}
+}) }}

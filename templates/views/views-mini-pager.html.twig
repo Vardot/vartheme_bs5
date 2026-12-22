@@ -12,8 +12,8 @@
  * @ingroup themeable
  */
 #}
-{% include 'vartheme_bs5:pagination' with {
-  items: items,
+{{ include('vartheme_bs5:pagination', {
+  items,
   alignment: 'center',
-  pagination_utility_classes: ['mt-3']
-} %}
+  pagination_utility_classes: ['mt-3'],
+}) }}

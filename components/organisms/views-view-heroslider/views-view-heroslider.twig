@@ -15,10 +15,10 @@
  *
  */
 #}
-{{ 
+{{
   include('vartheme_bs5:heroslider',
     {
-      id: id,
+      id,
       controls: (controls ?? false),
       indicators: (indicators ?? false),
       controls_indicators_position: (controls_indicators_position ?? 'overlay'),
@@ -29,8 +29,8 @@
       touch: (touch ?? true),
       wrap: (wrap ?? true),
       items: (rows ?? []),
-      empty: (empty ?? '')
+      empty: (empty ?? ''),
     },
-    with_context = false
+    with_context: false,
   )
 }}

@@ -8,4 +8,4 @@
 {% for item in items %}
   {% set menu_items = menu_items|merge([item]) %}
 {% endfor %}
-{% include 'vartheme_bs5:nav-menu' with {items: menu_items} %}
+{{ include('vartheme_bs5:nav-menu', {items: menu_items}) }}

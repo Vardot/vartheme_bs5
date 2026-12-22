@@ -45,14 +45,14 @@
 
 {# Logic: the rows of the description list, empty values left out. #}
 {% set details = [
-  { label: 'Username'|t, value: username },
-  { label: 'Full name'|t, value: full_name },
-  { label: 'Email'|t, value: email },
-  { label: 'Time zone'|t, value: timezone },
-  { label: 'Account status'|t, value: status ? 'Active'|t : 'Blocked'|t },
-  { label: 'Account created'|t, value: created },
-  { label: 'Member for'|t, value: member_for },
-  { label: 'Last login'|t, value: last_login ?: 'Never'|t },
+  {label: 'Username'|t, value: username},
+  {label: 'Full name'|t, value: full_name},
+  {label: 'Email'|t, value: email},
+  {label: 'Time zone'|t, value: timezone},
+  {label: 'Account status'|t, value: status ? 'Active'|t : 'Blocked'|t},
+  {label: 'Account created'|t, value: created},
+  {label: 'Member for'|t, value: member_for},
+  {label: 'Last login'|t, value: last_login ?: 'Never'|t},
 ]|filter(row => row.value is not empty) %}
 
 {# Logic: the picture, or a person icon when the account has none. #}
@@ -82,7 +82,7 @@
           {{ include('vartheme_bs5:icon', {
             name: 'bi-person-circle',
             icon_utility_classes: ['fs-1', 'text-primary'],
-          }, with_context = false) }}
+          }, with_context: false) }}
         {% endif %}
       </div>
       <div class="flex-grow-1">

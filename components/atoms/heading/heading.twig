@@ -30,15 +30,15 @@
 {% if not attributes %}
   {% set attributes = create_attribute() %}
 {% endif %}
-{%  set attributes = attributes.addClass(classes) %}
+{% set attributes = attributes.addClass(classes) %}
 
 {% apply spaceless %}
   <{{ html_tag }}{{ attributes }}>
-  {% if url is not empty and url != "" %}
-    {% include 'vartheme_bs5:link' with {
-      url: url,
-      content: content,
-    } %}
+  {% if url is not empty and url != '' %}
+    {{ include('vartheme_bs5:link', {
+      url,
+      content,
+    }) }}
   {% else %}
     {{ content }}
   {% endif %}

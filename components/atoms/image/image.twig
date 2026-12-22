@@ -2,7 +2,7 @@
 /**
  * @file
  * Vartheme BS5 Starter Kit implementation of an image.
- * 
+ *
  * Available properties:
  * - align: (optional) Align images with the helper float classes or text alignment classes.
  *          block-level images can be centered using the .mx-auto margin utility class.
@@ -27,7 +27,7 @@
   end: ['float-end'],
 } %}
 
-{% set align = align ? aligning[align]: [] %}
+{% set align = align ? aligning[align] : [] %}
 {% set responsive = responsive ? ['img-fluid'] : [] %}
 {% set thumbnails = thumbnails ? ['img-thumbnail'] : [] %}
 {% set rounded = rounded ? ['rounded'] : [] %}

@@ -12,7 +12,7 @@
 {#
 * NOTE: Change the logic in this file to match the need of your website.
 
-* Example of logic: 
+* Example of logic:
     - Multilingual websites may use a language selection for preloaded assets.
     - Sections of the website may have a custom prelead assets for CSS/JS.
 *  --------------------------------------------------------------------------
@@ -64,7 +64,6 @@
   <link rel="preload" href="{{ vartheme_bs5_path }}/fonts/inter/webfonts/inter.woff2" as="font" type="font/woff2" crossorigin="anonymous">
 {%- endif -%}
 
-
 {# Preload assets only for RTL languages. #}
 {% if html_dir == 'rtl' %}
   {# Preload Font Droid Arabic Kufi Regular #}
@@ -82,7 +81,7 @@
 
 {# Example: Preload assets only for LTR languages.
 * By adding more restraction or selection for what/when/where to use for preload.
-* Selected preload could work for a selected language. 
+* Selected preload could work for a selected language.
 *  --------------------------------------------------------------------------
 {% if html_dir == 'ltr' %}
   <link rel="preload" href="/{{ vartheme_bs5_path }}/fonts/lora/lora-v14-latin-regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">

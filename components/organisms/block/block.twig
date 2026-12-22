@@ -37,8 +37,8 @@
     'block-' ~ configuration.provider|clean_class,
     'block-' ~ plugin_id|clean_class,
     layout ? 'layout--' ~ layout|clean_class,
-    bundle ? 'block--' ~ bundle|clean_class : "",
-    id ? 'block--' ~ id|replace({"_": "-"})|clean_class : "",
+    bundle ? 'block--' ~ bundle|clean_class : '',
+    id ? 'block--' ~ id|replace({_: '-'})|clean_class : '',
   ]
 %}
 
@@ -48,13 +48,13 @@
 
   {{ title_prefix }}
   {% if label %}
-  {% include 'vartheme_bs5:heading' with {
+  {{ include('vartheme_bs5:heading', {
       html_tag: 'h2',
       content: label,
       attributes: title_attributes,
-      heading_utility_classes: ['block__title']
-    }
-  %}
+      heading_utility_classes: ['block__title'],
+    },
+  ) }}
   {% endif %}
   {{ title_suffix }}
   {% block content %}

@@ -31,17 +31,17 @@
  * @ingroup themeable
  */
 #}
-{% include 'vartheme_bs5:block' with {
+{{ include('vartheme_bs5:block', {
   html_tag: 'div',
-  layout: layout,
-  plugin_id: plugin_id,
-  label: label,
-  configuration: configuration,
-  in_preview: in_preview,
-  content: content,
-  attributes: attributes,
-  title_attributes: title_attributes,
-  content_attributes: content_attributes,
-  title_prefix: title_prefix,
-  title_suffix: title_suffix,
-} %}
+  layout,
+  plugin_id,
+  label,
+  configuration,
+  in_preview,
+  content,
+  attributes,
+  title_attributes,
+  content_attributes,
+  title_prefix,
+  title_suffix,
+}) }}

@@ -23,7 +23,7 @@
  */
 #}
 
-{% set style_size = style_size ? [style_size]: [] %}
+{% set style_size = style_size ? [style_size] : [] %}
 {% set card_border = card_border ? ['bordered'] : ['border-0'] %}
 {% set padded = padded ? ['p-4'] : [''] %}
 {% set equal_height = equal_height ? ['h-100'] : [] %}
@@ -41,7 +41,7 @@
 {%
   set content_classes = [
     'text-card-content',
-    'card-body'
+    'card-body',
   ]|merge(card_text_content_utility_classes)
 %}
 

@@ -1,5 +1,5 @@
 ################################################################################
-# GitLab CI for the Vartheme BS5 theme (Drupal ~11.3 / ~11.4).
+# GitLab CI for the Vartheme BS5 theme, 4.2.x line (Drupal 12 only).
 #
 # Two halves:
 #   1. The standard Drupal CI validation jobs (composer-lint, cspell, eslint,
@@ -22,12 +22,12 @@ include:
       - "/includes/include.drupalci.workflows.yml"
 
 variables:
+  # Contrib that blocks the Drupal 12 composer build (CI only).
+  _LENIENT_ALLOW_LIST: "ds,storybook,ui_icons,ui_patterns_ds-ui_patterns_ds,ui_patterns_field_group-ui_patterns_field_group"
   # PHP 8.5 for the drupalci job images (the template default is PHP 8.3).
   _TARGET_PHP: "8.5"
-  # This branch targets Drupal core 11.4; the static jobs validate against it.
-  # 11.4.9 rather than 11.4.0: Twig 3.30 makes every page a fatal TypeError on
-  # core below 11.4.8 (fixed in core #3625969).
-  DRUPAL_CORE: "11.4.9"
+  # The 4.2.x line is Drupal 12 only.
+  DRUPAL_CORE: "12.0.1"
   IGNORE_PROJECT_DRUPAL_CORE_VERSION: "1"
   # Make every drupalci validate job blocking (stylelint et al. default to
   # allow_failure:true). Combined with the per-job allow_failure:false overrides
@@ -134,30 +134,30 @@ varbase-e2e-test:
     - echo 'zend.assertions=-1' > "$(php -r 'echo PHP_CONFIG_FILE_SCAN_DIR;')/zz-disable-assertions.ini" || true
     - !reference [.fragments, web_db]
     - git config --global --add safe.directory "$CI_PROJECT_DIR" || true
-    # Drupal core 11.4.0 is not yet installable through the drupal.org Composer
-    # facade used by CI, so the composer job resolves to the latest available
-    # 11.3.x. The static jobs (phpcs, phpstan, composer-lint) validate the 11.4
-    # target directly; this browser job verifies the theme's runtime behavior on
-    # the closest installable core. Relax any checked-out varbase* module
-    # info.yml core_version_requirement for the test site only (this does NOT
-    # change the committed requirement) so it can enable on 11.3.x.
-    - |
-      find "$CI_PROJECT_DIR/$_WEB_ROOT" -path '*varbase*' -name '*.info.yml' -print0 \
-        | xargs -0 -r sed -i -E 's/core_version_requirement:[[:space:]]*~11\.4\.0/core_version_requirement: ^11.3 || ^11.4/'
     - cd $CI_PROJECT_DIR
-    - export DRUSH="$CI_PROJECT_DIR/vendor/bin/drush --root=$CI_PROJECT_DIR/$_WEB_ROOT"
-    # 1. Fresh Standard site.
-    - $DRUSH site:install standard --db-url=$SIMPLETEST_DB --account-name=webmaster --account-pass=dD.123123ddd --site-name="Vartheme BS5 Test" -y
-    # 2. Provision the Vartheme BS5 test recipe: installs Varbase Components,
-    #    turns off CSS/JS aggregation, ensures the Basic page type, and seeds a
-    #    titled front-page node + the Main navigation links (all via the recipe).
-    - $DRUSH recipe $CI_PROJECT_DIR/tests/recipes/vartheme_bs5_test -y
-    # 3. Enable Vartheme BS5 and set it as the default front-end theme. This
-    #    imports the theme's config/optional block placements (page title,
-    #    branding, main menu, ...).
-    - $DRUSH theme:enable vartheme_bs5 -y
-    - $DRUSH config:set system.theme default vartheme_bs5 -y
-    - $DRUSH cache:rebuild
+    # CI-only: contrib without a Drupal 12 release comes in through the
+    # lenient plugin; let the test site enable it on Drupal 12.
+    - |
+      find "$CI_PROJECT_DIR/$_WEB_ROOT/modules/contrib" -name '*.info.yml' | while read -r f; do
+        if grep -q '^core_version_requirement:' "$f"; then
+          sed -i -E "s/^core_version_requirement:.*/core_version_requirement: '>=11'/" "$f"
+        else
+          echo "core_version_requirement: '>=11'" >> "$f"
+        fi
+      done
+    # Drupal 12 has no Drush: core's dr installs on SQLite, and
+    # scripts/ci/drupal-php.php runs PHP against the booted site.
+    # 1. Fresh Standard site, user 1 named webmaster.
+    - php vendor/bin/dr install standard --password=dD.123123ddd --site-name="Vartheme BS5 Test" --langcode=en
+    - php scripts/ci/drupal-php.php $_WEB_ROOT '$u = \Drupal\user\Entity\User::load(1); $u->setUsername("webmaster"); $u->save();'
+    # 2. Provision the Vartheme BS5 test recipe (Varbase Components, no
+    #    aggregation, Basic page, a titled front-page node, Main navigation).
+    - php vendor/bin/dr recipe:apply $CI_PROJECT_DIR/tests/recipes/vartheme_bs5_test
+    # 3. Enable Vartheme BS5 as the default front-end theme.
+    - php scripts/ci/drupal-php.php $_WEB_ROOT '\Drupal::service("theme_installer")->install(["vartheme_bs5"]); \Drupal::configFactory()->getEditable("system.theme")->set("default", "vartheme_bs5")->save();'
+    - php vendor/bin/dr cache:rebuild
+    # Apache serves the site; let it write the SQLite file.
+    - chown -R www-data:www-data $CI_PROJECT_DIR/$_WEB_ROOT/sites
     - curl -s http://localhost/ | head -c 6000 || true
     - echo "----- watchdog -----"
     - !reference [.fragments, node_playwright]
@@ -183,7 +183,7 @@ varbase-e2e-test:
 # Allow the Varbase stack Composer plugins in the CI build.
 composer:
   variables:
-    DRUPAL_CORE: "11.4.9"
+    DRUPAL_CORE: "12.0.1"
     IGNORE_PROJECT_DRUPAL_CORE_VERSION: "1"
   before_script:
     - composer config --no-plugins allow-plugins.symfony/runtime true || true
@@ -197,4 +197,9 @@ composer:
     - composer config --no-plugins allow-plugins.php-http/discovery true || true
     - composer config --no-plugins allow-plugins.tbachert/spi true || true
     - composer config --no-plugins allow-plugins.vardot/varbase-patches true || true
-    - composer require --no-update vardot/varbase-patches:~10.1.0
+    - composer require --no-update vardot/varbase-patches:10.2.x-dev
+    # CI only, temporary: Storybook 1.0.4 allows symfony/dom-crawler up to ^7 and
+    # Drupal 12 core-dev needs ^8 (Lenient only relaxes drupal/core), so resolve
+    # Storybook from upstream MR !27 (#3602345) until a release allows ^8.
+    - composer config repositories.storybook-mr27 vcs https://git.drupalcode.org/issue/storybook-3602345.git
+    - composer require --no-update "drupal/storybook:dev-3602345-unable-to-install#9e2bcdbf2e651947014ec255f04001cd42729841 as 1.0.4"

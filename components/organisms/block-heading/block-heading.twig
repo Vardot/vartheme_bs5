@@ -30,10 +30,10 @@
 <div{{ attributes.addClass(classes) }}>
   {{ title_prefix }}
   {% if heading_text|render|striptags|trim %}
-  {% include 'vartheme_bs5:heading' with {
+  {{ include('vartheme_bs5:heading', {
       html_tag: heading_tag,
-      content: heading_text
-    } only %}
+      content: heading_text,
+    }, false) }}
   {% endif %}
   {{ title_suffix }}
 </div>

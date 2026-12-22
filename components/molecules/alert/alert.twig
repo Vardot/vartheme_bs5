@@ -36,11 +36,11 @@
 
 <div{{ attributes }}>
   {% if heading|render|striptags|trim is not empty %}
-    {% include "vartheme_bs5:heading" with {
+    {{ include('vartheme_bs5:heading', {
       html_tag: 'h4',
       content: heading|render|striptags|trim,
-      alert_utility_classes: ['alert-heading']
-    } only %}
+      alert_utility_classes: ['alert-heading'],
+    }, false) }}
   {% endif %}
 
   {% block content %}
@@ -54,7 +54,7 @@
     {% set dismissible_attributes = dismissible_attributes.setAttribute('data-bs-dismiss', 'alert') %}
     {{ include ('vartheme_bs5:close-button', {
         size: 'btn-sm',
-        attributes: dismissible_attributes
+        attributes: dismissible_attributes,
       }, with_context: false) }}
   {% endif %}
 </div>

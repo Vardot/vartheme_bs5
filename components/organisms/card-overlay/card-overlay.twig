@@ -29,7 +29,7 @@
  */
 #}
 
-{% set style_size = style_size ? [style_size]: [] %}
+{% set style_size = style_size ? [style_size] : [] %}
 {% set card_border = card_border ? ['bordered'] : ['border-0'] %}
 {% set padded = padded ? ['p-4'] : [''] %}
 {% set equal_height = equal_height ? ['h-100'] : [] %}
@@ -44,7 +44,7 @@
 {%
   set card_classes = [
     'card',
-    'varbase-overlay-card'
+    'varbase-overlay-card',
   ]|merge(style_size)|merge(card_border)|merge(padded)|merge(equal_height)|merge(anchor_all)|merge(card_overlay_utility_classes)
 %}
 

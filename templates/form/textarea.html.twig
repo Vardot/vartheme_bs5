@@ -15,10 +15,10 @@
  * @see template_preprocess_textarea()
  */
 #}
-{% include 'vartheme_bs5:textarea' with {
-    wrapper_attributes: wrapper_attributes,
-    attributes: attributes,
+{{ include('vartheme_bs5:textarea', {
+    wrapper_attributes,
+    attributes,
     required: required|default(false),
-    value: value|default('')
-  }
-%}
+    value: value|default(''),
+  },
+) }}

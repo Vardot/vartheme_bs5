@@ -32,7 +32,7 @@
     not root_path ? 'path-frontpage' : 'path-' ~ root_path|clean_class,
     node_type ? 'page-node-type-' ~ node_type|clean_class,
     db_offline ? 'db-offline',
-    navbar_position ? 'navbar-is-' ~ navbar_position
+    navbar_position ? 'navbar-is-' ~ navbar_position,
   ]
 
 %}
@@ -47,7 +47,7 @@
       {{ attach_library('vartheme_bs5/framework-rtl') }}
     {%- endif -%}
     <js-placeholder token="{{ placeholder_token }}">
-    {%- include '@vartheme_bs5/includes/preload.twig' with { vartheme_bs5_path: vartheme_bs5_path, html_dir: html_attributes['dir'] } only -%}
+    {{- include('@vartheme_bs5/includes/preload.twig', {vartheme_bs5_path, html_dir: html_attributes['dir']}, false) -}}
   </head>
   <body{{ attributes.addClass(body_classes) }}>
     <a href="#main-content" class="visually-hidden focusable skip-link">
