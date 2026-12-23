@@ -9,7 +9,7 @@
 // feature is on — no body-class gate is needed.
 
 // Sticky header — Bootstrap 5.3 `.sticky-top` ($zindex-sticky), flush to the
-// viewport top. Anonymous and narrow Gin layouts have nothing fixed above it.
+// viewport top. Anonymous and narrow admin layouts have nothing fixed above it.
 .page > header[role="banner"] {
   position: sticky;
   top: 0;
@@ -27,12 +27,13 @@
 // admin Navigation is present, drop the header just below the admin toolbar so
 // the admin chrome always stacks on top (the open sidebar behaves as a proper
 // overlay drawer). Anonymous visitors keep the standard Bootstrap sticky layer.
-.gin--core-navigation .page > header[role="banner"] {
-  z-index: 489; // one below Gin's lowest admin-toolbar layer (top bar, 490).
+// The Navigation module sets `data-admin-toolbar` on <html> for users who see it.
+html[data-admin-toolbar] .page > header[role="banner"] {
+  z-index: 489; // one below Navigation's lowest layer (top bar, 490).
 }
 
-// From Gin's Navigation breakpoint (64em) up, the admin top bar is fixed, so
-// offset the header by Drupal's displace height to clear it. Below 64em Gin's
+// From Navigation's breakpoint (64em) up, the admin top bar is fixed, so
+// offset the header by Drupal's displace height to clear it. Below 64em the
 // control bar scrolls away with the page, so the header stays flush (no gap).
 @media (min-width: 64em) {
   .page > header[role="banner"] {

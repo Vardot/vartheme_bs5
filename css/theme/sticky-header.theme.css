@@ -8,7 +8,7 @@
   box-shadow: 0 0.3125rem 0.625rem 0 rgba(var(--bs-body-color-rgb), 0.1);
 }
 
-.gin--core-navigation .page > header[role="banner"] {
+html[data-admin-toolbar] .page > header[role="banner"] {
   z-index: 489;
 }
 
