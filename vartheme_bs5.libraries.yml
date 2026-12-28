@@ -228,16 +228,25 @@ bootstrap-icons:
 local-video-slider:
   js:
     components/organisms/heroslider/js/video.heroslider.local.js: {}
+  dependencies:
+    - core/drupal
+    - core/jquery
 
 # Behaviors for Youtube video scripts in the heroslider component.
 youtube-video-slider:
   js:
-    components/organisms/heroslider/js/video.heroslider.youtube.js: { weight: -1 }
+    components/organisms/heroslider/js/video.heroslider.youtube.js: {}
+  dependencies:
+    - core/drupal
+    - core/jquery
 
 # Behaviors for vimeo embeded videos scripts in the heroslider component.
 vimeo-video-slider:
   js:
-    components/organisms/heroslider/js/video.heroslider.vimeo.js: { weight: -1 }
+    components/organisms/heroslider/js/video.heroslider.vimeo.js: {}
+  dependencies:
+    - core/drupal
+    - core/jquery
 
 # Oembed frame for Youtube video behaviors in the heroslider component.
 oembed-frame-video-youtube:

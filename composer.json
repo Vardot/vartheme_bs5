@@ -17,7 +17,6 @@
   },
   "require": {
     "drupal/core": "^12",
-    "drupal/canvas": "^1.14",
-    "drupal/cva": "^1.0.2"
+    "drupal/canvas": "^1.14"
   }
 }
