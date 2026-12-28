@@ -23,21 +23,15 @@
  #}
 
 {# Variables: scalar props with schema defaults. #}
-{% set type = type ?? 'text' %}
 {% set size = size ?? '' %}
-{% set placeholder = placeholder ?? '' %}
-{% set input_date_utility_classes = input_date_utility_classes ? input_date_utility_classes : [] %}
+{% set input_date_utility_classes = input_date_utility_classes ?? [] %}
 
 {# Logic: class arrays. #}
-{% set bs_form_control = bs_form_control ? ['form-control'] : [] %}
-{% set classes = []|merge(bs_form_control)|merge(input_date_utility_classes)|merge([size]) %}
+{% set bs_form_control = (bs_form_control ?? true) ? ['form-control'] : [] %}
+{% set classes = []|merge(bs_form_control)|merge(input_date_utility_classes)|merge(size ? [size] : []) %}
+
+{# Logic: a form element of Drupal brings its own attributes, a component include does not. #}
+{% set attributes = attributes.addClass(classes).setAttribute('type', 'date') %}
 
 {# Print the HTML. #}
-{# To render drupal Input component #}
-{% if attributes %}
-  {% set attributes = attributes.addClass(classes) %}
-  <input{{ attributes }} />{{ children }}
-{# To render Storybook Input component #}
-{% else %}
-  <input type="{{ type }}" class="{{ classes|join(' ') }}" placeholder="{{ placeholder }}" />
-{% endif %}
+<input{{ attributes }} />{{ children }}
