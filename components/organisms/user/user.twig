@@ -32,7 +32,7 @@
 {% set attributes = attributes.addClass(classes) %}
 <article{{ attributes }}>
   {% if user_label %}
-    <{{ name_tag }} class="user__name" style="text-transform:none">{{ user_label }}</{{ name_tag }}>
+    <{{ name_tag }} class="user__name">{{ user_label }}</{{ name_tag }}>
   {% endif %}
   {% if user_actions %}
     <nav class="user__actions" aria-label="{{ 'User actions'|t }}">
