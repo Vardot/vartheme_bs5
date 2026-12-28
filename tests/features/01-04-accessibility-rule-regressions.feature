@@ -48,3 +48,19 @@ Feature: Vartheme BS5 - Accessibility - Rule regressions
       | /blog/community-behind-varbase-support-and-collaboration |
       | /search                                                  |
       | /user/login                                              |
+
+  # An icon font glyph is a character: a screen reader reads it out unless the
+  # icon is hidden from it.
+  Scenario Outline: Check that every icon is hidden from screen readers on <path>
+    Given I am an anonymous user
+    When I go to "<path>"
+    Then "i.bi" should be attached
+    And "i.bi:not([aria-hidden='true'], [aria-hidden='true'] *)" should have a count of 0
+
+    Examples:
+      | path        |
+      | /           |
+      | /features   |
+      | /contact-us |
+      | /blog       |
+      | /search     |

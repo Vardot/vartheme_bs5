@@ -37,8 +37,9 @@
   icon_size,
 ]|merge(color_classes) %}
 
-{# Print the HTML. #}
+{# Print the HTML. The glyph is decoration: without aria-hidden, a screen
+ # reader reads it out as part of the name of a button or a link. #}
 {% if icon %}
-  {% set attributes = attributes.addClass(classes) %}
+  {% set attributes = attributes.addClass(classes).setAttribute('aria-hidden', 'true') %}
   <i{{ attributes }}></i>
 {% endif %}

@@ -11,6 +11,7 @@ A lightweight Bootstrap icon component that renders icons with Bootstrap Icons c
 - Uses Bootstrap Icons classes such as `bi bi-arrow-right`
 - Icon size input uses rem values
 - Color uses Bootstrap utility class values directly
+- Hidden from assistive technology (`aria-hidden="true"`): give an icon-only button or link its own label
 - Clean Twig structure with logic prepared above the markup
 
 ## Available props
