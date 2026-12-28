@@ -175,6 +175,10 @@ variables:
     - cd "$SITE_DIR"
     - composer config minimum-stability dev
     - composer config prefer-stable true
+    # drupal/core-recommended 12.0.1 allows masterminds/html5 ~2.12.0 only, and
+    # Composer refuses that version because of its advisories. Install the fixed
+    # one in its place until a core release allows it.
+    - composer require "masterminds/html5:2.13.1 as 2.12.0" --no-update --no-interaction
     # CI only: contrib without a Drupal 12 release yet resolves through Drupal
     # Lenient, with the allowed list and the patches of the Varbase 11.1.x line.
     - composer config allow-plugins.cweagans/composer-patches true
