@@ -3,25 +3,30 @@
  * @file
  * Vartheme BS5 Starter Kit implementation for the Tabs component.
  *
- * Available config:
- * - tabs_id: Tabs container id.
- * - items: Tabs items.
- * - item:
- *    - title: Tab item title
- *    - body: Tab item body
- *    - id: Tab item unique ID.
- *    - target: Tab item unique related target (item body element).
- *    - is_active: to check which item is active by default
- * - shape: The shape of tabs (tabs | pills).
- * - tabs_block_classes: A list of classes for tab container.
- * - tab_pane_classes: A list of classes for tab body.
+ * Bootstrap tabs or pills. tabs.js pairs each Tab Item with the Tab Pane at
+ * the same position.
+ *
+ * Available properties:
+ * - shape: Shape of the tabs. (tabs | pills) Defaults to `tabs`.
+ * - active_bg: Fill of the open tab. (default | primary | secondary | tertiary
+ *              | accent | success | danger | warning | info | light | dark
+ *              | black | white) Defaults to `default`.
+ * - border_color: Line under the tabs and frame of the open tab. (default
+ *                 | border-primary | border-secondary | border-tertiary
+ *                 | border-accent | border-success | border-danger
+ *                 | border-warning | border-info | border-light | border-dark
+ *                 | border-black | border-white) Defaults to `default`.
  *
  * Available attributes:
- * - attributes: Attributes for the nav (tabs list) element.
- * - tabs_list_item_attributes: Attributes for each tab list item (<li>).
- * - tab_button_attributes: Attributes for each tab button.
- * - nav_attributes: Attributes for the tab-content wrapper.
- * - tab_content_attributes: Attributes for each tab pane.
+ * - attributes: HTML attributes for the wrapper element.
+ * - nav_attributes: HTML attributes for the list of tabs.
+ * - content_attributes: HTML attributes for the wrapper of the panes.
+ *
+ * Available slots:
+ * - items: One Tab Item for each tab. A template can also pass a list here,
+ *          each tab with a `title`, a `body` and optionally `is_active`, `id`
+ *          and `target` (the id of its pane).
+ * - panes: One Tab Pane for each Tab Item, in the same order.
  */
 #}
 
@@ -36,58 +41,87 @@
 
 {# Variables: scalar props with schema defaults. #}
 {% set shape = shape|default('tabs') %}
+{% set active_bg = active_bg|default('default') %}
+{% set border_color = border_color|default('default') %}
 
-{# Logic: merge the tab container classes as arrays. #}
-{% set tabs_block_classes = ['nav', 'nav-' ~ shape] %}
-{% set nav_classes = ['tab-content', 'mt-3'] %}
+{# Variables: the tabs as a list, from a template that includes the component. #}
+{% set list = items is iterable and (items|first).title is defined ? items : [] %}
+
+{# Slot content. #}
+{% set items_content %}{% block items %}{{ list is empty ? items }}{% endblock %}{% endset %}
+{% set panes_content %}{% block panes %}{{ panes }}{% endblock %}{% endset %}
+
+{# Logic: a list becomes Tab Items and Tab Panes. #}
+{% if list is not empty %}
+  {% set items_content %}
+    {% for item in list %}
+      {{ include('vartheme_bs5:tab-item', {
+        title: item.title,
+        is_active: item.is_active ?? false,
+        link_attributes: create_attribute(item.id is defined ? {id: item.id} : {}),
+      }, with_context: false) }}
+    {% endfor %}
+  {% endset %}
+  {% set panes_content %}
+    {% for item in list %}
+      {{ include('vartheme_bs5:tab-pane', {
+        content: item.body ?? '',
+        attributes: create_attribute(item.target is defined ? {id: item.target} : {}),
+      }, with_context: false) }}
+    {% endfor %}
+  {% endset %}
+{% endif %}
+
+{# Logic: sample tabs, only for the preview in the editor's component library. #}
+{% if canvas_is_preview|default(false) and items|default('') is empty %}
+  {% set items_content %}
+    {{ include('vartheme_bs5:tab-item', {title: 'First tab'|t, is_active: true}, with_context: false) }}
+    {{ include('vartheme_bs5:tab-item', {title: 'Second tab'|t}, with_context: false) }}
+  {% endset %}
+{% endif %}
+
+{# Logic: only print the parts that have content. #}
+{% set has_items = items_content|trim is not empty %}
+{% set has_panes = panes_content|trim is not empty %}
+
+{# Logic: merge classes as arrays. Full width, so the tabs do not move when a
+ # shorter pane opens in a centered or horizontal Group.
+ #}
+{% set classes = ['tabs', 'w-100']
+  |merge(active_bg != 'default' ? ['tabs--active-bg-' ~ active_bg] : [])
+  |merge(border_color != 'default' ? ['tabs--' ~ border_color] : [])
+%}
+{% set nav_classes = ['nav', 'nav-' ~ shape] %}
+{% set content_classes = ['tab-content']|merge(has_items ? ['mt-3'] : []) %}
+
+{# Logic: attributes. #}
+{% set attributes = attributes.addClass(classes) %}
+
+{% if not nav_attributes %}
+  {% set nav_attributes = create_attribute() %}
+{% endif %}
+{% set nav_attributes = nav_attributes.addClass(nav_classes) %}
+{% if tabs_id %}
+  {% set nav_attributes = nav_attributes.setAttribute('id', tabs_id) %}
+{% endif %}
+
+{% if not content_attributes %}
+  {% set content_attributes = create_attribute() %}
+{% endif %}
+{% set content_attributes = content_attributes.addClass(content_classes) %}
 
 {# Print the HTML. #}
-{% if items %}
-  {% set attributes = attributes
-    .addClass(tabs_block_classes)
-    .setAttribute('id', tabs_id)
-    .setAttribute('role', 'tablist')
-  %}
-  <ul{{ attributes }}>
-      {% for item in items %}
-        {% set tab_button_classes = ['nav-link']|merge(item.is_active ? ['active'] : []) %}
-        {% set tabs_list_item_attributes = create_attribute()
-          .addClass('nav-item')
-          .setAttribute('role', 'presentation')
-        %}
-        {% set tab_button_attributes = create_attribute()
-          .addClass(tab_button_classes)
-          .setAttribute('id', item.id)
-          .setAttribute('data-bs-toggle', 'tab')
-          .setAttribute('data-bs-target', '#' ~ item.target)
-          .setAttribute('type', 'button')
-          .setAttribute('role', 'tab')
-          .setAttribute('aria-controls', item.target)
-          .setAttribute('aria-selected', 'true')
-        %}
-        <li{{ tabs_list_item_attributes }}>
-          <button{{ tab_button_attributes }}>{{ item.title }}</button>
-        </li>
-      {% endfor %}
-  </ul>
-  {% if not nav_attributes %}
-    {% set nav_attributes = create_attribute() %}
-  {% endif %}
-  {% set nav_attributes = nav_attributes
-    .addClass(nav_classes)
-    .setAttribute('id', 'nav-tabContent')
-  %}
-  <div{{ nav_attributes }}>
-    {% for item in items %}
-      {% set tab_pane_classes = ['tab-pane', 'fade']|merge(item.is_active ? ['show', 'active'] : []) %}
-      {% set tab_content_attributes = create_attribute()
-        .addClass(tab_pane_classes)
-        .setAttribute('id', item.target)
-        .setAttribute('role', 'tabpanel')
-        .setAttribute('aria-labelledby', item.id)
-        .setAttribute('tabindex', loop.index)
-      %}
-      <div{{ tab_content_attributes }}>{{ item.body }}</div>
-    {% endfor %}
+{% if has_items or has_panes %}
+  <div{{ attributes }}>
+    {% if has_items %}
+      <ul{{ nav_attributes }}>
+        {{ items_content }}
+      </ul>
+    {% endif %}
+    {% if has_panes %}
+      <div{{ content_attributes }}>
+        {{ panes_content }}
+      </div>
+    {% endif %}
   </div>
 {% endif %}

@@ -1,0 +1,37 @@
+import { Meta, Source, Canvas, Controls, Stories } from '@storybook/addon-docs/blocks';
+import * as TabItemStories from './tab-item.stories.json';
+import templateSource from './tab-item.twig?raw';
+
+<Meta of={TabItemStories} name="Docs" />
+
+# Tab item
+
+The name of one tab, for the `items` slot of **Tabs**. It opens the **Tab Pane** at the same position.
+
+- `is_active: true` opens this tab first
+- `url` turns the tab into a plain link, only for Tabs without Tab Panes
+
+> ### Bootstrap documentation
+> - [Navs and tabs](https://getbootstrap.com/docs/5.3/components/navs-tabs/)
+
+## Properties
+
+<Canvas of={TabItemStories.Default} />
+<Controls of={TabItemStories.Default} />
+
+## Stories
+
+<Stories of={TabItemStories} />
+
+## Example
+
+```twig
+{{ include('vartheme_bs5:tab-item', {
+  title: 'Opening hours',
+  is_active: true,
+}, with_context: false) }}
+```
+
+## Source code
+[//]: # (Twig Template source code)
+<Source code={templateSource} />

@@ -1,3 +1,202 @@
-.tab-pane.active{
-  font-weight:normal;
+.card,
+.bg-body,
+.bg-white {
+  --tabs-name-color: initial;
+  --tabs-pill-bg: initial;
+  --tabs-pill-color: initial;
+}
+
+.bg-body-secondary,
+.bg-secondary,
+.bg-tertiary,
+.bg-accent,
+.bg-warning,
+.bg-info,
+.bg-light,
+.bg-primary-subtle,
+.bg-secondary-subtle,
+.bg-success-subtle,
+.bg-danger-subtle,
+.bg-warning-subtle,
+.bg-info-subtle,
+.bg-light-subtle,
+.bg-dark-subtle {
+  --tabs-name-color: var(--bs-link-hover-color);
+  --tabs-pill-bg: initial;
+  --tabs-pill-color: initial;
+}
+
+.text-white,
+.bg-body-tertiary,
+.bg-primary,
+.bg-success,
+.bg-danger,
+.bg-dark,
+.bg-black {
+  --tabs-name-color: #fff;
+  --tabs-pill-bg: #fff;
+  --tabs-pill-color: #212529;
+}
+
+.tabs {
+  --tabs-active-bg: initial;
+  --tabs-active-color: initial;
+  --tabs-border-color: initial;
+}
+
+.tabs > .nav {
+  --bs-nav-link-color: var(--tabs-name-color, var(--bs-link-color));
+  --bs-nav-link-hover-color: var(--tabs-name-color, var(--bs-link-hover-color));
+  --bs-nav-link-disabled-color: var(--tabs-name-color, var(--bs-body-color));
+  --bs-nav-tabs-border-color: var(--tabs-border-color, var(--bs-border-color));
+  --bs-nav-tabs-link-hover-border-color: var(--bs-secondary-bg) var(--bs-secondary-bg) var(--bs-nav-tabs-border-color);
+  --bs-nav-tabs-link-active-bg: var(--tabs-active-bg, var(--bs-body-bg));
+  --bs-nav-tabs-link-active-color: var(--tabs-active-color, var(--bs-body-color));
+  --bs-nav-tabs-link-active-border-color: var(--bs-nav-tabs-border-color) var(--bs-nav-tabs-border-color) var(--bs-nav-tabs-link-active-bg);
+  --bs-nav-pills-link-active-bg: var(--tabs-active-bg, var(--tabs-pill-bg, var(--bs-primary)));
+  --bs-nav-pills-link-active-color: var(--tabs-active-color, var(--tabs-pill-color, #fff));
+}
+
+.tabs > .nav > .nav-item > .disabled {
+  opacity: 0.65;
+}
+
+.tabs > .nav > .nav-item > .nav-link:focus-visible {
+  outline: 0.125rem solid var(--tabs-pill-bg, transparent);
+  outline-offset: 0.25rem;
+}
+
+.tabs > .tab-content:not(:has(> .active)) > .tab-pane:first-child {
+  display: block;
+  opacity: 1;
+}
+
+.tabs--all-panes > .tab-content > .tab-pane {
+  display: block;
+  padding-block-end: 2rem;
+  opacity: 1;
+}
+
+.tabs--all-panes > .tab-content > .tab-pane::before {
+  display: block;
+  content: attr(data-tab-name);
+  opacity: 0.75;
+  font-size: 0.875em;
+  font-weight: 700;
+}
+
+@media (scripting: none) {
+  .tabs > .tab-content > .tab-pane {
+    display: block;
+    padding-block-end: 2rem;
+    opacity: 1;
+  }
+}
+
+.tabs--active-bg-primary {
+  --tabs-active-bg: var(--bs-primary);
+  --tabs-active-color: #fff;
+}
+
+.tabs--border-primary {
+  --tabs-border-color: var(--bs-primary);
+}
+
+.tabs--active-bg-secondary {
+  --tabs-active-bg: var(--bs-secondary);
+  --tabs-active-color: #000;
+}
+
+.tabs--border-secondary {
+  --tabs-border-color: var(--bs-secondary);
+}
+
+.tabs--active-bg-success {
+  --tabs-active-bg: var(--bs-success);
+  --tabs-active-color: #fff;
+}
+
+.tabs--border-success {
+  --tabs-border-color: var(--bs-success);
+}
+
+.tabs--active-bg-info {
+  --tabs-active-bg: var(--bs-info);
+  --tabs-active-color: #000;
+}
+
+.tabs--border-info {
+  --tabs-border-color: var(--bs-info);
+}
+
+.tabs--active-bg-warning {
+  --tabs-active-bg: var(--bs-warning);
+  --tabs-active-color: #000;
+}
+
+.tabs--border-warning {
+  --tabs-border-color: var(--bs-warning);
+}
+
+.tabs--active-bg-danger {
+  --tabs-active-bg: var(--bs-danger);
+  --tabs-active-color: #fff;
+}
+
+.tabs--border-danger {
+  --tabs-border-color: var(--bs-danger);
+}
+
+.tabs--active-bg-light {
+  --tabs-active-bg: var(--bs-light);
+  --tabs-active-color: #000;
+}
+
+.tabs--border-light {
+  --tabs-border-color: var(--bs-light);
+}
+
+.tabs--active-bg-dark {
+  --tabs-active-bg: var(--bs-dark);
+  --tabs-active-color: #fff;
+}
+
+.tabs--border-dark {
+  --tabs-border-color: var(--bs-dark);
+}
+
+.tabs--active-bg-tertiary {
+  --tabs-active-bg: var(--bs-tertiary);
+  --tabs-active-color: #000;
+}
+
+.tabs--border-tertiary {
+  --tabs-border-color: var(--bs-tertiary);
+}
+
+.tabs--active-bg-accent {
+  --tabs-active-bg: var(--bs-accent);
+  --tabs-active-color: #000;
+}
+
+.tabs--border-accent {
+  --tabs-border-color: var(--bs-accent);
+}
+
+.tabs--active-bg-black {
+  --tabs-active-bg: var(--bs-black);
+  --tabs-active-color: #fff;
+}
+
+.tabs--border-black {
+  --tabs-border-color: var(--bs-black);
+}
+
+.tabs--active-bg-white {
+  --tabs-active-bg: var(--bs-white);
+  --tabs-active-color: #000;
+}
+
+.tabs--border-white {
+  --tabs-border-color: var(--bs-white);
 }

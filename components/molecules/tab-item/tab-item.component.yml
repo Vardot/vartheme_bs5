@@ -1,0 +1,27 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Tab Item
+description: The name of one tab. Place it in the Tab items slot of a Tabs component.
+group: Layout
+props:
+  type: object
+  required:
+    - title
+  properties:
+    title:
+      type: string
+      title: Title
+      description: Name shown on the tab.
+      examples:
+        - Tab title
+    url:
+      type: string
+      title: URL
+      description: Only for Tabs without Tab Panes. The tab then works as a plain link.
+      format: uri-reference
+    is_active:
+      type: boolean
+      title: Active
+      description: Open this tab first. When no tab is active, the first one is open.
+      default: false
+      examples:
+        - false

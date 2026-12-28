@@ -1,0 +1,49 @@
+import { Meta, Source, Canvas, Controls, Stories } from '@storybook/addon-docs/blocks';
+import * as TabsStories from './tabs.stories.json';
+import templateSource from './tabs.twig?raw';
+
+<Meta of={TabsStories} name="Docs" />
+
+# Tabs
+
+Shows one pane of content at a time, with Bootstrap tabs or pills. Each **Tab Item** opens the **Tab Pane** at the same position.
+
+- `active_bg` colors the open tab; its text turns black or white by itself
+- `border_color` colors the line under the tabs
+- Without Tab Panes the tabs work as plain links
+
+> ### Bootstrap documentation
+> - [Navs and tabs](https://getbootstrap.com/docs/5.3/components/navs-tabs/)
+> - [Pills](https://getbootstrap.com/docs/5.3/components/navs-tabs/#pills)
+
+## Properties
+
+<Canvas of={TabsStories.Default} />
+<Controls of={TabsStories.Default} />
+
+## Stories
+
+<Stories of={TabsStories} />
+
+## Example
+
+```twig
+{% embed 'vartheme_bs5:tabs' with { shape: 'pills' } only %}
+  {% block items %}
+    {{ include('vartheme_bs5:tab-item', { title: 'Opening hours' }, with_context: false) }}
+    {{ include('vartheme_bs5:tab-item', { title: 'Getting here' }, with_context: false) }}
+  {% endblock %}
+  {% block panes %}
+    {% embed 'vartheme_bs5:tab-pane' only %}
+      {% block content %}<p>Monday to Friday, 9:00 to 20:00.</p>{% endblock %}
+    {% endembed %}
+    {% embed 'vartheme_bs5:tab-pane' only %}
+      {% block content %}<p>Trams 2 and 5 stop at Library Square.</p>{% endblock %}
+    {% endembed %}
+  {% endblock %}
+{% endembed %}
+```
+
+## Source code
+[//]: # (Twig Template source code)
+<Source code={templateSource} />

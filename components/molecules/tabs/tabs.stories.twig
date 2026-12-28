@@ -1,0 +1,261 @@
+{% stories Tabs with {
+  title: 'Layout/Tabs/Tabs',
+  parameters: {
+    componentSubtitle: 'Bootstrap tabs and pills',
+    docs: {
+      description: {
+        component: 'Shows one pane of content at a time. Each Tab Item opens the Tab Pane at the same position.',
+      },
+      story: {
+        inline: true,
+      },
+    },
+  },
+  argTypes: {
+    shape: {
+      name: 'Shape',
+      control: 'select',
+      defaultValue: 'tabs',
+      options: {
+        Tabs: 'tabs',
+        Pills: 'pills',
+      },
+    },
+    active_bg: {
+      name: 'Active tab color',
+      control: 'select',
+      defaultValue: 'default',
+      options: {
+        Default: 'default',
+        Primary: 'primary',
+        Secondary: 'secondary',
+        Tertiary: 'tertiary',
+        Accent: 'accent',
+        Success: 'success',
+        Danger: 'danger',
+        Warning: 'warning',
+        Info: 'info',
+        Light: 'light',
+        Dark: 'dark',
+        Black: 'black',
+        White: 'white',
+      },
+    },
+    border_color: {
+      name: 'Line color',
+      control: 'select',
+      defaultValue: 'default',
+      options: {
+        Default: 'default',
+        Primary: 'border-primary',
+        Secondary: 'border-secondary',
+        Tertiary: 'border-tertiary',
+        Accent: 'border-accent',
+        Success: 'border-success',
+        Danger: 'border-danger',
+        Warning: 'border-warning',
+        Info: 'border-info',
+        Light: 'border-light',
+        Dark: 'border-dark',
+        Black: 'border-black',
+        White: 'border-white',
+      },
+    },
+  },
+} %}
+
+{% story Default with {
+  name: 'Default',
+  args: {
+    shape: 'tabs',
+    active_bg: 'default',
+    border_color: 'default',
+  },
+} %}
+  {% set items %}
+    {{ include('vartheme_bs5:tab-item', {title: 'Opening hours'}, with_context: false) }}
+    {{ include('vartheme_bs5:tab-item', {title: 'Getting here'}, with_context: false) }}
+    {{ include('vartheme_bs5:tab-item', {title: 'Membership'}, with_context: false) }}
+  {% endset %}
+  {% set panes %}
+    {% set content %}<p>Monday to Friday, 9:00 to 20:00. Saturday, 10:00 to 17:00.</p>{% endset %}
+    {{ include('vartheme_bs5:tab-pane', {content: content}, with_context: false) }}
+    {% set content %}<p>Trams 2 and 5 stop at Library Square, two minutes on foot from the main entrance.</p>{% endset %}
+    {{ include('vartheme_bs5:tab-pane', {content: content}, with_context: false) }}
+    {% set content %}<p>Membership is free for residents. Bring a photo ID and proof of address.</p>{% endset %}
+    {{ include('vartheme_bs5:tab-pane', {content: content}, with_context: false) }}
+  {% endset %}
+  {{ include('vartheme_bs5:tabs', {
+    shape: shape,
+    active_bg: active_bg,
+    border_color: border_color,
+    items: items,
+    panes: panes,
+  }, with_context: false) }}
+{% endstory %}
+
+{% story Pills with {
+  name: 'Pills',
+  args: {
+    shape: 'pills',
+    active_bg: 'default',
+    border_color: 'default',
+  },
+} %}
+  {% set items %}
+    {{ include('vartheme_bs5:tab-item', {title: 'Opening hours'}, with_context: false) }}
+    {{ include('vartheme_bs5:tab-item', {title: 'Getting here'}, with_context: false) }}
+    {{ include('vartheme_bs5:tab-item', {title: 'Membership'}, with_context: false) }}
+  {% endset %}
+  {% set panes %}
+    {% set content %}<p>Monday to Friday, 9:00 to 20:00. Saturday, 10:00 to 17:00.</p>{% endset %}
+    {{ include('vartheme_bs5:tab-pane', {content: content}, with_context: false) }}
+    {% set content %}<p>Trams 2 and 5 stop at Library Square, two minutes on foot from the main entrance.</p>{% endset %}
+    {{ include('vartheme_bs5:tab-pane', {content: content}, with_context: false) }}
+    {% set content %}<p>Membership is free for residents. Bring a photo ID and proof of address.</p>{% endset %}
+    {{ include('vartheme_bs5:tab-pane', {content: content}, with_context: false) }}
+  {% endset %}
+  {{ include('vartheme_bs5:tabs', {
+    shape: shape,
+    active_bg: active_bg,
+    border_color: border_color,
+    items: items,
+    panes: panes,
+  }, with_context: false) }}
+{% endstory %}
+
+{% story ActiveColor with {
+  name: 'Active tab and line color',
+  args: {
+    shape: 'tabs',
+    active_bg: 'primary',
+    border_color: 'border-primary',
+  },
+} %}
+  {% set items %}
+    {{ include('vartheme_bs5:tab-item', {title: 'Opening hours'}, with_context: false) }}
+    {{ include('vartheme_bs5:tab-item', {title: 'Getting here'}, with_context: false) }}
+    {{ include('vartheme_bs5:tab-item', {title: 'Membership'}, with_context: false) }}
+  {% endset %}
+  {% set panes %}
+    {% set content %}<p>Monday to Friday, 9:00 to 20:00. Saturday, 10:00 to 17:00.</p>{% endset %}
+    {{ include('vartheme_bs5:tab-pane', {content: content}, with_context: false) }}
+    {% set content %}<p>Trams 2 and 5 stop at Library Square, two minutes on foot from the main entrance.</p>{% endset %}
+    {{ include('vartheme_bs5:tab-pane', {content: content}, with_context: false) }}
+    {% set content %}<p>Membership is free for residents. Bring a photo ID and proof of address.</p>{% endset %}
+    {{ include('vartheme_bs5:tab-pane', {content: content}, with_context: false) }}
+  {% endset %}
+  {{ include('vartheme_bs5:tabs', {
+    shape: shape,
+    active_bg: active_bg,
+    border_color: border_color,
+    items: items,
+    panes: panes,
+  }, with_context: false) }}
+{% endstory %}
+
+{% story ManyTabs with {
+  name: 'Many tabs',
+  args: {
+    shape: 'tabs',
+    active_bg: 'default',
+    border_color: 'default',
+  },
+} %}
+  {% set items %}
+    {{ include('vartheme_bs5:tab-item', {title: 'Overview'}, with_context: false) }}
+    {{ include('vartheme_bs5:tab-item', {title: 'Admissions'}, with_context: false) }}
+    {{ include('vartheme_bs5:tab-item', {title: 'Programs'}, with_context: false) }}
+    {{ include('vartheme_bs5:tab-item', {title: 'Tuition and fees'}, with_context: false) }}
+    {{ include('vartheme_bs5:tab-item', {title: 'Scholarships'}, with_context: false) }}
+    {{ include('vartheme_bs5:tab-item', {title: 'Campus life'}, with_context: false) }}
+    {{ include('vartheme_bs5:tab-item', {title: 'Accommodation'}, with_context: false) }}
+    {{ include('vartheme_bs5:tab-item', {title: 'Research'}, with_context: false) }}
+    {{ include('vartheme_bs5:tab-item', {title: 'Careers'}, with_context: false) }}
+    {{ include('vartheme_bs5:tab-item', {title: 'Contact and visits'}, with_context: false) }}
+  {% endset %}
+  {% set panes %}
+    {% set content %}<p>What the university offers at a glance.</p>{% endset %}
+    {{ include('vartheme_bs5:tab-pane', {content: content}, with_context: false) }}
+    {% set content %}<p>Applications open on 1 October.</p>{% endset %}
+    {{ include('vartheme_bs5:tab-pane', {content: content}, with_context: false) }}
+    {% set content %}<p>Forty degree programs in six faculties.</p>{% endset %}
+    {{ include('vartheme_bs5:tab-pane', {content: content}, with_context: false) }}
+    {% set content %}<p>Fees are due at the start of each semester.</p>{% endset %}
+    {{ include('vartheme_bs5:tab-pane', {content: content}, with_context: false) }}
+    {% set content %}<p>Three scholarships cover the full tuition.</p>{% endset %}
+    {{ include('vartheme_bs5:tab-pane', {content: content}, with_context: false) }}
+    {% set content %}<p>Clubs, sports and a student theater.</p>{% endset %}
+    {{ include('vartheme_bs5:tab-pane', {content: content}, with_context: false) }}
+    {% set content %}<p>Rooms are assigned from June.</p>{% endset %}
+    {{ include('vartheme_bs5:tab-pane', {content: content}, with_context: false) }}
+    {% set content %}<p>Twelve research centers.</p>{% endset %}
+    {{ include('vartheme_bs5:tab-pane', {content: content}, with_context: false) }}
+    {% set content %}<p>Meet employers at the spring fair.</p>{% endset %}
+    {{ include('vartheme_bs5:tab-pane', {content: content}, with_context: false) }}
+    {% set content %}<p>Campus tours leave every Thursday at 10:00.</p>{% endset %}
+    {{ include('vartheme_bs5:tab-pane', {content: content}, with_context: false) }}
+  {% endset %}
+  {{ include('vartheme_bs5:tabs', {
+    shape: shape,
+    active_bg: active_bg,
+    border_color: border_color,
+    items: items,
+    panes: panes,
+  }, with_context: false) }}
+{% endstory %}
+
+{% story DarkBackground with {
+  name: 'On a dark background',
+  args: {
+    shape: 'tabs',
+    active_bg: 'default',
+    border_color: 'default',
+  },
+} %}
+  {% set items %}
+    {{ include('vartheme_bs5:tab-item', {title: 'Opening hours'}, with_context: false) }}
+    {{ include('vartheme_bs5:tab-item', {title: 'Getting here'}, with_context: false) }}
+    {{ include('vartheme_bs5:tab-item', {title: 'Membership'}, with_context: false) }}
+  {% endset %}
+  {% set panes %}
+    {% set content %}<p>Monday to Friday, 9:00 to 20:00. Saturday, 10:00 to 17:00.</p>{% endset %}
+    {{ include('vartheme_bs5:tab-pane', {content: content}, with_context: false) }}
+    {% set content %}<p>Trams 2 and 5 stop at Library Square, two minutes on foot from the main entrance.</p>{% endset %}
+    {{ include('vartheme_bs5:tab-pane', {content: content}, with_context: false) }}
+    {% set content %}<p>Membership is free for residents. Bring a photo ID and proof of address.</p>{% endset %}
+    {{ include('vartheme_bs5:tab-pane', {content: content}, with_context: false) }}
+  {% endset %}
+  <div class="bg-dark text-white p-4">
+    {{ include('vartheme_bs5:tabs', {
+      shape: shape,
+      active_bg: active_bg,
+      border_color: border_color,
+      items: items,
+      panes: panes,
+    }, with_context: false) }}
+  </div>
+{% endstory %}
+
+{% story PlainLinks with {
+  name: 'Plain links, without panes',
+  args: {
+    shape: 'tabs',
+    active_bg: 'default',
+    border_color: 'default',
+  },
+} %}
+  {% set items %}
+    {{ include('vartheme_bs5:tab-item', {title: 'All news', url: '/news', is_active: true}, with_context: false) }}
+    {{ include('vartheme_bs5:tab-item', {title: 'Events', url: '/events'}, with_context: false) }}
+    {{ include('vartheme_bs5:tab-item', {title: 'Press releases', url: '/press'}, with_context: false) }}
+  {% endset %}
+  {{ include('vartheme_bs5:tabs', {
+    shape: shape,
+    active_bg: active_bg,
+    border_color: border_color,
+    items: items,
+  }, with_context: false) }}
+{% endstory %}
+
+{% endstories %}

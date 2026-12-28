@@ -1,19 +1,104 @@
 $schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
 name: Tabs
-description: Tabs
+description: Shows one pane of content at a time. Add a Tab Item for each name and a Tab Pane for its content, in the same order.
+group: Layout
 props:
   type: object
   properties:
     shape:
       type: string
       title: Shape
+      description: Tabs on a line, or rounded pills.
       enum:
         - tabs
         - pills
-    attributes:
-      type: Drupal\Core\Template\Attribute
-      title: Attributes
-      description: HTML attributes for the containing element.
+      meta:enum:
+        tabs: Tabs
+        pills: Pills
+      default: tabs
+      examples:
+        - tabs
+    active_bg:
+      type: string
+      title: Active tab color
+      description: Fill of the open tab. Its text turns black or white, whichever is readable.
+      enum:
+        - default
+        - primary
+        - secondary
+        - tertiary
+        - accent
+        - success
+        - danger
+        - warning
+        - info
+        - light
+        - dark
+        - black
+        - white
+      meta:enum:
+        default: Default
+        primary: Primary
+        secondary: Secondary
+        tertiary: Tertiary
+        accent: Accent
+        success: Success
+        danger: Danger
+        warning: Warning
+        info: Info
+        light: Light
+        dark: Dark
+        black: Black
+        white: White
+      default: default
+      examples:
+        - default
+    border_color:
+      type: string
+      title: Line color
+      description: Line under the tabs and frame of the open tab. Pills have no line.
+      enum:
+        - default
+        - border-primary
+        - border-secondary
+        - border-tertiary
+        - border-accent
+        - border-success
+        - border-danger
+        - border-warning
+        - border-info
+        - border-light
+        - border-dark
+        - border-black
+        - border-white
+      meta:enum:
+        default: Default
+        border-primary: Primary
+        border-secondary: Secondary
+        border-tertiary: Tertiary
+        border-accent: Accent
+        border-success: Success
+        border-danger: Danger
+        border-warning: Warning
+        border-info: Info
+        border-light: Light
+        border-dark: Dark
+        border-black: Black
+        border-white: White
+      default: default
+      examples:
+        - default
+
+slots:
+  items:
+    title: Tab items
+    description: One Tab Item for each tab.
+  panes:
+    title: Tab panes
+    description: One Tab Pane for each Tab Item, in the same order. Leave empty to use the tabs as plain links.
+
 libraryOverrides:
   dependencies:
     - vartheme_bs5/bs-tab-script
+    - core/drupal
+    - core/once

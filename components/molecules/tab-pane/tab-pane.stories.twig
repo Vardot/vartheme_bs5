@@ -1,0 +1,29 @@
+{% stories TabPane with {
+  title: 'Layout/Tabs/Tab pane',
+  parameters: {
+    componentSubtitle: 'The content of one tab',
+    docs: {
+      description: {
+        component: 'Place it in the Tab panes slot of a Tabs component, in the same order as the Tab Items.',
+      },
+      story: {
+        inline: true,
+      },
+    },
+  },
+} %}
+
+{% story Default with {
+  name: 'Default',
+} %}
+  {% set items %}
+    {{ include('vartheme_bs5:tab-item', {title: 'Opening hours'}, with_context: false) }}
+  {% endset %}
+  {% set content %}<p>Monday to Friday, 9:00 to 20:00. Saturday, 10:00 to 17:00.</p>{% endset %}
+  {% set panes %}
+    {{ include('vartheme_bs5:tab-pane', {content: content}, with_context: false) }}
+  {% endset %}
+  {{ include('vartheme_bs5:tabs', {items: items, panes: panes}, with_context: false) }}
+{% endstory %}
+
+{% endstories %}
