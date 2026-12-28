@@ -200,4 +200,8 @@ composer:
     - composer config --no-plugins allow-plugins.php-http/discovery true || true
     - composer config --no-plugins allow-plugins.tbachert/spi true || true
     - composer config --no-plugins allow-plugins.vardot/varbase-patches true || true
+    # drupal/core-recommended 11.4.9 allows masterminds/html5 ~2.10.0 only, and
+    # Composer refuses that version because of its advisories. Install the fixed
+    # one in its place until a core release allows it.
+    - composer require --no-update "masterminds/html5:2.13.1 as 2.10.0"
     - composer require --no-update vardot/varbase-patches:~10.1.0
