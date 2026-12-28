@@ -34,6 +34,19 @@
  *                   (btn-primary | btn-secondary | btn-success | btn-danger
  *                    | btn-warning | btn-info | btn-light | btn-dark | btn-link)
  *                   Defaults to `btn-primary`.
+ *
+ * Available attributes:
+ * - attributes: HTML attributes for the outer card element.
+ * - row_attributes: HTML attributes for the row wrapping media and body.
+ * - media_attributes: HTML attributes for the media column.
+ * - vertical_ratio_attributes: HTML attributes for the ratio wrapper around
+ *                               the image in image-top/image-bottom layouts.
+ * - body_wrapper_attributes: HTML attributes for the column wrapping the
+ *                             card body.
+ * - card_body_attributes: HTML attributes for the `.card-body` element.
+ * - heading_attributes: HTML attributes for the heading element.
+ * - text_attributes: HTML attributes for the supporting text element.
+ * - button_wrapper_attributes: HTML attributes for the button wrapper.
  */
 #}
 
@@ -109,17 +122,57 @@
 {% set heading_classes = ['card-title', 'h5', 'mb-2'] %}
 {% set text_classes = ['card-text', 'mb-0'] %}
 {% set button_wrapper_classes = ['mt-3'] %}
-{% set link_classes = ['stretched-link'] %}
+
+{# Logic: per-region attribute objects. #}
+{% if not row_attributes %}
+  {% set row_attributes = create_attribute() %}
+{% endif %}
+{% set row_attributes = row_attributes.addClass(row_classes) %}
+
+{% if not media_attributes %}
+  {% set media_attributes = create_attribute() %}
+{% endif %}
+{% set media_attributes = media_attributes.addClass(media_classes) %}
+
+{% if not vertical_ratio_attributes %}
+  {% set vertical_ratio_attributes = create_attribute() %}
+{% endif %}
+{% set vertical_ratio_attributes = vertical_ratio_attributes.addClass(vertical_ratio_classes) %}
+
+{% if not body_wrapper_attributes %}
+  {% set body_wrapper_attributes = create_attribute() %}
+{% endif %}
+{% set body_wrapper_attributes = body_wrapper_attributes.addClass(body_wrapper_classes) %}
+
+{% if not card_body_attributes %}
+  {% set card_body_attributes = create_attribute() %}
+{% endif %}
+{% set card_body_attributes = card_body_attributes.addClass(card_body_classes) %}
+
+{% if not heading_attributes %}
+  {% set heading_attributes = create_attribute() %}
+{% endif %}
+{% set heading_attributes = heading_attributes.addClass(heading_classes) %}
+
+{% if not text_attributes %}
+  {% set text_attributes = create_attribute() %}
+{% endif %}
+{% set text_attributes = text_attributes.addClass(text_classes) %}
+
+{% if not button_wrapper_attributes %}
+  {% set button_wrapper_attributes = create_attribute() %}
+{% endif %}
+{% set button_wrapper_attributes = button_wrapper_attributes.addClass(button_wrapper_classes) %}
 
 {# Print the HTML. #}
 {% set attributes = attributes.addClass(classes) %}
 <div{{ attributes }}>
-  <div{{ create_attribute().addClass(row_classes) }}>
+  <div{{ row_attributes }}>
     {% if has_media %}
-      <div{{ create_attribute().addClass(media_classes) }}>
+      <div{{ media_attributes }}>
         {% if is_vertical %}
           {% if use_ratio %}
-            <div{{ create_attribute().addClass(vertical_ratio_classes) }}>
+            <div{{ vertical_ratio_attributes }}>
               {{ include('vartheme_bs5:image', {
                 media: media,
                 ratio: media_ratio_class,
@@ -146,18 +199,18 @@
       </div>
     {% endif %}
 
-    <div{{ create_attribute().addClass(body_wrapper_classes) }}>
-      <div{{ create_attribute().addClass(card_body_classes) }}>
+    <div{{ body_wrapper_attributes }}>
+      <div{{ card_body_attributes }}>
         {% if heading_text is not empty %}
-          <h3{{ create_attribute().addClass(heading_classes) }}>{{ heading_text }}</h3>
+          <h3{{ heading_attributes }}>{{ heading_text }}</h3>
         {% endif %}
 
         {% if text is not empty %}
-          <p{{ create_attribute().addClass(text_classes) }}>{{ text }}</p>
+          <p{{ text_attributes }}>{{ text }}</p>
         {% endif %}
 
         {% if show_button %}
-          <div{{ create_attribute().addClass(button_wrapper_classes) }}>
+          <div{{ button_wrapper_attributes }}>
             {{ include('vartheme_bs5:button', {
               href: url,
               label: button_label_value,
