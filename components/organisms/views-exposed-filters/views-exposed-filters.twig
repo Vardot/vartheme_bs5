@@ -1,22 +1,48 @@
 {#
 /**
  * @file
- * Views exposed filters.
+ * Vartheme BS5 Starter Kit implementation for the Views Exposed Filters component.
  *
  * The exposed form of a view, wrapped so a theme can lay the filters out
  * without reaching for the form ID Views happens to generate.
  *
- * Available:
- * - layout: inline | stacked.
- * - utility_classes: extra Bootstrap utility classes.
- * - filters: the exposed form.
+ * Available properties:
+ * - layout: How the filters sit next to each other. (inline | stacked)
+ *           Defaults to `inline`.
+ * - utility_classes: An array of utility classes. Use to add extra
+ *                     Bootstrap utility classes or custom CSS classes
+ *                     over to the filter row.
+ *
+ * Available attributes:
+ * - attributes: HTML attributes for the containing element.
+ *
+ * Available slots:
+ * - filters: The exposed filter form of the view.
  */
 #}
+
+{# AI guidance:
+ # - Do not alter property descriptions or existing logic unless new
+ #   properties are added.
+ # - Keep the structure: 1) variables, 2) logical variable manipulations,
+ #   3) print the HTML.
+ # - Always handle classes as arrays with `merge` (never string
+ #   concatenation) to avoid duplicate classes and data type conflicts.
+ #}
+
+{# Variables: scalar props with schema defaults. #}
+{% set layout = layout|default('inline') %}
+{% set utility_classes = utility_classes|default([]) %}
+
+{# Logic: merge the wrapper classes as arrays. #}
 {% set classes = [
   'views-exposed-filters',
-  'views-exposed-filters--' ~ (layout|default('inline')),
-]|merge(utility_classes|default([])) %}
-<div{{ attributes.addClass(classes) }}>
+  'views-exposed-filters--' ~ layout,
+]|merge(utility_classes) %}
+
+{# Print the HTML. #}
+{% set attributes = attributes.addClass(classes) %}
+<div{{ attributes }}>
   {% block filters %}
     {{ filters }}
   {% endblock %}
