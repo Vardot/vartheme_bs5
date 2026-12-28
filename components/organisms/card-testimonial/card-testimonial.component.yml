@@ -36,6 +36,7 @@ props:
         - "Engineer, Technical Services"
     media:
       $ref: json-schema-definitions://canvas.module/image
+      type: object
       title: Avatar image (optional)
       examples:
         - src: "assets/avatar-placeholder.svg"
