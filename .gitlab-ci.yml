@@ -15,10 +15,8 @@
 # test     - pull the cache, restore the dump in seconds, serve the site and
 #            drive it through the browser.
 #
-# The install and test jobs are `allow_failure: true` until composer resolves
-# on Drupal 12 (no Drupal 12 release yet of the drupal_cms_* recipes,
-# recipe_installer_kit, or the pending Varbase base recipe 1.1.x lines). Set them
-# back to `false` then. The PHP lint job is a gate.
+# Contrib without a Drupal 12 release yet resolves through Drupal Lenient, in
+# this pipeline only. The PHP lint, install and test jobs are gates.
 #
 # = Automated Functional Acceptance Testing (varbase-e2e) =
 ################################################################################
@@ -106,12 +104,11 @@ variables:
   # theme's composer.json carries no version key, so the advertised version is
   # derived from the branch the commit is FOR. No release has to edit this file.
   stage_theme_source:
-    # The branch the commit is FOR, which is the MR target, or the default
-    # branch on a branch pipeline. Anything that is not a Drupal version branch
-    # falls back: a runner that cannot resolve the default branch hands us a
-    # name like "main", and "main-dev" is not a version composer can parse.
+    # The branch the commit is FOR: the MR target, or the branch itself on a
+    # branch pipeline. Anything that is not a version branch, such as an issue
+    # branch, falls back to this branch: its name is not a version for Composer.
     - |
-      THEME_BRANCH="${CI_MERGE_REQUEST_TARGET_BRANCH_NAME:-${CI_DEFAULT_BRANCH:-}}"
+      THEME_BRANCH="${CI_MERGE_REQUEST_TARGET_BRANCH_NAME:-${CI_COMMIT_BRANCH:-}}"
       case "$THEME_BRANCH" in
         [0-9]*.[0-9]*.x) ;;
         *) THEME_BRANCH="5.1.x" ;;
@@ -151,8 +148,7 @@ variables:
 # the Varbase Starter 2.0.x site template, rendering through this checkout of the
 # theme. Dump the database and cache the built tree for the test job.
 "📦 Install the Varbase Starter host":
-  # Blocked upstream until composer resolves on Drupal 12; see the header.
-  allow_failure: true
+  allow_failure: false
   stage: pre-test
   image: mcr.microsoft.com/playwright:v1.63.0-noble
   needs: []
@@ -178,6 +174,27 @@ variables:
     - composer create-project $HOST_PROJECT "$SITE_DIR" --no-interaction --no-install --no-scripts
     - cd "$SITE_DIR"
     - composer config minimum-stability dev
+    - composer config prefer-stable true
+    # CI only: contrib without a Drupal 12 release yet resolves through Drupal
+    # Lenient, with the allowed list and the patches of the Varbase 11.1.x line.
+    - composer config allow-plugins.cweagans/composer-patches true
+    - composer config allow-plugins.vardot/varbase-patches true
+    - composer config allow-plugins.oomphinc/composer-installers-extender true
+    - composer config allow-plugins.mglaman/composer-drupal-lenient true
+    - composer global config --no-interaction allow-plugins.mglaman/composer-drupal-lenient true
+    - composer global require --no-interaction --no-progress mglaman/composer-drupal-lenient:^2.0
+    - composer require mglaman/composer-drupal-lenient:^2.0 --no-update
+    - curl -fsSL "https://git.drupalcode.org/project/varbase_project/-/raw/11.1.x/composer.json" -o /tmp/varbase_project.composer.json
+    - |
+      composer config --json extra.drupal-lenient.allowed-list "$(php -r 'echo json_encode(json_decode(file_get_contents("/tmp/varbase_project.composer.json"), TRUE)["extra"]["drupal-lenient"]["allowed-list"]);')"
+    - composer config --json extra.enable-patching true
+    - composer config --json extra.composer-exit-on-patch-failure true
+    - composer config --json extra.composer-patches.allowed-dependency-patches '["vardot/varbase-patches","vardot/drupal-core-patches"]'
+    - composer require vardot/varbase-patches:11.1.x-dev --no-update
+    # CI only, temporary: Recipe Installer Kit 1.0.4 requires Drush ^13, which
+    # does not install on Drupal 12; use the upstream MR !26 (#3574343).
+    - composer config repositories.recipe-installer-kit-mr26 vcs https://git.drupalcode.org/issue/recipe_installer_kit-3574343.git
+    - composer require --no-update "drupal/recipe_installer_kit:dev-3574343-allow-drush-15-for#45cdcf07b1b6bdd2aeebc19ec7e17b48498dbc70 as 1.0.4"
     # Disable recipe unpacking BEFORE the first require, or requiring the site
     # template unpacks its recipe dependencies into the root composer.json and
     # removes the packages, so recipes/varbase_starter never exists.
@@ -213,6 +230,9 @@ variables:
     - test -d web/themes/contrib/vartheme_bs5
     - diff -q "$THEME_SRC/vartheme_bs5.info.yml" web/themes/contrib/vartheme_bs5/vartheme_bs5.info.yml
     - mkdir -p web/sites/default/files && chmod -R 0777 web/sites/default
+    # dr takes the host from the globals; without one the file addresses of the
+    # sample content are not valid.
+    - export HTTP_HOST=default
     - $DR install "$SITE_DIR/recipes/varbase_starter" --password="$DRUPAL_ADMIN_PASSWORD" --site-name="Vartheme BS5" --langcode=en
     # dr install always names user 1 "admin".
     - $DPHP '\Drupal\user\Entity\User::load(1)->setUsername(getenv("DRUPAL_ADMIN_USERNAME"))->setEmail("webmaster@vardot.com")->save();'
@@ -232,8 +252,7 @@ variables:
 
 # = test = the Varbase functional testing suite (accessibility).
 "🧪 varbase-e2e (accessibility)":
-  # Blocked upstream until composer resolves on Drupal 12; see the header.
-  allow_failure: true
+  allow_failure: false
   stage: test
   image: mcr.microsoft.com/playwright:v1.63.0-noble
   needs: ["📦 Install the Varbase Starter host"]
@@ -258,7 +277,9 @@ variables:
     - mkdir -p $WEB_ROOT/sites/default/files && gunzip -c $CI_PROJECT_DIR/vartheme-bs5-host-db.sqlite.gz > $WEB_ROOT/sites/default/files/.sqlite
     - $DR cache:rebuild
   script:
-    - PHP_CLI_SERVER_WORKERS=8 $DR server --host 127.0.0.1 --port 8888 --suppress-login > $CI_PROJECT_DIR/runserver.log 2>&1 &
+    # Not "dr server": its boot does not load the .module files, and it stops
+    # on a procedural hook_entity_type_build() (Inline Entity Form).
+    - (cd "$WEB_ROOT" && PHP_CLI_SERVER_WORKERS=8 php -S 127.0.0.1:8888 .ht.router.php > "$CI_PROJECT_DIR/runserver.log" 2>&1 &)
     # Fail here rather than inside the suite if the host never came up: a
     # connection refused reported as 50 red scenarios hides the real cause.
     - |
