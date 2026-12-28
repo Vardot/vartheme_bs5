@@ -1,0 +1,32 @@
+import { Title, Subtitle, Description, Source, Meta, Primary, Stories, Controls } from '@storybook/addon-docs/blocks';
+import * as comStories from './input-email.stories.json';
+import templateSource from './input-email.twig?raw';
+
+<Meta of={comStories} name="Docs"/>
+
+<Title />
+<Subtitle />
+<Description />
+
+> ### Bootstrap documentation
+> * [Form control](https://getbootstrap.com/docs/5.3/forms/form-control/)
+
+<Primary />
+
+## Properties
+<Controls />
+
+<Stories of={comStories} />
+
+## Attributes
+* `attributes`: HTML attributes for the input element (provided automatically by Drupal).
+
+## Slots
+* N/A
+
+## Notes
+* The HTML `type` is fixed to `email` for this component — it is not a configurable prop, matching the sibling input-checkbox/input-submit components.
+* A form element of Drupal brings its own attributes, such as the name and the value; the component adds the type and the classes.
+
+## Source code
+<Source code={templateSource} />

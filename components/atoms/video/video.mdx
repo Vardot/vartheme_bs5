@@ -1,0 +1,47 @@
+import { Title, Subtitle, Description, Source, Meta, Primary, Stories, Controls } from '@storybook/addon-docs/blocks';
+import * as comStories from './video.stories.json';
+import templateSource from './video.twig?raw';
+
+<Meta of={comStories} name="Docs"/>
+
+<Title />
+<Subtitle />
+<Description />
+
+> ### Bootstrap documentation
+> * [Ratio helper](https://getbootstrap.com/docs/5.3/helpers/ratio/)
+
+<Primary />
+
+## Properties
+<Controls />
+
+<Stories of={comStories} />
+
+## Attributes
+* `attributes` / `figure_attributes`: The `<figure>` wrapper.
+* `ratio_attributes`: The responsive ratio wrapper.
+
+## Slots
+* N/A
+
+## Notes
+* Renders a `<video>` element only when `video_file.src` is present; otherwise only the empty ratio box is shown on the front end (the picker placeholder only appears in the Canvas editor).
+* `video_file.poster` is rendered as the `poster` attribute when present.
+
+## Example
+
+```twig
+{% include 'vartheme_bs5:video' with {
+  video_file: {
+    src: '/sites/default/files/media/sample.mp4',
+    poster: '/sites/default/files/media/sample-poster.jpg'
+  },
+  ratio: '16x9',
+  loading: 'lazy',
+  extra_classes: 'rounded shadow'
+} only %}
+```
+
+## Source code
+<Source code={templateSource} />

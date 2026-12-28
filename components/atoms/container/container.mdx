@@ -1,0 +1,41 @@
+import { Title, Subtitle, Description, Source, Meta, Primary, Stories, Controls } from '@storybook/addon-docs/blocks';
+import * as comStories from './container.stories.json';
+import templateSource from './container.twig?raw';
+
+<Meta of={comStories} name="Docs"/>
+
+<Title />
+<Subtitle />
+<Description />
+
+> ### Bootstrap documentation
+> * [Containers](https://getbootstrap.com/docs/5.3/layout/containers/)
+
+<Primary />
+
+## Properties
+<Controls />
+
+<Stories of={comStories} />
+
+## Attributes
+* `attributes`: HTML attributes for the containing element.
+
+## Slots
+* `children`: The content placed inside the container.
+
+## Example
+
+```twig
+{% embed 'vartheme_bs5:container' with {
+  withContainer: true,
+  container_utility_classes: ['bg-light', 'py-4'],
+} %}
+  {% block children %}
+    <p>Container content</p>
+  {% endblock %}
+{% endembed %}
+```
+
+## Source code
+<Source code={templateSource} />

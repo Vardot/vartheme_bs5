@@ -1,0 +1,45 @@
+import { Title, Subtitle, Description, Source, Meta, Primary, Stories, Controls } from '@storybook/addon-docs/blocks';
+import * as comStories from './figure.stories.json';
+import templateSource from './figure.twig?raw';
+
+<Meta of={comStories} name="Docs"/>
+
+<Title />
+<Subtitle />
+<Description />
+
+> ### Bootstrap documentation
+> * [Figures](https://getbootstrap.com/docs/5.3/content/figures/)
+
+<Primary />
+
+## Properties
+<Controls />
+
+<Stories of={comStories} />
+
+## Attributes
+* `attributes`: Attributes for the `<figure>` root element.
+* `caption_attributes`: HTML attributes for the `<figcaption>` element.
+
+## Slots
+* `image`: The image content.
+* `caption`: The figure caption content.
+
+## Example
+
+```twig
+{% embed 'vartheme_bs5:figure' with {
+  figure_utility_classes: ['text-center'],
+} %}
+  {% block image %}
+    <img src="/path/to/image.jpg" class="figure-img img-fluid" alt="...">
+  {% endblock %}
+  {% block caption %}
+    A caption describing the image above.
+  {% endblock %}
+{% endembed %}
+```
+
+## Source code
+<Source code={templateSource} />
