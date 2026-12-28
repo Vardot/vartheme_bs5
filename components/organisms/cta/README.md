@@ -45,9 +45,11 @@ Use this component when you need a prominent hero/CTA band that can:
 
 ### Button
 
-- `button_text`: optional primary button label
-- `button_url`: optional primary button URL (a button renders only when both text and URL are provided)
+- `button_text`: optional primary button label; defaults to empty (no button renders)
+- `button_url`: optional primary button URL (a button renders only when both text and URL are provided); defaults to empty
 - `button_variant`: Bootstrap button variant — `btn-primary`, `btn-secondary`, `btn-success`, `btn-danger`, `btn-warning`, `btn-info`, `btn-light`, `btn-dark`, `btn-outline-primary`, `btn-outline-secondary`, `btn-outline-success`, `btn-outline-danger`, `btn-outline-warning`, `btn-outline-info`, `btn-outline-light`, `btn-outline-dark`, `btn-link`; defaults to `btn-primary`
+- `button_size`: Bootstrap button size — `btn-sm`, `btn-md`, `btn-lg`; defaults to `btn-md`
+- `button_new_tab`: open the primary button's link in a new tab; defaults to `false`
 
 ## Slots
 

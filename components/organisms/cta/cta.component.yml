@@ -211,3 +211,25 @@ props:
         btn-outline-light: Outline light
         btn-outline-dark: Outline dark
         btn-link: Link
+    button_size:
+      type: string
+      title: Button size
+      description: Bootstrap button size class for the primary button.
+      enum:
+        - btn-sm
+        - btn-md
+        - btn-lg
+      default: btn-md
+      examples:
+        - btn-md
+      meta:enum:
+        btn-sm: Small
+        btn-md: Medium (default)
+        btn-lg: Large
+    button_new_tab:
+      type: boolean
+      title: Open in new tab
+      description: Open the primary button's link in a new browser tab.
+      default: false
+      examples:
+        - false
