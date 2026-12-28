@@ -100,6 +100,7 @@
   {% if render_raw %}
     {{ output|raw }}
   {% else %}
-    {{ output }}
+    {# The text without its tags still holds entities such as "&amp;". #}
+    {{ { '#markup': output } }}
   {% endif %}
 </div>

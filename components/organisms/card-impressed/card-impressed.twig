@@ -70,6 +70,9 @@
 {% set use_stretched_link = stretched_link and (link_url is not empty) %}
 {% set media_position_classes = (media_position == 'bottom') ? ['flex-column-reverse'] : [] %}
 
+{# Logic: a card with a border or a background has the corners itself, otherwise the picture has them. #}
+{% set has_frame = card_border or background_color != 'bg-transparent' %}
+
 {# Logic: class arrays merged into attributes. #}
 {% set attributes = attributes.addClass([
   'card',
@@ -78,7 +81,7 @@
   'overflow-hidden',
   'position-relative',
   background_color,
-  (card_border ? corner_style : ''),
+  (has_frame ? corner_style : ''),
   (card_border ? 'border' : 'border-0'),
   box_shadow,
   (use_stretched_link ? 'position-relative' : ''),
@@ -89,8 +92,8 @@
   'card-img',
   'card-img-' ~ media_position,
   'position-relative',
-  (not card_border ? corner_style : ''),
-  (not card_border ? 'overflow-hidden' : ''),
+  (not has_frame ? corner_style : ''),
+  (not has_frame ? 'overflow-hidden' : ''),
 ]|merge(card_impressed_media_utility_classes)|filter(v => v is not empty)) %}
 
 {% set card_body_attributes = create_attribute().addClass([
@@ -152,7 +155,7 @@
   <div{{ card_body_attributes }}>
     {% if has_content_slot %}
       {{ content_slot }}
-    {% else %}
+    {% elseif canvas_is_preview|default(false) %}
       <div{{ content_placeholder_attributes }}>Drop content here</div>
     {% endif %}
   </div>
@@ -164,7 +167,8 @@
   {{ content_markup }}
 
   {% if use_stretched_link %}
-    {% set _link_accessible_label = content_slot|striptags|trim %}
+    {# As markup, so that the attribute decodes the text once: "won't", not "won&#039;t". #}
+    {% set _link_accessible_label = { '#markup': content_slot|striptags|trim }|render %}
     {{ include('vartheme_bs5:link', {
       url: link_url,
       target: link_target,

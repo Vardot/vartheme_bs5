@@ -48,6 +48,20 @@ Feature: Vartheme BS5 - Accessibility - Rule regressions
       | /blog/community-behind-varbase-support-and-collaboration |
       | /search                                                  |
       | /user/login                                              |
+      | /vartheme-bs5-page-that-does-not-exist                   |
+
+  # A name such as "Won&#039;t" is read out code by code.
+  Scenario Outline: Check that no name holds character codes on <path>
+    Given I am an anonymous user
+    When I go to "<path>"
+    Then "[aria-label]" should be attached
+     And "[aria-label*='&amp;'], [aria-label*='&#']" should have a count of 0
+
+    Examples:
+      | path    |
+      | /       |
+      | /blog   |
+      | /search |
 
   # An icon font glyph is a character: a screen reader reads it out unless the
   # icon is hidden from it.

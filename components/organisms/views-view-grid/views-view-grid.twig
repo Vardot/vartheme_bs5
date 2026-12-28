@@ -61,11 +61,9 @@
 
 {% if title %}
   {{ include('vartheme_bs5:heading', {
-      html_tag: 'h3',
-      content: title,
-      attributes: create_attribute(),
-    },
-  ) }}
+      heading_text: title,
+      level: 3,
+    }, with_context: false) }}
 {% endif %}
 
 {% if rows is iterable %}

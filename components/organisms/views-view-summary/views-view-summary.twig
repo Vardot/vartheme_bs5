@@ -35,7 +35,7 @@
   {% set list_item_content = row.link %}
 
   {% if options.count %}
-    {% set list_item_content = list_item_content ~ '(' ~ row.count ~ ')' %}
+    {% set list_item_content = list_item_content ~ ' (' ~ row.count ~ ')' %}
   {% endif %}
 
   {%
@@ -53,9 +53,8 @@
 <div class="item-list">
   {{
     include('vartheme_bs5:list-group', {
-      type: 'ul',
-      rows: list_group_rows,
-      list_group_utility_classes: ['views-summary'],
+      items: list_group_rows|map(row => { content: row }),
+      utility_classes: ['views-summary'],
     }, with_context: false)
   }}
 </div>

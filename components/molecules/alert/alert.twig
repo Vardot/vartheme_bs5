@@ -45,7 +45,7 @@
     {{ include('vartheme_bs5:heading', {
       heading_text: heading|render|striptags|trim,
       level: 4,
-      extra_classes: 'alert-heading',
+      attributes: create_attribute({ class: ['alert-heading'] }),
     }, false) }}
   {% endif %}
 

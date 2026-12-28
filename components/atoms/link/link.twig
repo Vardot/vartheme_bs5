@@ -7,6 +7,7 @@
  *
  * Available properties:
  * - url: URL Link
+ * - target: Where the link opens (_self|_blank).
  * - color: Bootstrap includes several predefined button styles, each serving its own
  *          semantic purpose, with a few extras thrown in for more control.
  *          (primary|secondary|success|danger|warning|info|light|dark|body-emphasis)
@@ -54,6 +55,11 @@
 
 {% if url %}
   {% set attributes = attributes.setAttribute('href', url) %}
+{% endif %}
+
+{# Logic: a link that opens in a new tab. #}
+{% if target|default('') == '_blank' %}
+  {% set attributes = attributes.setAttribute('target', '_blank').setAttribute('rel', 'noopener noreferrer') %}
 {% endif %}
 
 {# Print the HTML. #}

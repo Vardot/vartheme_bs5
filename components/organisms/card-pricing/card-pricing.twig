@@ -83,7 +83,7 @@
 {% set price_heading_attributes = create_attribute().addClass(['display-6', 'fw-semibold', 'mb-0']) %}
 {% set data_attributes = create_attribute()
   .setAttribute('value', price|default('')|e)
-  .setAttribute('data-currency', currency_code|e)
+  .setAttribute('data-currency', currency_code)
   .addClass(['d-inline-flex', 'align-items-start', 'gap-1']) %}
 {% set symbol_attributes = create_attribute().addClass(['fs-5']) %}
 {% set period_attributes = create_attribute().addClass(['opacity-75']) %}

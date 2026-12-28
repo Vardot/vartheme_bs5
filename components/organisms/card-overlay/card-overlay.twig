@@ -55,6 +55,7 @@
 {# Logic: class arrays merged into attributes. #}
 {% set attributes = attributes.addClass([
   'card',
+  'card-overlay',
   'overflow-hidden',
   'position-relative',
   box_shadow,
@@ -100,6 +101,7 @@
   ratio: ratio,
   width: 'w-100',
   fit: fit,
+  cover_fill: true,
   extra_classes: ['d-block', 'img-fluid', 'w-100', 'card-img']|join(' '),
   loading: media_image.loading|default('lazy'),
   sizes: media_image.sizes|default(''),
@@ -119,14 +121,15 @@
     <div{{ card_body_attributes }}>
       {% if has_content_slot %}
         {{ content_slot }}
-      {% else %}
+      {% elseif canvas_is_preview|default(false) %}
         <div{{ empty_state_attributes }}>Drop content here</div>
       {% endif %}
     </div>
   </div>
 
   {% if use_stretched_link %}
-    {% set _link_accessible_label = content_slot|striptags|trim %}
+    {# As markup, so that the attribute decodes the text once: "won't", not "won&#039;t". #}
+    {% set _link_accessible_label = { '#markup': content_slot|striptags|trim }|render %}
     {{ include('vartheme_bs5:link', {
       url: link_url,
       target: link_target,

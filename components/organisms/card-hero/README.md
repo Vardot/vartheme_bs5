@@ -30,7 +30,7 @@ Use this component when you need a hero/feature card that can:
 
 ### Content
 
-- `title`: heading text; defaults to `Demo title`
+- `title`: heading text; leave it empty for no heading
 - `heading_tag`: heading element — `h2`, `h3`, `h4`, `h5`, `h6`; defaults to `h2`
 - `content_text`: rich HTML body content
 - `content_color`: content text color — `text-dark` or `text-white`; defaults to `text-dark`

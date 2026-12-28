@@ -49,29 +49,21 @@ Varbase Starter content. A rename there is a suite change here.
 | `01-05-hero-slider-accessibility.feature` | The hero slider organism |
 | `01-06-short-pager.feature` | The short pager of a listing (Views "Mini pager") |
 
-## Two things the scenarios cannot say themselves
+## What the scenarios cannot say themselves
 
-**The hero slider audit is the target size regression gate.** Vartheme BS5
-5.0.4 spaced the hero slider indicators 24px apart between centres for WCAG 2.2
-SC 2.5.8, with `gap: 1rem` on `.carousel-indicators` in
+**The hero slider audit is the target size regression gate.** An indicator of
+the hero slider is a dot of 8px with a transparent border of 8px, which makes it
+a target of 24px (WCAG 2.2 SC 2.5.8). The rule is in
 `components/organisms/hero-slider-container/hero-slider-container.scss`. The
 scenario that pins it is *Check that the hero slider passes a WCAG AA
 accessibility audit*, because that step runs axe with the WCAG 2.2 AA tag.
 
 Do not replace it with `should not violate the accessibility rule "target-size"`.
 That step runs axe with no tag filter, `target-size` is not in axe's default
-rule set, so the rule never runs and the scenario passes whatever the spacing
-is. Verified against axe-core 4.13.0: removing the `gap` turns the audit
-scenario red with `target-size (4 nodes)` and leaves the rule-named form green.
+rule set, so the rule never runs and the scenario passes whatever the size is.
 
-**Four pages are gated at critical rather than serious.** `/features`,
-`/about-varbase`, `/contact-us` and `/blog` each carry a serious
-`color-contrast` finding: `#0d6efd` on `#f3f1ef` at 3.99:1, a
-`btn-outline-primary` inside a `bg-secondary-subtle` card, plus the Views
-exposed filter Reset button on `/blog` at 2.24:1. Those are colour decisions,
-not a defect in this suite. Every other page is gated at serious, which since
-varbase-e2e 2.0.7 covers critical too. Raising those four to serious is
-blocked on the contrast finding being resolved.
+**Every page is gated at serious**, which since varbase-e2e 2.0.7 covers
+critical too.
 
 ## Tags
 

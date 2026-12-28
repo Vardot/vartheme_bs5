@@ -113,14 +113,15 @@
     {# Drag & drop content slot #}
     {% if has_content_slot %}
       {{ content_slot }}
-    {% else %}
+    {% elseif canvas_is_preview|default(false) %}
       <div{{ content_placeholder_attributes }}>Drop content here</div>
     {% endif %}
 
   </div>
 
   {% if use_stretched_link %}
-    {% set _link_accessible_label = content_slot|striptags|trim %}
+    {# As markup, so that the attribute decodes the text once: "won't", not "won&#039;t". #}
+    {% set _link_accessible_label = { '#markup': content_slot|striptags|trim }|render %}
     {{ include('vartheme_bs5:link', {
       url: link_url,
       target: link_target,

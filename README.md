@@ -2,7 +2,7 @@
 
 # Vartheme BS5
 [![pipeline status](https://git.drupalcode.org/project/vartheme_bs5/badges/5.0.x/pipeline.svg)](https://git.drupalcode.org/project/vartheme_bs5/-/pipelines)
-[![Vartheme BS5](https://img.shields.io/badge/Vartheme%20BS5-5.0.0-0d6efc?labelColor=001d38&style=flat-square)](https://git.drupalcode.org/project/vartheme_bs5/-/pipelines?ref=5.0.0)
+[![Vartheme BS5](https://img.shields.io/gitlab/v/tag/project%2Fvartheme_bs5?gitlab_url=https%3A%2F%2Fgit.drupalcode.org&filter=5.0.*&sort=semver&label=Vartheme%20BS5&labelColor=001d38&color=0d6efc&style=flat-square)](https://git.drupalcode.org/project/vartheme_bs5/-/tags)
 [![Automated Functional Testing](https://git.drupalcode.org/project/varbase_project/badges/11.0.x/pipeline.svg)](https://git.drupalcode.org/project/varbase_project/-/pipelines)
 
 A Starterkit theme for Varbase websites.
@@ -37,7 +37,7 @@ You can read a guide on how to install node here:
 https://docs.npmjs.com/getting-started/installing-node
 
 If you prefer to use [Yarn](https://yarnpkg.com) instead of npm, install Yarn by
-following the guide [here](https://yarnpkg.com/docs/install).
+following the guide [here](https://yarnpkg.com/getting-started/install).
 
 #### Step 2
 

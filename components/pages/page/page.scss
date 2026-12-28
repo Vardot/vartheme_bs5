@@ -7,3 +7,10 @@
     flex-grow: 1;
   }
 }
+
+// The page template editor of Drupal Canvas shows the whole page inside the
+// content area of a page. There it has the full width, as on the site.
+.page-container:has(.page) {
+  max-width: none;
+  padding-inline: 0;
+}

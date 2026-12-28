@@ -126,7 +126,7 @@
 {# Logic: branch-specific structural attributes for the link or button. #}
 {% if href_value %}
   {% set attributes = attributes
-    .setAttribute('href', href_value|e)
+    .setAttribute('href', href_value)
     .addClass(classes)
     .setAttribute('target', target_attr)
   %}

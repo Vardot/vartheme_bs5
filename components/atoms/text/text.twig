@@ -8,7 +8,7 @@
  *
  * Available properties:
  * - text: HTML content. Make sure this content is filtered/safe before
- *         rendering. Defaults to `<p>Lorem ipsum dolor sit amet.</p>`.
+ *         rendering. Without a text, nothing is printed.
  * - text_size: Bootstrap font-size utility class to apply.
  *              (none | fs-6 | fs-5 | fs-4 | fs-3) Defaults to `none`.
  * - text_color: Bootstrap text color utility class to apply.
@@ -32,7 +32,7 @@
  #}
 
 {# Variables: scalar props with schema defaults. #}
-{% set text = text|default('<p>Lorem ipsum dolor sit amet.</p>') %}
+{% set text = text|default('') %}
 {% set text_size = text_size|default('none') %}
 {% set text_color = text_color|default('text-body') %}
 
@@ -43,8 +43,10 @@
 {# Logic: merge text classes as arrays. #}
 {% set classes = ['rich-text']|merge(size_classes)|merge(color_classes) %}
 
-{# Print the HTML. #}
+{# Print the HTML, only when there is text: an empty bound value prints nothing. #}
 {% set attributes = attributes.addClass(classes) %}
+{% if text|render|trim is not empty %}
 <div {{ attributes }}>
   {{ text|raw }}
 </div>
+{% endif %}
