@@ -11,6 +11,13 @@ props:
       items:
         type: 'string'
       description: Use to add extra Bootstrap utility classes or custom CSS classes over to this to this component.
+    bs_form_control:
+      type: boolean
+      title: Has Bootstrap Form Control class
+      description: Have class `.form-control` related to input type.
+      default: true
+      examples:
+        - true
     size:
       type: string
       title: Size
