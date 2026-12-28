@@ -7,6 +7,7 @@ props:
   properties:
     video_file:
       $ref: json-schema-definitions://canvas.module/video
+      type: object
       title: Video (upload/select)
       description: Upload or select a video from the Media Library.
 
