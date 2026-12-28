@@ -32,6 +32,10 @@
 {# Logic: merge figure classes as arrays. #}
 {% set classes = ['figure']|merge(figure_utility_classes ? figure_utility_classes : []) %}
 
+{# Logic: drag & drop caption slot, or a `caption` variable. #}
+{% set caption_slot %}{% block caption %}{{ caption }}{% endblock %}{% endset %}
+{% set has_caption_slot = caption_slot|render|trim is not empty %}
+
 {# Logic: per-region attributes object for the caption. #}
 {% set caption_attributes = caption_attributes|default(create_attribute()) %}
 {% set caption_attributes = caption_attributes.addClass('figure-caption') %}
@@ -39,9 +43,11 @@
 {# Print the HTML. #}
 {% set attributes = attributes.addClass(classes) %}
 <figure{{ attributes }}>
-  {{ image }}
+  {% block image %}
+    {{ image }}
+  {% endblock %}
 
-  {% if caption %}
-    <figcaption{{ caption_attributes }}>{{ caption }}</figcaption>
+  {% if has_caption_slot %}
+    <figcaption{{ caption_attributes }}>{{ caption_slot }}</figcaption>
   {% endif %}
 </figure>
