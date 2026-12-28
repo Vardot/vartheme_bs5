@@ -1,0 +1,6 @@
+@import "../../defaults";   // Global component defaults.
+
+// The name stays as the person wrote it.
+.user__name {
+  text-transform: none;
+}
