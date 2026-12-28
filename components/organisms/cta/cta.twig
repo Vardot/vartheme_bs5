@@ -94,11 +94,8 @@
 {% set has_primary_btn = btn_text and btn_url %}
 
 {# Logic: actions slot. #}
-{% set slot_actions = '' %}
-{% if slots is defined and slots.actions is defined %}
-  {% set slot_actions = slots.actions|render %}
-{% endif %}
-{% set has_actions = has_primary_btn or slot_actions|trim %}
+{% set slot_actions %}{% block actions %}{% endblock %}{% endset %}
+{% set has_actions = has_primary_btn or slot_actions|render|trim is not empty %}
 
 {# Logic: background image. #}
 {% set bg_image = null %}

@@ -233,3 +233,7 @@ props:
       default: false
       examples:
         - false
+slots:
+  actions:
+    title: Actions
+    description: Optional slot for extra actions (for example a secondary button or text link rendered next to the primary CTA button).
