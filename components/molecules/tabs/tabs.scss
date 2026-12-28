@@ -1,3 +1,135 @@
-.tab-pane.active {
-  font-weight: normal;
+// @file
+// Vartheme BS5 Tabs component.
+//
+// Bootstrap draws the tabs and the pills. This file colors the open tab, keeps
+// the names readable on every background, and shows all panes in the Drupal
+// Canvas editor and without JavaScript.
+
+@import "../../defaults";
+
+$tabs-colors: map-merge(
+  $theme-colors,
+  (
+    "black": $black,
+    "white": $white,
+  )
+);
+
+@mixin tabs-on-background($name: initial, $pill: initial, $pill-text: initial) {
+  --tabs-name-color: #{$name};
+  --tabs-pill-bg: #{$pill};
+  --tabs-pill-color: #{$pill-text};
+}
+
+// The space below a pane is also where the editor can drop the next one.
+@mixin tabs-all-panes {
+  > .tab-content > .tab-pane {
+    display: block;
+    padding-block-end: $spacer * 2;
+    opacity: 1;
+  }
+}
+
+// These colors sit on the background itself, so the nearest one wins: a light
+// box in a dark section, and the other way round.
+.card,
+.bg-body,
+.bg-white {
+  @include tabs-on-background;
+}
+
+// The link color is too light here.
+.bg-body-secondary,
+.bg-secondary,
+.bg-tertiary,
+.bg-accent,
+.bg-warning,
+.bg-info,
+.bg-light,
+.bg-primary-subtle,
+.bg-secondary-subtle,
+.bg-success-subtle,
+.bg-danger-subtle,
+.bg-warning-subtle,
+.bg-info-subtle,
+.bg-light-subtle,
+.bg-dark-subtle {
+  @include tabs-on-background(var(--bs-link-hover-color));
+}
+
+// The dark backgrounds of the Section component.
+.text-white,
+.bg-body-tertiary,
+.bg-primary,
+.bg-success,
+.bg-danger,
+.bg-dark,
+.bg-black {
+  @include tabs-on-background($white, $white, $body-color);
+}
+
+.tabs {
+  // Reset, so tabs inside a pane do not take these colors.
+  --tabs-active-bg: initial;
+  --tabs-active-color: initial;
+  --tabs-border-color: initial;
+
+  > .nav {
+    --bs-nav-link-color: var(--tabs-name-color, var(--bs-link-color));
+    --bs-nav-link-hover-color: var(--tabs-name-color, var(--bs-link-hover-color));
+    --bs-nav-link-disabled-color: var(--tabs-name-color, var(--bs-body-color));
+    --bs-nav-tabs-border-color: var(--tabs-border-color, var(--bs-border-color));
+    --bs-nav-tabs-link-hover-border-color: var(--bs-secondary-bg) var(--bs-secondary-bg) var(--bs-nav-tabs-border-color);
+    --bs-nav-tabs-link-active-bg: var(--tabs-active-bg, var(--bs-body-bg));
+    // Body text, because the emphasis color turns white on a dark section.
+    --bs-nav-tabs-link-active-color: var(--tabs-active-color, var(--bs-body-color));
+    --bs-nav-tabs-link-active-border-color: var(--bs-nav-tabs-border-color) var(--bs-nav-tabs-border-color) var(--bs-nav-tabs-link-active-bg);
+    --bs-nav-pills-link-active-bg: var(--tabs-active-bg, var(--tabs-pill-bg, var(--bs-primary)));
+    --bs-nav-pills-link-active-color: var(--tabs-active-color, var(--tabs-pill-color, #{color-contrast($primary)}));
+  }
+
+  > .nav > .nav-item > .disabled {
+    opacity: $btn-disabled-opacity;
+  }
+
+  // A second ring, because Bootstrap's blue one cannot be seen on a dark or blue
+  // background.
+  > .nav > .nav-item > .nav-link:focus-visible {
+    outline: $focus-ring-width * 0.5 solid var(--tabs-pill-bg, transparent);
+    outline-offset: $focus-ring-width;
+  }
+
+  // The first pane is open until tabs.js runs.
+  > .tab-content:not(:has(> .active)) > .tab-pane:first-child {
+    display: block;
+    opacity: 1;
+  }
+
+  &--all-panes {
+    @include tabs-all-panes;
+
+    // The editor sees which tab each pane belongs to.
+    > .tab-content > .tab-pane::before {
+      display: block;
+      content: attr(data-tab-name);
+      opacity: 0.75;
+      font-size: $small-font-size;
+      font-weight: $font-weight-bold;
+    }
+  }
+
+  @media (scripting: none) {
+    @include tabs-all-panes;
+  }
+}
+
+@each $name, $color in $tabs-colors {
+  .tabs--active-bg-#{$name} {
+    --tabs-active-bg: var(--bs-#{$name});
+    --tabs-active-color: #{color-contrast($color)};
+  }
+
+  .tabs--border-#{$name} {
+    --tabs-border-color: var(--bs-#{$name});
+  }
 }

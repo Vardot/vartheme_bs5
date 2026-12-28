@@ -1,0 +1,72 @@
+{% stories TabItem with {
+  title: 'Layout/Tabs/Tab item',
+  parameters: {
+    componentSubtitle: 'The name of one tab',
+    docs: {
+      description: {
+        component: 'Place it in the Tab items slot of a Tabs component. It opens the Tab Pane at the same position.',
+      },
+      story: {
+        inline: true,
+      },
+    },
+  },
+  argTypes: {
+    title: {
+      name: 'Title',
+      control: 'text',
+      defaultValue: 'Tab title',
+    },
+    url: {
+      name: 'URL',
+      control: 'text',
+      defaultValue: '',
+    },
+    is_active: {
+      name: 'Active',
+      control: 'boolean',
+      defaultValue: false,
+    },
+  },
+} %}
+
+{% story Default with {
+  name: 'Default',
+  args: {
+    title: 'Opening hours',
+    url: '',
+    is_active: false,
+  },
+} %}
+  <ul class="nav nav-tabs">
+    {{ include('vartheme_bs5:tab-item', {title: title, url: url, is_active: is_active}, with_context: false) }}
+  </ul>
+{% endstory %}
+
+{% story Active with {
+  name: 'Active',
+  args: {
+    title: 'Opening hours',
+    url: '',
+    is_active: true,
+  },
+} %}
+  <ul class="nav nav-tabs">
+    {{ include('vartheme_bs5:tab-item', {title: title, url: url, is_active: is_active}, with_context: false) }}
+  </ul>
+{% endstory %}
+
+{% story PlainLink with {
+  name: 'Plain link',
+  args: {
+    title: 'All news',
+    url: '/news',
+    is_active: false,
+  },
+} %}
+  <ul class="nav nav-tabs">
+    {{ include('vartheme_bs5:tab-item', {title: title, url: url, is_active: is_active}, with_context: false) }}
+  </ul>
+{% endstory %}
+
+{% endstories %}

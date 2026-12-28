@@ -1,0 +1,32 @@
+import { Meta, Source, Canvas, Stories } from '@storybook/addon-docs/blocks';
+import * as TabPaneStories from './tab-pane.stories.json';
+import templateSource from './tab-pane.twig?raw';
+
+<Meta of={TabPaneStories} name="Docs" />
+
+# Tab pane
+
+The content of one tab, for the `panes` slot of **Tabs**. The **Tab Item** at the same position opens it.
+
+> ### Bootstrap documentation
+> - [Navs and tabs](https://getbootstrap.com/docs/5.3/components/navs-tabs/#javascript-behavior)
+
+<Canvas of={TabPaneStories.Default} />
+
+## Stories
+
+<Stories of={TabPaneStories} />
+
+## Example
+
+```twig
+{% embed 'vartheme_bs5:tab-pane' only %}
+  {% block content %}
+    <p>Monday to Friday, 9:00 to 20:00.</p>
+  {% endblock %}
+{% endembed %}
+```
+
+## Source code
+[//]: # (Twig Template source code)
+<Source code={templateSource} />

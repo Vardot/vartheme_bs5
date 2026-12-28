@@ -1,0 +1,12 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Tab Pane
+description: The content of one tab. Place it in the Tab panes slot of a Tabs component, in the same order as the Tab Items.
+group: Layout
+props:
+  type: object
+  properties: {}
+
+slots:
+  content:
+    title: Content
+    description: Text, images, buttons or any other component.

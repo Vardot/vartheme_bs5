@@ -1,0 +1,32 @@
+{#
+/**
+ * @file
+ * Vartheme BS5 Starter Kit implementation for the Tab Pane component.
+ *
+ * The content of one tab, for the `panes` slot of a Tabs component.
+ *
+ * Available attributes:
+ * - attributes: HTML attributes for the pane element.
+ *
+ * Available slots:
+ * - content: Content of the tab.
+ */
+#}
+
+{# AI guidance:
+ # - Do not alter property descriptions or existing logic unless new
+ #   properties are added.
+ # - Keep the structure: 1) variables, 2) logical variable manipulations,
+ #   3) print the HTML.
+ # - Always handle classes as arrays with `merge` (never string
+ #   concatenation) to avoid duplicate classes and data type conflicts.
+ #}
+
+{# Logic: pane classes. #}
+{% set classes = ['tab-pane', 'fade'] %}
+{% set attributes = attributes.addClass(classes) %}
+
+{# Print the HTML. #}
+<div{{ attributes }}>
+  {% block content %}{{ content }}{% endblock %}
+</div>

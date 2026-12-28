@@ -1,0 +1,60 @@
+{#
+/**
+ * @file
+ * Vartheme BS5 Starter Kit implementation for the Tab Item component.
+ *
+ * The name of one tab, for the `items` slot of a Tabs component.
+ *
+ * Available properties:
+ * - title: Name shown on the tab.
+ * - url: Link of the tab, only for Tabs without Tab Panes.
+ * - is_active: (true|false) Open this tab first. Defaults to `false`.
+ *
+ * Available attributes:
+ * - attributes: HTML attributes for the list item element.
+ * - link_attributes: HTML attributes for the button, or the link with a `url`.
+ */
+#}
+
+{# AI guidance:
+ # - Do not alter property descriptions or existing logic unless new
+ #   properties are added.
+ # - Keep the structure: 1) variables, 2) logical variable manipulations,
+ #   3) print the HTML.
+ # - Always handle classes as arrays with `merge` (never string
+ #   concatenation) to avoid duplicate classes and data type conflicts.
+ #}
+
+{# Variables: scalar props with schema defaults. #}
+{% set url = url|default('') %}
+
+{# Variables: boolean props.
+ # SDC validates `type: boolean` props and applies their schema defaults,
+ # so the values arrive as real booleans. Only a presence fallback is needed.
+ #}
+{% set is_active = is_active ?? false %}
+
+{# Logic: without a link the tab is a button. #}
+{% set tag = url is not empty ? 'a' : 'button' %}
+{% set link_classes = ['nav-link', 'text-start', 'text-break']|merge(is_active ? ['active'] : []) %}
+
+{# Logic: attributes. #}
+{% set attributes = attributes.addClass('nav-item') %}
+
+{% if not link_attributes %}
+  {% set link_attributes = create_attribute() %}
+{% endif %}
+{% set link_attributes = link_attributes.addClass(link_classes) %}
+{% if tag == 'a' %}
+  {% set link_attributes = link_attributes.setAttribute('href', url) %}
+  {% if is_active %}
+    {% set link_attributes = link_attributes.setAttribute('aria-current', 'page') %}
+  {% endif %}
+{% else %}
+  {% set link_attributes = link_attributes.setAttribute('type', 'button') %}
+{% endif %}
+
+{# Print the HTML. #}
+<li{{ attributes }}>
+  <{{ tag }}{{ link_attributes }}>{{ title }}</{{ tag }}>
+</li>
