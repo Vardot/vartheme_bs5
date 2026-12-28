@@ -157,7 +157,7 @@ props:
       type: string
       title: Button text (optional)
       description: Optional primary button label. If provided with Button URL, a Bootstrap button is rendered.
-      default: bg-none
+      default: ""
       examples:
         - Learn more
     button_url:
@@ -165,7 +165,7 @@ props:
       title: Button URL (optional)
       format: uri-reference
       description: Link for the primary button.
-      default: bg-none
+      default: ""
       examples:
         - https://example.com
     button_variant:
