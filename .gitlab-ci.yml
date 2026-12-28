@@ -178,6 +178,10 @@ variables:
     - composer config repositories.vartheme_bs5
         '{"type":"path","url":"'"$THEME_SRC"'","options":{"symlink":false,"versions":{"drupal/vartheme_bs5":"'"$THEME_DEV_VERSION"'"}}}'
         --json
+    # drupal/core-recommended 11.5.1 allows masterminds/html5 ~2.12.0 only, and
+    # Composer refuses that version because of its advisories. Install the fixed
+    # one in its place until a core release allows it.
+    - composer require "masterminds/html5:2.13.1 as 2.12.0" --no-update --no-interaction
     - composer require drupal/varbase_starter:1.0.x-dev --no-interaction --no-progress --prefer-dist --with-all-dependencies
     # Prove the theme under test came from the path repo. A silent fall back to
     # a published copy would stop testing this branch, and every gate below
