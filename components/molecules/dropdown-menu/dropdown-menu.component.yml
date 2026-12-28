@@ -4,9 +4,14 @@ description: Dropdown menu
 props:
   type: object
   properties:
-    content:
-      type: string
-      title: Content
+    items:
+      type: array
+      title: Items
+      description: The menu items to render.
+    menu_level:
+      type: integer
+      title: Menu level
+      description: The current nesting level of the menu.
     attributes:
       type: Drupal\Core\Template\Attribute
       title: Attributes
