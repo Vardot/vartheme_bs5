@@ -39,7 +39,7 @@
  #}
 
 {# Variables: scalar props with schema defaults. #}
-{% set heading = heading|default('Share') %}
+{% set heading = heading|default('Share'|t ~ '') %}
 {% set heading_level = heading_level|default(2) %}
 {% set alignment = alignment|default('end') %}
 {% set orientation = orientation|default('vertical') %}
