@@ -6,6 +6,7 @@
  * Available variables:
  * - attributes: HTML attributes for the input element.
  * - children: Optional additional rendered elements.
+ * - input_checkbox_utility_classes: An array of utility classes.
  *
  * @see template_preprocess_input()
  */
@@ -20,11 +21,15 @@
  #   concatenation) to avoid duplicate classes and data type conflicts.
  #}
 
+{# Variables: scalar props with schema defaults. #}
+{% set input_checkbox_utility_classes = input_checkbox_utility_classes ? input_checkbox_utility_classes : [] %}
+
 {# Print the HTML. #}
 {{ include('vartheme_bs5:input', {
   type: 'checkbox',
   bs_form_control: false,
   bs_size: '',
-  input_utility_classes: ['form-check-input'],
+  input_utility_classes: ['form-check-input']|merge(input_checkbox_utility_classes),
   attributes: attributes,
+  children: children ?? '',
 }) }}
