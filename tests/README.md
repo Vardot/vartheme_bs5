@@ -47,6 +47,7 @@ Varbase Starter content. A rename there is a suite change here.
 | `01-03-accessibility-impact-gates.feature` | axe impact gates per page |
 | `01-04-accessibility-rule-regressions.feature` | Named axe rules pinned so a passing rule cannot quietly start failing |
 | `01-05-hero-slider-accessibility.feature` | The hero slider organism |
+| `01-06-short-pager.feature` | The short pager of a listing (Views "Mini pager") |
 
 ## Two things the scenarios cannot say themselves
 
