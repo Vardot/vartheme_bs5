@@ -85,7 +85,12 @@
           </div>
         {% else %}
           {% if item.url %}
-          {{ link(item.title, item.url, {class: nav_link_classes}|merge(item.link_attributes ?? {})) }}
+          {% set nav_link_attributes = {class: nav_link_classes}|merge(item.link_attributes ?? {}) %}
+          {# An icon class draws a character of the icon font, which would be part of the link's name. #}
+          {% if 'bi' in nav_link_classes|join(' ')|split(' ') %}
+            {% set nav_link_attributes = {'aria-label': item.url.options.attributes['aria-label'] ?? item.title}|merge(nav_link_attributes) %}
+          {% endif %}
+          {{ link(item.title, item.url, nav_link_attributes) }}
           {% endif %}
         {% endif %}
       </li>
