@@ -27,7 +27,6 @@ Use this component when you need to render a Bootstrap dropdown menu that can:
 
 - `items`: the menu items to render
 - `menu_level`: the current nesting level of the menu (used to add a `level-*` class to the wrapper)
-- `content`: string content prop declared in the schema
 
 ## Available attributes
 
