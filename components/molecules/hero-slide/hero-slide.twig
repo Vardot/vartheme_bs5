@@ -368,6 +368,7 @@
             media: { src: src_final, alt: alt_final },
             fit: 'object-fit-' ~ img_fit,
             width: 'w-100',
+            cover_fill: resolved_media_position == 'overlay',
             loading: 'lazy',
           }, with_context=false) }}
         {% elseif resolved_media_position != 'none' %}

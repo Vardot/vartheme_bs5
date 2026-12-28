@@ -14,3 +14,15 @@ Feature: Vartheme BS5 - Accessibility - Hero slider
     When I am on the homepage
     Then every button should have an accessible name
      And every link should have an accessible name
+
+  Scenario Outline: Check that every slide is shown in full in a <width> pixels wide window
+    Given I am an anonymous user
+      And I set the viewport size to <width>x900
+     When I am on the homepage
+     Then every slide should show its image and its button in full
+
+    Examples:
+      | width |
+      | 390   |
+      | 1000  |
+      | 1440  |
