@@ -1,0 +1,71 @@
+{% stories Container with {
+  title: 'Atoms/Container',
+  parameters: {
+    componentSubtitle: 'Bootstrap container wrapper',
+    docs: {
+      description: {
+        component: 'A generic div wrapper that optionally applies the Bootstrap .container class and any extra utility classes.',
+      },
+      story: {
+        inline: true,
+      },
+    },
+  },
+  argTypes: {
+    withContainer: {
+      name: 'With container',
+      description: 'Add the Bootstrap "container" class or not.',
+      control: 'boolean',
+      defaultValue: false,
+    },
+    container_utility_classes: {
+      name: 'Utility Classes',
+      description: 'An array of utility classes that can be used to add extra Bootstrap utility classes or custom classes to this component.',
+      control: 'object',
+      defaultValue: [],
+    },
+  },
+} %}
+
+{% story Default with {
+  name: 'Default',
+  args: {
+    withContainer: true,
+    container_utility_classes: [],
+  },
+} %}
+{% embed 'vartheme_bs5:container' with _context %}
+  {% block children %}
+    <div class="p-3 border rounded">Container content</div>
+  {% endblock %}
+{% endembed %}
+{% endstory %}
+
+{% story WithUtilityClasses with {
+  name: 'With utility classes',
+  args: {
+    withContainer: true,
+    container_utility_classes: ['bg-light', 'py-4', 'rounded'],
+  },
+} %}
+{% embed 'vartheme_bs5:container' with _context %}
+  {% block children %}
+    <div class="p-3 border rounded bg-white">Container with a light background and extra padding</div>
+  {% endblock %}
+{% endembed %}
+{% endstory %}
+
+{% story WithoutContainer with {
+  name: 'Without container class',
+  args: {
+    withContainer: false,
+    container_utility_classes: ['border', 'p-3'],
+  },
+} %}
+{% embed 'vartheme_bs5:container' with _context %}
+  {% block children %}
+    <p class="mb-0">A plain wrapper div without the Bootstrap .container class.</p>
+  {% endblock %}
+{% endembed %}
+{% endstory %}
+{% endstories %}

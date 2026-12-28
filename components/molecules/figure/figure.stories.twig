@@ -1,0 +1,74 @@
+{% stories Figure with {
+  title: 'Molecules/Figure',
+  parameters: {
+    componentSubtitle: 'Image with an optional caption',
+    docs: {
+      description: {
+        component: 'Renders a figure with an image and an optional caption.',
+      },
+      story: {
+        inline: true,
+      },
+    },
+  },
+  argTypes: {
+    figure_utility_classes: {
+      name: 'Utility Classes',
+      description: 'An array of utility classes that can be used to add extra Bootstrap utility classes or custom classes to this component.',
+      control: 'object',
+      defaultValue: [],
+    },
+    caption: {
+      name: 'Caption',
+      description: 'The figure caption content.',
+      control: 'text',
+      defaultValue: '',
+    },
+  },
+} %}
+
+{% story Default with {
+  name: 'Default',
+  args: {
+    figure_utility_classes: [],
+    caption: 'A caption describing the image above.',
+  },
+} %}
+{% set image %}<img src="/components/foundation/images/assets/placeholder.jpg" class="figure-img img-fluid" alt="Placeholder image">{% endset %}
+{{ include('vartheme_bs5:figure', {
+  figure_utility_classes: figure_utility_classes,
+  image: image,
+  caption: caption,
+}) }}
+{% endstory %}
+
+{% story Centered with {
+  name: 'Centered, with utility classes',
+  args: {
+    figure_utility_classes: ['text-center'],
+    caption: 'Centered caption text.',
+  },
+} %}
+{% set image %}<img src="/components/foundation/images/assets/placeholder.jpg" class="figure-img img-fluid" alt="Placeholder image">{% endset %}
+{{ include('vartheme_bs5:figure', {
+  figure_utility_classes: figure_utility_classes,
+  image: image,
+  caption: caption,
+}) }}
+{% endstory %}
+
+{% story WithoutCaption with {
+  name: 'Without caption',
+  args: {
+    figure_utility_classes: [],
+    caption: '',
+  },
+} %}
+{% set image %}<img src="/components/foundation/images/assets/placeholder.jpg" class="figure-img img-fluid" alt="Placeholder image">{% endset %}
+{{ include('vartheme_bs5:figure', {
+  figure_utility_classes: figure_utility_classes,
+  image: image,
+  caption: caption,
+}) }}
+{% endstory %}
+{% endstories %}

@@ -1,0 +1,98 @@
+{% stories Video with {
+  title: 'Base/Video',
+  parameters: {
+    componentSubtitle: 'Responsive uploaded-video player',
+    docs: {
+      description: {
+        component: 'A responsive uploaded-video player that renders a Bootstrap ratio wrapper and a `<video>` element only when a video has been selected.',
+      },
+      story: {
+        inline: true,
+      },
+    },
+  },
+  argTypes: {
+    video_file: {
+      name: 'Video file',
+      description: 'Uploaded/selected video object (src, poster).',
+      control: 'object',
+      defaultValue: {
+        src: '/components/atoms/video/assets/sample.mp4',
+        poster: '/components/foundation/images/assets/banner-1.jpg',
+      },
+    },
+    ratio: {
+      name: 'Aspect ratio',
+      description: 'Responsive ratio wrapper for the video.',
+      control: 'select',
+      defaultValue: '16x9',
+      options: {
+        "'16:9 (Wide)'": '16x9',
+        "'4:3 (Standard)'": '4x3',
+        "'1:1 (Square)'": '1x1',
+        "'21:9 (Ultra-wide)'": '21x9',
+      },
+    },
+    loading: {
+      name: 'Loading',
+      description: 'Native loading behavior.',
+      control: 'select',
+      defaultValue: 'lazy',
+      options: {
+        Lazy: 'lazy',
+        Eager: 'eager',
+      },
+    },
+    extra_classes: {
+      name: 'Extra classes',
+      description: 'Space-separated Bootstrap utility classes.',
+      control: 'text',
+      defaultValue: '',
+    },
+  },
+} %}
+
+{% story Default with {
+  name: 'Default',
+  args: {
+    video_file: {
+      src: '/components/atoms/video/assets/sample.mp4',
+      poster: '/components/foundation/images/assets/banner-1.jpg',
+    },
+    ratio: '16x9',
+    loading: 'lazy',
+    extra_classes: '',
+  },
+} %}
+{{ include('vartheme_bs5:video') }}
+{% endstory %}
+
+{% story SquareRatio with {
+  name: 'Square ratio',
+  args: {
+    video_file: {
+      src: '/components/atoms/video/assets/sample.mp4',
+      poster: '/components/foundation/images/assets/banner-1.jpg',
+    },
+    ratio: '1x1',
+    loading: 'lazy',
+    extra_classes: 'rounded shadow',
+  },
+} %}
+{{ include('vartheme_bs5:video') }}
+{% endstory %}
+
+{% story NoPosterEager with {
+  name: 'No poster, eager loading',
+  args: {
+    video_file: {
+      src: '/components/atoms/video/assets/sample.mp4',
+    },
+    ratio: '4x3',
+    loading: 'eager',
+    extra_classes: '',
+  },
+} %}
+{{ include('vartheme_bs5:video') }}
+{% endstory %}
+{% endstories %}

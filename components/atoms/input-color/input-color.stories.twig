@@ -1,0 +1,73 @@
+{% stories InputColor with {
+  title: 'Atoms/Input Color',
+  parameters: {
+    componentSubtitle: 'A Bootstrap-styled HTML color input.',
+    docs: {
+      description: {
+        component: 'A Bootstrap-styled HTML color input.',
+      },
+      story: {
+        inline: true,
+      },
+    },
+  },
+  argTypes: {
+    input_color_utility_classes: {
+      name: 'Utility Classes',
+      description: 'Use to add extra Bootstrap utility classes or custom CSS classes over to this to this component.',
+      control: 'object',
+      defaultValue: [],
+    },
+    bs_form_control: {
+      name: 'Has Bootstrap Form Control class',
+      description: 'Have class `.form-control` related to input type.',
+      control: 'boolean',
+      defaultValue: true,
+    },
+    size: {
+      name: 'Size',
+      description: 'Bootstrap form control size.',
+      control: 'select',
+      defaultValue: '',
+      options: {
+        "'- none -'": '',
+        Small: 'form-control-sm',
+        Large: 'form-control-lg',
+      },
+    },
+  },
+} %}
+
+{% story Default with {
+  name: 'Default',
+  args: {
+    input_color_utility_classes: [],
+    bs_form_control: true,
+    size: '',
+  },
+} %}
+{{ include('vartheme_bs5:input-color') }}
+{% endstory %}
+
+{% story Small with {
+  name: 'Small size',
+  args: {
+    input_color_utility_classes: [],
+    bs_form_control: true,
+    size: 'form-control-sm',
+  },
+} %}
+{{ include('vartheme_bs5:input-color') }}
+{% endstory %}
+
+{% story Large with {
+  name: 'Large size',
+  args: {
+    input_color_utility_classes: [],
+    bs_form_control: true,
+    size: 'form-control-lg',
+  },
+} %}
+{{ include('vartheme_bs5:input-color') }}
+{% endstory %}
+{% endstories %}

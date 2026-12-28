@@ -1,0 +1,39 @@
+import { Title, Subtitle, Description, Source, Meta, Primary, Stories, Controls } from '@storybook/addon-docs/blocks';
+import * as comStories from './date.stories.json';
+import templateSource from './date.twig?raw';
+
+<Meta of={comStories} name="Docs"/>
+
+<Title />
+<Subtitle />
+<Description />
+
+> ### Bootstrap documentation
+> * [Colors](https://getbootstrap.com/docs/5.3/utilities/colors)
+> * [Text](https://getbootstrap.com/docs/5.3/utilities/text)
+
+<Primary />
+
+## Properties
+<Controls />
+
+<Stories of={comStories} />
+
+## Attributes
+* `attributes`: HTML attributes for the `<time>` element (the `datetime` attribute and the `vb-date` class are set by the template).
+
+## Slots
+* N/A
+
+## Example
+
+```twig
+{% include 'vartheme_bs5:date' with {
+  date: '2025-01-31',
+  text_color: 'text-muted',
+  size: 'fs-4'
+} only %}
+```
+
+## Source code
+<Source code={templateSource} />
