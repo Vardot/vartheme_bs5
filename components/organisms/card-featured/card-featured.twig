@@ -156,9 +156,11 @@
     ]
 )|filter(v => v is not empty) %}
 
+{# As high as the picture, not as the column: the rounded corners stay on the
+   picture when the text beside it is taller. #}
 {% set media_wrap_class_list = [
   'w-100',
-  'h-100',
+  'align-self-start',
   'position-relative',
   (not card_border ? corner_style : ''),
   (not card_border ? 'overflow-hidden' : ''),
