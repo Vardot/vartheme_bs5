@@ -39,7 +39,7 @@ props:
       type: object
       title: Avatar image (optional)
       examples:
-        - src: "assets/avatar-placeholder.svg"
+        - src: "/themes/contrib/vartheme_bs5/components/foundation/images/assets/avatar-placeholder.svg"
           alt: "Avatar placeholder"
           width: 120
           height: 120
