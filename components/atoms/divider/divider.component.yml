@@ -7,7 +7,7 @@ props:
   properties:
     border_width:
       type: string
-      title: Thickness
+      title: Border width
       description: Bootstrap border width utility class.
       enum:
         - border-1
