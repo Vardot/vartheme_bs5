@@ -118,6 +118,20 @@ Use this component when you need a reusable card that can:
 }) }}
 ```
 
+## Available attributes
+
+The template builds these named attribute objects internally, and accepts the same names as incoming variables so a template that includes the card can add extra attributes per region:
+
+- `attributes` — the outer card element
+- `row_attributes` — the row wrapping the media and body columns
+- `media_attributes` — the media column
+- `vertical_ratio_attributes` — the ratio wrapper around the image in image-top/image-bottom layouts
+- `body_wrapper_attributes` — the column wrapping the card body
+- `card_body_attributes` — the `.card-body` element
+- `heading_attributes` — the heading element
+- `text_attributes` — the supporting text element
+- `button_wrapper_attributes` — the button wrapper
+
 ## Notes
 
 - The heading is always rendered as an `<h3>`.
