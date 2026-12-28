@@ -51,6 +51,11 @@
     object-fit: cover;
   }
 
+  // The title takes the colour of its caption, not the one of all headings.
+  .hero-slider__title {
+    color: inherit;
+  }
+
   // The image fills the slide, whatever its own proportions are.
   [data-hero-layout='overlay'] .hero-slider__item > figure {
     &,
@@ -107,13 +112,14 @@
     position: static;
     justify-content: flex-start;
     margin: 0;
-    gap: 1rem;
+    margin-inline-start: -8px;
 
+    // The transparent border makes a dot of 8px a target of 24px (WCAG 2.5.8).
     [data-bs-target] {
       inline-size: 8px;
       block-size: 8px;
       border-radius: 999px !important;
-      border: 0 !important;
+      border: 8px solid transparent !important;
       background-color: rgba(255, 255, 255, 0.45) !important;
       color: var(--hero-controller-color, #fff);
       opacity: 1 !important;
@@ -124,7 +130,6 @@
     .active {
       inline-size: 1.75rem;
       background-color: var(--hero-controller-color) !important;
-      border-color: var(--hero-controller-color) !important;
       opacity: 1;
     }
   }
@@ -186,11 +191,17 @@
     color: var(--bs-body-color);
   }
 
+  // The shade keeps the text readable (4.5:1). Below lg the text is as wide as
+  // the slide, so the shade is as well.
   .hero-slider__overlay-gradient {
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.45) 42%, rgba(0, 0, 0, 0) 75%);
+    background: rgba(0, 0, 0, 0.55);
     pointer-events: none;
+
+    @media (min-width: 992px) {
+      background: linear-gradient(90deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.45) 42%, rgba(0, 0, 0, 0) 75%);
+    }
   }
 
   @media (max-width: 991.98px) {

@@ -126,7 +126,7 @@
   [
     'col-12',
     'd-flex',
-    (equal_height ? 'h-100' : '')
+    (equal_height ? 'align-self-stretch' : '')
   ]
   |merge(start_column_xs_size)
   |merge(start_column_sm_size)
@@ -142,7 +142,6 @@
       [
         'col-12',
         'd-flex',
-        (equal_height ? 'h-100' : '')
       ]
       |merge(end_column_xs_size)
       |merge(end_column_sm_size)
@@ -154,7 +153,6 @@
     : [
       'col-12',
       'd-flex',
-      (equal_height ? 'h-100' : '')
     ]
 )|filter(v => v is not empty) %}
 
@@ -283,7 +281,7 @@
       <div{{ content_stack_attributes }}>
         <div{{ content_body_attributes }}>
           {{ content_slot }}
-          {% if not has_content_slot %}
+          {% if not has_content_slot and canvas_is_preview|default(false) %}
             <div{{ content_placeholder_attributes }}>Drop content here</div>
           {% endif %}
         </div>
@@ -293,7 +291,8 @@
   </div>
 
   {% if use_stretched_link %}
-    {% set _link_accessible_label = content_slot|striptags|trim %}
+    {# As markup, so that the attribute decodes the text once: "won't", not "won&#039;t". #}
+    {% set _link_accessible_label = { '#markup': content_slot|striptags|trim }|render %}
     {% include 'vartheme_bs5:link' with {
       url: link_url,
       target: link_target,

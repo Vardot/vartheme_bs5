@@ -51,5 +51,6 @@ Feature: Vartheme BS5 - Accessibility - Page shell
      And the page should have a skip link
      And the page should have a main landmark
      And the page should have a navigation landmark
+     And the page should have exactly one h1
      And the heading hierarchy should be valid
      And no element should have a positive tabindex

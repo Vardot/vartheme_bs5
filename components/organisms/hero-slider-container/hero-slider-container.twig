@@ -164,7 +164,7 @@
 {% set nav_row_attributes = create_attribute({class: ['row']}) %}
 {% set nav_col_attributes = create_attribute({class: nav_col_class|split(' '), 'data-hero-nav-col': true}) %}
 {% set nav_inner_attributes = create_attribute({class: nav_inner_classes}) %}
-{% set indicators_attributes = create_attribute({class: ['carousel-indicators', 'position-static', 'justify-content-start', 'm-0'], 'data-hero-indicators': true}) %}
+{% set indicators_attributes = create_attribute({class: ['carousel-indicators', 'position-static', 'justify-content-start'], 'data-hero-indicators': true}) %}
 {% set controls_attributes = create_attribute({class: ['hero-slider__controls', 'd-flex', 'align-items-center', 'gap-2'], role: 'group', 'aria-label': 'Carousel controls'}) %}
 {% set prev_button_attributes = create_attribute({class: prev_control_classes, type: 'button', 'data-bs-target': '#' ~ carousel_id, 'data-bs-slide': 'prev'}) %}
 {% set pause_button_attributes = create_attribute({class: pause_control_classes, type: 'button', 'data-hero-toggle': 'pause', 'data-paused': hero_slider_autoplay ? 'false' : 'true', 'aria-label': hero_slider_autoplay ? 'Pause' : 'Play'}) %}

@@ -85,6 +85,9 @@
 {% set img_classes_final = ['w-100']|merge(has_ratio ? ['h-100'] : [])|merge(img_classes) %}
 {% set img_class_final = img_classes_final|join(' ') %}
 
+{# Logic: the part of a cropped picture that stays in view (top|center|bottom). #}
+{% set position_style = object_position|default('') ? 'object-position: ' ~ object_position ~ ';' : '' %}
+
 {# Pick link attributes based on ratio mode. #}
 {% set link_attrs = has_ratio ? link_attrs_ratio : link_attrs_inline %}
 
@@ -126,7 +129,7 @@
         alt: media.alt|default(''),
         data: drimage_data,
         dynamic_responsive_image_utility_classes: img_classes_final|merge(['drimage']),
-        picture_img_attributes: create_attribute().addClass(drimage_img_classes),
+        picture_img_attributes: create_attribute(position_style ? { style: position_style } : {}).addClass(drimage_img_classes),
       }, with_context=false) }}
     {% endset %}
   {% else %}
@@ -141,6 +144,7 @@
         {% if media.width is not empty %}width="{{ media.width }}"{% endif %}
         {% if media.height is not empty %}height="{{ media.height }}"{% endif %}
         class="{{ is_svg ? svg_img_class : img_class_final }}"
+        {% if position_style %}style="{{ position_style }}"{% endif %}
         loading="{{ loading_value }}"
       >
     {% endset %}

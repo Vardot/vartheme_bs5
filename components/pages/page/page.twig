@@ -25,6 +25,10 @@
  * - page.content: Items for the Content region.
  * - page.footer: Items for the Footer region.
  *
+ * Page title:
+ * - page_title: The title of a page that is not built in Drupal Canvas. It is
+ *   printed when the content has no h1 of its own.
+ *
  * @see template_preprocess_page()
  * @see html.html.twig
  */
@@ -43,12 +47,17 @@
 {% set container_header = container_header|default('') %}
 {% set container_content = container_content|default('') %}
 {% set container_footer = container_footer|default('') %}
+{% set page_title = page_title|default('') %}
+
+{# Logic: the content decides whether the page still needs its title. #}
+{% set content_markup %}{{ page.content }}{% endset %}
+{% set has_page_title = page_title and '<h1' not in content_markup %}
 
 {# Logic: build class lists as arrays (merge, never concatenation). #}
 {% set page_classes = ['page', 'd-flex', 'flex-column'] %}
 {% set main_classes = ['mb-3'] %}
 {% set page_content_classes = ['page-content'] %}
-{% set inner_content_classes = ['inner-content'] %}
+{% set inner_content_classes = ['inner-content']|merge(has_page_title ? ['py-5'] : []) %}
 {% set footer_classes = ['footer'] %}
 
 {# Print the HTML. #}
@@ -70,11 +79,14 @@
     <a id="main-content" tabindex="-1"></a>{# link is in html.html.twig #}
     {% if page.content %}
       {% if container_content %}
-        <div class="{{ container_content }}">
+        <div class="{{ container_content }} page-container">
       {% endif %}
         <div class="{{ page_content_classes|join(' ') }}">
           <div class="{{ inner_content_classes|join(' ') }}">
-            {{ page.content }}
+            {% if has_page_title %}
+              {{ page_title }}
+            {% endif %}
+            {{ content_markup }}
           </div>
         </div>
       {% if container_content %}

@@ -118,9 +118,9 @@
 {# Logic: attributes. #}
 {% set attributes = attributes
   .addClass(root_classes)
-  .setAttribute('aria-label', label|default('')|e) %}
+  .setAttribute('aria-label', label|default('')) %}
 {% if has_url %}
-  {% set attributes = attributes.setAttribute('href', url|e) %}
+  {% set attributes = attributes.setAttribute('href', url) %}
 {% endif %}
 
 {% set icon_wrapper_attributes = create_attribute().addClass(icon_wrapper_classes) %}

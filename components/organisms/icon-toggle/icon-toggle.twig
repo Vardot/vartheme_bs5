@@ -104,7 +104,7 @@
       {% endif %}
       {% if has_content %}
         {{ panel_content }}
-      {% else %}
+      {% elseif canvas_is_preview|default(false) %}
         <p class="icon-toggle__placeholder text-muted mb-0">{{ 'Drop content here.'|t }}</p>
       {% endif %}
       {% if panel == 'bar' %}

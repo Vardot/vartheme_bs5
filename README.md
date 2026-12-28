@@ -40,7 +40,7 @@ You can read a guide on how to install node here:
 https://docs.npmjs.com/getting-started/installing-node
 
 If you prefer to use [Yarn](https://yarnpkg.com) instead of npm, install Yarn by
-following the guide [here](https://yarnpkg.com/docs/install).
+following the guide [here](https://yarnpkg.com/getting-started/install).
 
 #### Step 2
 

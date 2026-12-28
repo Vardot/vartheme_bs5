@@ -23,7 +23,7 @@ Use this component when you need to:
 
 ### Content
 
-- `text`: HTML content (rich text); defaults to `<p>Lorem ipsum dolor sit amet.</p>`. Make sure this content is filtered/safe before rendering.
+- `text`: HTML content (rich text); without it, nothing is printed. Make sure this content is filtered/safe before rendering.
 
 ### Appearance
 

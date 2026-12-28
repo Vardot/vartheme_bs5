@@ -77,11 +77,13 @@
   {% set link_props = link_props|merge({ target: target }) %}
 {% endif %}
 
-{# Print the HTML. #}
-<{{ tag }}{{ attributes }}>
-  {% if url %}
-    {% include 'vartheme_bs5:link' with link_props only %}
-  {% else %}
-    {{ heading_text }}
-  {% endif %}
-</{{ tag }}>
+{# Print the HTML. Without a text there is no heading. #}
+{% if heading_text is not empty %}
+  <{{ tag }}{{ attributes }}>
+    {% if url %}
+      {% include 'vartheme_bs5:link' with link_props only %}
+    {% else %}
+      {{ heading_text }}
+    {% endif %}
+  </{{ tag }}>
+{% endif %}

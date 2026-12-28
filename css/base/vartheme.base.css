@@ -53,19 +53,31 @@ body.user-logged-in .btn .hidden-anonymous {
   display: inline-block !important;
 }
 
-h1,
-.h1,
-h2,
-.h2,
-h3,
-.h3,
-h4,
-.h4,
-h5,
-.h5,
-h6,
-.h6 {
+h1:where(:lang(en)),
+.h1:where(:lang(en)),
+h2:where(:lang(en)),
+.h2:where(:lang(en)),
+h3:where(:lang(en)),
+.h3:where(:lang(en)),
+h4:where(:lang(en)),
+.h4:where(:lang(en)),
+h5:where(:lang(en)),
+.h5:where(:lang(en)),
+h6:where(:lang(en)),
+.h6:where(:lang(en)) {
   text-transform: capitalize;
+}
+
+blockquote:not([class]) {
+  padding-inline-start: 1.5rem;
+  border-inline-start: 2px solid var(--bs-secondary);
+  font-size: 1.25em;
+  font-weight: 500;
+  font-style: italic;
+}
+
+blockquote:not([class]) > :last-child {
+  margin-bottom: 0;
 }
 
 a {
@@ -74,6 +86,10 @@ a {
 
 .text-subtle-text {
   color: rgba(0, 29, 56, 0.7);
+}
+
+.bg-secondary-subtle .btn-outline-primary {
+  --bs-btn-color: rgb(4.5882352941%, 38.8235294118%, 89.2941176471%);
 }
 
 .bg-dark,
@@ -707,7 +723,6 @@ footer.footer hr {
 #views-exposed-form-blog-all [id*="edit-reset"].btn,
 #views-exposed-form-blog-all input[name="reset"],
 #views-exposed-form-blog-all input[name="reset"].btn {
-  opacity: 0.5;
   color: var(--bs-secondary-color);
 }
 
@@ -824,4 +839,68 @@ footer.footer hr {
   color: inherit;
   font-size: inherit;
   line-height: inherit;
+}
+
+.view-search .view-header,
+.vb-result-summary {
+  display: block;
+  margin-block-end: 1rem;
+}
+
+@media (max-width: 991.98px) {
+  :is([data-component-id$=":group"], [data-component-id$=":section"]).ps-5 {
+    padding-inline-start: 1.5rem !important;
+  }
+
+  :is([data-component-id$=":group"], [data-component-id$=":section"]).pe-5 {
+    padding-inline-end: 1.5rem !important;
+  }
+
+  :is([data-component-id$=":group"], [data-component-id$=":section"]).ms-5 {
+    margin-inline-start: 1.5rem !important;
+  }
+
+  :is([data-component-id$=":group"], [data-component-id$=":section"]).me-5 {
+    margin-inline-end: 1.5rem !important;
+  }
+}
+
+@media (max-width: 767.98px) {
+  :is([data-component-id$=":group"], [data-component-id$=":section"]).ps-5 {
+    padding-inline-start: 1rem !important;
+  }
+
+  :is([data-component-id$=":group"], [data-component-id$=":section"]).pe-5 {
+    padding-inline-end: 1rem !important;
+  }
+
+  :is([data-component-id$=":group"], [data-component-id$=":section"]).ms-5 {
+    margin-inline-start: 0 !important;
+  }
+
+  :is([data-component-id$=":group"], [data-component-id$=":section"]).me-5 {
+    margin-inline-end: 0 !important;
+  }
+}
+
+.webform-type-checkbox,
+.webform-type-radio {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.webform-type-checkbox > label,
+.webform-type-radio > label {
+  flex: 1;
+}
+
+.webform-type-checkbox > .description,
+.webform-type-checkbox > .invalid-feedback,
+.webform-type-radio > .description,
+.webform-type-radio > .invalid-feedback {
+  flex: 0 0 100%;
+}
+
+.view-taxonomy-term .views-row + .views-row {
+  margin-block-start: 1.5rem;
 }

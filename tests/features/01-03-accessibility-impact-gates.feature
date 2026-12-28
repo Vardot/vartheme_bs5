@@ -16,15 +16,7 @@ Feature: Vartheme BS5 - Accessibility - Impact gates
       | /search                                                  |
       | /user/login                                              |
       | /vartheme-bs5-page-that-does-not-exist                   |
-
-  Scenario Outline: Check that <path> carries no critical accessibility violation
-    Given I am an anonymous user
-    When I go to "<path>"
-    Then the page should have no critical accessibility violations
-
-    Examples:
-      | path           |
-      | /features      |
-      | /about-varbase |
-      | /contact-us    |
-      | /blog          |
+      | /features                                                |
+      | /about-varbase                                           |
+      | /contact-us                                              |
+      | /blog                                                    |

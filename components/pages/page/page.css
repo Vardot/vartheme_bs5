@@ -5,3 +5,8 @@
 .page > main {
   flex-grow: 1;
 }
+
+.page-container:has(.page) {
+  max-width: none;
+  padding-inline: 0;
+}

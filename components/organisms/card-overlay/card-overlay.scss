@@ -1,0 +1,29 @@
+// @file card-overlay component styles.
+
+// The card grows with its content, so that nothing is cut off when the text is
+// taller than the image, and the image fills the card behind it.
+.card-overlay {
+  display: grid;
+
+  > * {
+    grid-area: 1 / 1;
+    min-width: 0;
+  }
+
+  > figure {
+    &,
+    > div,
+    picture,
+    img {
+      height: 100%;
+    }
+
+    picture {
+      display: block;
+    }
+  }
+
+  > .card-img-overlay:not([aria-hidden]) {
+    position: relative;
+  }
+}

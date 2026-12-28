@@ -167,7 +167,7 @@
 {% set overlay_opacity_classes = has_overlay ? [overlay_opacity_map[overlay_variant]|default('opacity-25')] : [] %}
 
 {# Logic: text color. `auto` switches to white text on dark backgrounds. #}
-{% set dark_backgrounds = ['bg-primary', 'bg-secondary', 'bg-success', 'bg-danger', 'bg-dark', 'bg-black'] %}
+{% set dark_backgrounds = ['bg-primary', 'bg-success', 'bg-danger', 'bg-dark', 'bg-black', 'bg-body-tertiary'] %}
 {% set auto_text_classes = background_color in dark_backgrounds ? ['text-white'] : [] %}
 {% set text_classes = text_color == 'auto' ? auto_text_classes : (text_color != 'none' and text_color is not empty ? [text_color] : []) %}
 

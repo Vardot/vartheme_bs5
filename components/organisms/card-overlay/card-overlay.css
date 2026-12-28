@@ -1,0 +1,23 @@
+.card-overlay {
+  display: grid;
+}
+
+.card-overlay > * {
+  grid-area: 1/1;
+  min-width: 0;
+}
+
+.card-overlay > figure,
+.card-overlay > figure > div,
+.card-overlay > figure picture,
+.card-overlay > figure img {
+  height: 100%;
+}
+
+.card-overlay > figure picture {
+  display: block;
+}
+
+.card-overlay > .card-img-overlay:not([aria-hidden]) {
+  position: relative;
+}

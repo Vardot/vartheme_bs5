@@ -15,22 +15,27 @@
  #}
 
 {# Variables: computed class fragments. #}
+{% set view_mode = view_mode|default(elements['#view_mode']|default('')) %}
 {% set view_mode_class = 'user--' ~ view_mode|clean_class %}
+
+{# Logic: the profile page has no other title, so the name is its h1. #}
+{% set is_profile_page = view_mode == 'full' %}
+{% set name_tag = is_profile_page ? 'h1' : 'h2' %}
 
 {# Logic: merge user-level classes as arrays. #}
 {% set classes = [
   'user',
   view_mode_class,
-] %}
+]|merge(is_profile_page ? ['py-5'] : []) %}
 
 {# Print the HTML. #}
 {% set attributes = attributes.addClass(classes) %}
 <article{{ attributes }}>
   {% if user_label %}
-    <h2 class="user__name" style="text-transform:none">{{ user_label }}</h2>
+    <{{ name_tag }} class="user__name" style="text-transform:none">{{ user_label }}</{{ name_tag }}>
   {% endif %}
   {% if user_actions %}
-    <nav class="user__actions" aria-label="User actions">
+    <nav class="user__actions" aria-label="{{ 'User actions'|t }}">
       {{ user_actions }}
     </nav>
   {% endif %}

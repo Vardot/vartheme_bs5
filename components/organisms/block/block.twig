@@ -72,12 +72,10 @@
   {{ title_prefix }}
   {% if label %}
   {{ include('vartheme_bs5:heading', {
-      html_tag: 'h2',
-      content: label,
-      attributes: title_attributes,
-      heading_utility_classes: ['block__title'],
-    },
-  ) }}
+      heading_text: label,
+      level: 2,
+      attributes: (title_attributes ?: create_attribute()).addClass('block__title'),
+    }, with_context: false) }}
   {% endif %}
   {{ title_suffix }}
   {% block content %}

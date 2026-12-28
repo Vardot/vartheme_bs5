@@ -19,9 +19,9 @@
  #}
 
 {# Variables: scalar props with schema defaults. #}
-{% set title = title|default('Demo title') %}
+{% set title = title|default('') %}
 {% set heading_tag = heading_tag|default('h2') %}
-{% set content_text = content_text|default('Demo content text goes here. You can edit this in Canvas.') %}
+{% set content_text = content_text|default('') %}
 {% set container_type = container_type|default('container') %}
 {% set media_position = media_position|default('end') %}
 {% set split_gap = split_gap|default('g-4') %}
@@ -61,7 +61,7 @@
 {% set has_media = media_position != 'none' and ((media is defined and media and media.src is defined and media.src is not empty) or (slots.media_slot is defined and slots.media_slot|render|trim)) %}
 
 {# Logic: content color. Auto-switch to white text on dark backgrounds. #}
-{% set dark_backgrounds = ['bg-dark', 'bg-black', 'bg-primary', 'bg-secondary'] %}
+{% set dark_backgrounds = ['bg-primary', 'bg-success', 'bg-danger', 'bg-dark', 'bg-black'] %}
 {% if content_color == 'text-dark' and background_color in dark_backgrounds %}
   {% set content_color = 'text-white' %}
 {% endif %}

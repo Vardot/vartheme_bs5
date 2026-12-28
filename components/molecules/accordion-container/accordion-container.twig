@@ -141,7 +141,8 @@
 <div{{ attributes }}>
   {% if has_slot_content %}
     {{ accordion_content }}
-  {% else %}
+  {% elseif canvas_is_preview|default(false) %}
+    {# Only the editor sees two sample items while the slot is empty. #}
     <div{{ demo_1_item_attributes }}>
       <h2{{ demo_1_heading_attributes }}>
         <button{{ demo_1_button_attributes }}>Accordion 1</button>
