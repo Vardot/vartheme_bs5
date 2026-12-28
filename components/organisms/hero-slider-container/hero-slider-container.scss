@@ -51,6 +51,20 @@
     object-fit: cover;
   }
 
+  // The image fills the slide, whatever its own proportions are.
+  [data-hero-layout='overlay'] .hero-slider__item > figure {
+    &,
+    > div,
+    picture,
+    img {
+      height: 100%;
+    }
+
+    picture {
+      display: block;
+    }
+  }
+
   .carousel-inner {
     order: 1;
   }
@@ -190,6 +204,23 @@
     .hero-slider__item .row.h-100,
     .hero-slider__img {
       height: auto !important;
+    }
+
+    // The slide grows with its text, so that nothing is cut off, and the image
+    // fills the slide behind it. The padding keeps the controls below the text.
+    [data-hero-layout='overlay'] .hero-slider__item {
+      display: grid;
+      min-height: 28rem !important;
+
+      > figure {
+        position: absolute;
+        inset: 0;
+      }
+
+      > .h-100 {
+        position: relative !important;
+        padding-block-end: 5rem;
+      }
     }
 
     &[data-hero-active-layout='start'] .hero-slider__item .container,
