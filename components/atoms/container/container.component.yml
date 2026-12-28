@@ -6,16 +6,23 @@ props:
   properties:
     container_utility_classes:
       type: array
-      title: Utility Classes 
+      title: Utility Classes
       default: []
       items:
         type: 'string'
       description: An array of utility classes that can be used to add extra Bootstrap utility classes or custom classes to this component.
-    children:
-      type: string
-      title: children
-      description: children for the container.
+    withContainer:
+      type: boolean
+      title: With container
+      description: Add the Bootstrap "container" class or not.
+      default: false
+      examples:
+        - false
     attributes:
       type: Drupal\Core\Template\Attribute
       title: Attributes
       description: HTML attributes for the containing element.
+slots:
+  children:
+    title: Children
+    description: The content placed inside the container.
