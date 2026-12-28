@@ -37,6 +37,7 @@ module.exports = {
     'pages/page-better-login/page-better-login': ['./components/pages/page-better-login/page-better-login.scss'],
     'organisms/social-auth/social-auth': ['./components/organisms/social-auth/social-auth.scss'],
     'organisms/card-impressed/card-impressed': ['./components/organisms/card-impressed/card-impressed.scss'],
+    'organisms/card-overlay/card-overlay': ['./components/organisms/card-overlay/card-overlay.scss'],
     'organisms/card-text/card-text': ['./components/organisms/card-text/card-text.scss'],
     'organisms/media-banner/media-banner': ['./components/organisms/media-banner/media-banner.scss'],
     'organisms/heroslider/heroslider': ['./components/organisms/heroslider/heroslider.scss'],
@@ -48,6 +49,8 @@ module.exports = {
     'atoms/button/button': ['./components/atoms/button/button.scss'],
     'atoms/badge/badge': ['./components/atoms/badge/badge.scss'],
     'atoms/divider-vertical/divider-vertical': ['./components/atoms/divider-vertical/divider-vertical.scss'],
+    'organisms/nav-menu/nav-menu': ['./components/organisms/nav-menu/nav-menu.scss'],
+    'organisms/user/user': ['./components/organisms/user/user.scss'],
   },
   output: {
     path: path.resolve(__dirname, 'components'),
