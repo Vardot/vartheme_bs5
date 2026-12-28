@@ -23,7 +23,7 @@ props:
       type: array
       title: Rows
       description: The results of the view query, if any.
-      default: ''
+      default: []
     empty:
       type: string
       title: Empty
