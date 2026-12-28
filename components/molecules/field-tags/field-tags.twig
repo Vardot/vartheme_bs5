@@ -47,15 +47,15 @@
 {% set inline_label_classes = is_inline_label ? ['inline'] : [] %}
 {% set title_classes = ['field__label']|merge(inline_label_classes) %}
 {% set attributes = attributes.addClass(classes) %}
+{% set title_attributes = title_attributes.addClass(title_classes) %}
 
 {# Print the HTML. #}
 <div{{ attributes }}>
   {% if not label_hidden %}
     {{ include('vartheme_bs5:heading', {
-        html_tag: 'h3',
-        content: label,
+        heading_text: label,
+        level: 3,
         attributes: title_attributes,
-        field_tags_utility_classes: title_classes,
       },
     ) }}
   {% endif %}
