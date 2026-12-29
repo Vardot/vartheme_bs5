@@ -10,6 +10,7 @@ const postcssSorting = require('postcss-sorting');
 const discardComments = require('postcss-discard-comments');
 const discardEmpty = require('postcss-discard-empty');
 const sortingConfig = require('./.postcss-sorting.json');
+const logicalSides = require('./postcss.logical-sides');
 
 module.exports = {
   mode: 'production',
@@ -82,9 +83,15 @@ module.exports = {
               postcssOptions: {
                 plugins: [
                   autoprefixer(),
+                  logicalSides(),
                   postcssRTLCSS({
                     mode: Mode.override, // Use 'combined' mode for RTL flipping
                     ignorePrefixedRules: true,
+                    // A right-to-left rule weighs as much as the rule it mirrors.
+                    prefixSelectorTransformer: (prefix, selector) =>
+                      /^(:root|html|\[dir)/.test(selector)
+                        ? undefined
+                        : `:where(${prefix}) ${selector}`,
                   }),
                   postcssSorting(sortingConfig),
                   // Remove all comments including Bootstrap license headers

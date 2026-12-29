@@ -10,6 +10,7 @@
   &:root,
   &[data-bs-theme=light],
   &[data-bs-theme=dark] {
-    --bs-font-sans-serif: "Droid Arabic Kufi", sans-serif;
+    // The Arabic font has no Latin letters and digits: they stay in the font of the theme.
+    --bs-font-sans-serif: "Droid Arabic Kufi", figtree, sans-serif;
   }
 }

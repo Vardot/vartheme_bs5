@@ -28,25 +28,15 @@
 }
 
 .alert-dismissible {
-  padding-right: 3rem;
-}
-
-[dir="rtl"] .alert-dismissible {
-  padding-right: 0;
-  padding-left: 3rem;
+  padding-inline-end: 3rem;
 }
 
 .alert-dismissible .btn-close {
   position: absolute;
   z-index: 2;
   top: 0;
-  right: 0;
   padding: 1.171875rem 0.9375rem;
-}
-
-[dir="rtl"] .alert-dismissible .btn-close {
-  right: auto;
-  left: 0;
+  inset-inline-end: 0;
 }
 
 .alert-primary {

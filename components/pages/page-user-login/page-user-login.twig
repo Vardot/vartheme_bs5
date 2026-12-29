@@ -58,7 +58,7 @@
           </div>
           <div id="bottom-part">
             <div class="password-link">
-              <a href="{{ path('user.pass') }}">{{ include('vartheme_bs5:icon', {icon: 'box-arrow-in-right', rtl: 'box-arrow-in-left', lang_dir: lang_dir}, false) }} {{ 'Forgot your password?'|t }}</a>
+              <a href="{{ path('user.pass') }}">{{ include('vartheme_bs5:icon', {icon: 'box-arrow-in-right'}, false) }} {{ 'Forgot your password?'|t }}</a>
             </div>
           {% if not logged_in and not user_settings_register_admin_only %}
             <div class="register-link">

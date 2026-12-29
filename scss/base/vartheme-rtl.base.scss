@@ -3,24 +3,6 @@
 // Vartheme BS5 Base RTL Global styling.
 // -----------------------------------------------------------------------------
 
-/* Justify content center. */
-[dir="rtl"] {
-  .justify-content-center {
-    &.nav-pills > li + li {
-      margin-left: inherit;
-    }
-  }
-}
-
-[dir="rtl"] [dir="rtl"] {
-  .justify-content-center {
-    &.nav-pills > li + li {
-      margin-right: inherit;
-      margin-left: 0;
-    }
-  }
-}
-
 /* Email/tel/url/number inputs default to LTR in browser UA stylesheet. */
 /* Align placeholder with page direction; typed value still flows naturally via unicode-bidi. */
 [dir="rtl"] {
@@ -31,5 +13,37 @@
     direction: rtl;
     text-align: right;
     unicode-bidi: plaintext;
+  }
+}
+
+/* Directional icons point along the reading direction. */
+[dir="rtl"] {
+  [class*="bi-arrow-"]:not([class*="clockwise"], .bi-arrow-repeat),
+  [class*="bi-box-arrow-"],
+  [class*="bi-caret-"],
+  [class*="bi-chevron-"] {
+    &::before {
+      transform: scaleX(-1);
+    }
+  }
+}
+
+/* The country code, its list and the number of a phone field read left to right. */
+[dir="rtl"] .iti {
+  direction: ltr;
+}
+
+/* The icon of an external, mail or phone link keeps its space to the text. */
+[dir="rtl"] {
+  [data-extlink-placement="append"],
+  [data-extlink-placement="after"] {
+    padding-right: 0.2rem;
+    padding-left: 0;
+  }
+
+  [data-extlink-placement="prepend"],
+  [data-extlink-placement="before"] {
+    padding-right: 0;
+    padding-left: 0.2rem;
   }
 }

@@ -204,6 +204,17 @@
   background-image: url("data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 35 35%27 fill=%27none%27><path d=%27M17.5 0C27.165 0 35 7.83502 35 17.5C35 27.165 27.165 35 17.5 35C7.83502 35 0 27.165 0 17.5C0 7.83502 7.83502 0 17.5 0ZM9.84375 16.4062C9.23969 16.4062 8.75 16.8959 8.75 17.5C8.75 18.1041 9.23969 18.5938 9.84375 18.5938H22.5157L17.8204 23.2891C17.3932 23.7162 17.3932 24.4088 17.8204 24.8359C18.2475 25.263 18.94 25.263 19.3671 24.8359L25.9296 18.2734C26.3568 17.8463 26.3568 17.1537 25.9296 16.7266L19.3671 10.1641C18.94 9.73697 18.2475 9.73697 17.8204 10.1641C17.3932 10.5912 17.3932 11.2838 17.8204 11.7109L22.5157 16.4062H9.84375Z%27 fill=%27%230d6efd%27/></svg>");
 }
 
+[dir="rtl"] .carousel.varbase-heroslider.hero-style-start .carousel-control-prev-icon,
+[dir="rtl"] .carousel.varbase-heroslider.hero-style-start .carousel-control-next-icon,
+[dir="rtl"] .carousel.varbase-heroslider.hero-style-end .carousel-control-prev-icon,
+[dir="rtl"] .carousel.varbase-heroslider.hero-style-end .carousel-control-next-icon,
+[dir="rtl"] .carousel.varbase-heroslider.hero-style-top .carousel-control-prev-icon,
+[dir="rtl"] .carousel.varbase-heroslider.hero-style-top .carousel-control-next-icon,
+[dir="rtl"] .carousel.varbase-heroslider.hero-style-bottom .carousel-control-prev-icon,
+[dir="rtl"] .carousel.varbase-heroslider.hero-style-bottom .carousel-control-next-icon {
+  transform: scaleX(-1);
+}
+
 @media screen and (min-width: 992px) {
   .carousel.varbase-heroslider.hero-style-start .varbase-hero-card,
   .carousel.varbase-heroslider.hero-style-end .varbase-hero-card {
@@ -238,28 +249,18 @@
 @media screen and (min-width: 992px) {
   .carousel.varbase-heroslider.hero-style-start .carousel-controls {
     position: absolute;
-    right: auto;
-    left: 9.375rem;
     width: calc(50vw - 11.125rem);
-  }
-
-  [dir="rtl"] .carousel.varbase-heroslider.hero-style-start .carousel-controls {
-    right: 9.375rem;
-    left: auto;
+    inset-inline-end: auto;
+    inset-inline-start: 9.375rem;
   }
 }
 
 @media screen and (min-width: 992px) {
   .carousel.varbase-heroslider.hero-style-end .carousel-controls {
     position: absolute;
-    right: 9.375rem;
-    left: auto;
     width: calc(50vw - 11.125rem);
-  }
-
-  [dir="rtl"] .carousel.varbase-heroslider.hero-style-end .carousel-controls {
-    right: auto;
-    left: 9.375rem;
+    inset-inline-end: 9.375rem;
+    inset-inline-start: auto;
   }
 }
 

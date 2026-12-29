@@ -33,9 +33,9 @@
   background-color: var(--bs-primary);
 }
 
-[dir="rtl"] .navbar .navbar-nav .nav-item a.nav-link:hover:after,
-[dir="rtl"] .navbar .navbar-nav .nav-item a.nav-link:focus:after,
-[dir="rtl"] .navbar .navbar-nav .nav-item a.nav-link:active:after {
+:where([dir="rtl"]) .navbar .navbar-nav .nav-item a.nav-link:hover:after,
+:where([dir="rtl"]) .navbar .navbar-nav .nav-item a.nav-link:focus:after,
+:where([dir="rtl"]) .navbar .navbar-nav .nav-item a.nav-link:active:after {
   transition: left 0.3s;
 }
 
@@ -95,9 +95,5 @@
 }
 
 .toolbar-horizontal .toolbar-menu.nav {
-  float: left;
-}
-
-[dir="rtl"] .toolbar-horizontal .toolbar-menu.nav {
-  float: right;
+  float: inline-start;
 }

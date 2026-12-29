@@ -354,6 +354,17 @@ Bootstrap already defines, you're doing it wrong — use the Bootstrap one.
 - **Edit `.scss`, never `.css`.** `.css` is webpack/dart-sass build output.
   Rebuild with `yarn components:build` (or `yarn theme:full-build`); stylelint
   `--fix` runs as part of the build. Never commit a hand-edited `.css`.
+- **Right-to-left comes with the build.** `postcss.logical-sides.js` writes
+  `left`/`right` as logical sides, so one rule serves both directions, and
+  `postcss-rtlcss` mirrors what has no logical form (transforms, gradients).
+  - A rule only for right-to-left goes in `[dir="rtl"] …`; the build leaves it
+    as written.
+  - Name the side in a background position: `left 1rem center`, not
+    `1rem center`.
+  - The theme turns `bi-arrow-*`, `bi-chevron-*` and `bi-caret-*` around; turn an
+    SVG arrow around in the component's `.scss` with `scaleX(-1)`.
+  - A script that scrolls or measures sides reads
+    `getComputedStyle(element).direction` first.
 - Start each SCSS file with a `// @file` header describing the component.
 - `@import "../../defaults";` (`components/_defaults.scss`) to get Bootstrap 5
   variables, functions, and mixins.

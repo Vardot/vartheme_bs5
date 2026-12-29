@@ -59,7 +59,7 @@
           <div id="bottom-part">
           {% if not logged_in %}
             <div class="login-link">
-              <a href="{{ path('user.login') }}">{{ include('vartheme_bs5:icon', {icon: 'box-arrow-in-right', rtl: 'box-arrow-in-left', lang_dir: lang_dir}, false) }} {{ 'Login'|t }}</a>
+              <a href="{{ path('user.login') }}">{{ include('vartheme_bs5:icon', {icon: 'box-arrow-in-right'}, false) }} {{ 'Login'|t }}</a>
             </div>
           {% endif %}
             <div class="back-link">

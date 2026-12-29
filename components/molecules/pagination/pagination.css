@@ -21,13 +21,8 @@
   --bs-pagination-disabled-border-color: var(--bs-border-color);
 
   display: flex;
-  padding-left: 0;
+  padding-inline-start: 0;
   list-style: none;
-}
-
-[dir="rtl"] .pagination {
-  padding-right: 0;
-  padding-left: 0;
 }
 
 .page-link {
@@ -84,12 +79,7 @@
 }
 
 .page-item:not(:first-child) .page-link {
-  margin-left: calc(-1 * var(--bs-border-width));
-}
-
-[dir="rtl"] .page-item:not(:first-child) .page-link {
-  margin-right: calc(-1 * var(--bs-border-width));
-  margin-left: 0;
+  margin-inline-start: calc(-1 * var(--bs-border-width));
 }
 
 .page-item .page-link {

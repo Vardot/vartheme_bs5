@@ -20,25 +20,18 @@
 }
 
 .breadcrumb-item + .breadcrumb-item {
-  padding-left: var(--bs-breadcrumb-item-padding-x);
-}
-
-[dir="rtl"] .breadcrumb-item + .breadcrumb-item {
-  padding-right: var(--bs-breadcrumb-item-padding-x);
-  padding-left: 0;
+  padding-inline-start: var(--bs-breadcrumb-item-padding-x);
 }
 
 .breadcrumb-item + .breadcrumb-item::before {
-  float: left;
-  padding-right: var(--bs-breadcrumb-item-padding-x);
+  float: inline-start;
+  padding-inline-end: var(--bs-breadcrumb-item-padding-x);
   content: var(--bs-breadcrumb-divider, "\f285");
   color: var(--bs-breadcrumb-divider-color);
 }
 
-[dir="rtl"] .breadcrumb-item + .breadcrumb-item::before {
-  float: right;
-  padding-right: 0;
-  padding-left: var(--bs-breadcrumb-item-padding-x);
+:where([dir="rtl"]) .breadcrumb-item + .breadcrumb-item::before {
+  content: var(--bs-breadcrumb-divider, "\f284");
 }
 
 .breadcrumb-item.active {
@@ -69,5 +62,5 @@
 }
 
 [dir="rtl"] .breadcrumb-item + .breadcrumb-item::before {
-  content: "\f285";
+  content: "\f284";
 }

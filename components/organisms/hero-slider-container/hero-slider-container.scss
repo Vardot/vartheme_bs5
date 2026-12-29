@@ -181,6 +181,11 @@
     display: none !important;
   }
 
+  // The arrows point along the reading direction.
+  [dir="rtl"] & .hero-slider__control svg {
+    transform: scaleX(-1);
+  }
+
   img {
     display: block;
     max-inline-size: 100%;
