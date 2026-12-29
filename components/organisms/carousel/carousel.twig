@@ -100,11 +100,17 @@
               {% set content_slot = '' %}
             {% endif %}
 
-            {{ include(slide_component, {
-              card_border: false,
+            {# Card Hero has a slot for the media and a property for the text. #}
+            {% set slide_props = slide_component ends with ':card-hero' ? {
+              media_position: 'top',
+              media_slot: media_slot,
+              content_text: content_slot,
+            } : {
               media: media_slot,
               content: content_slot,
-            }, false) }}
+            } %}
+
+            {{ include(slide_component, { card_border: false }|merge(slide_props), false) }}
           {% endif %}
         </div>
       {% endfor %}

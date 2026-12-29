@@ -18,7 +18,7 @@ A lightweight Bootstrap icon component that renders icons with Bootstrap Icons c
 
 ### Core
 - `icon`: Bootstrap icon name
-- `icon_size`: Size in rem as a string, for example `1`, `fs-4`, or `2`
+- `icon_size`: Bootstrap font size class, `fs-1` to `fs-6`; defaults to `fs-4`
 
 ### Style
 - `color`: Bootstrap text utility class value
@@ -33,6 +33,14 @@ A lightweight Bootstrap icon component that renders icons with Bootstrap Icons c
   - `text-dark`
   - `text-muted`
   - `text-white`
+  - `text-body-secondary`
+  - `text-body-tertiary`
+  - `text-primary-emphasis`
+  - `text-secondary-emphasis`
+  - `text-success-emphasis`
+  - `text-danger-emphasis`
+  - `text-warning-emphasis`
+  - `text-info-emphasis`
 
 ## Example
 

@@ -212,7 +212,7 @@
         },
       },
 } %}
-{{ include('vartheme_bs5:input') }}
+{{ include('vartheme_bs5:input', { attributes: create_attribute(attributes) }) }}
 {% endstory %}
 
 {% story InputNumber with {

@@ -141,6 +141,12 @@ a {
   --bs-emphasis-color-rgb: #{to-rgb($black)};
 }
 
+// Secondary is a light color, so the text on its tint takes the body color.
+.alert-secondary,
+.list-group-item-secondary {
+  --bs-secondary-text-emphasis: var(--bs-body-color);
+}
+
 // Header chrome — background and shadow transition. The sticky positioning,
 // scroll shadow and Canvas-preview handling live in the `sticky-header` library
 // (scss/theme/sticky-header.theme.scss), attached only when the theme setting

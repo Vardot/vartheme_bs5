@@ -88,7 +88,7 @@
         <a href="{{ item.href }}" class="{{ item_classes|join(' ') }}"{% if item.disabled is defined and item.disabled %} aria-disabled="true"{% endif %}>
           {{ item.content }}
           {% if item.badge is defined and item.badge.text %}
-            <span class="badge bg-{{ item.badge.variant|default('primary') }} rounded-pill">{{ item.badge.text }}</span>
+            <span class="badge text-bg-{{ item.badge.variant|default('primary') }} rounded-pill">{{ item.badge.text }}</span>
           {% endif %}
         </a>
       {% else %}
@@ -103,7 +103,7 @@
             {{ item.content }}
           {% endif %}
           {% if item.badge is defined and item.badge.text %}
-            <span class="badge bg-{{ item.badge.variant|default('primary') }} rounded-pill">{{ item.badge.text }}</span>
+            <span class="badge text-bg-{{ item.badge.variant|default('primary') }} rounded-pill">{{ item.badge.text }}</span>
           {% endif %}
         {% if has_links %}
           </div>

@@ -106,6 +106,11 @@ a {
   --bs-emphasis-color-rgb: 0, 0, 0;
 }
 
+.alert-secondary,
+.list-group-item-secondary {
+  --bs-secondary-text-emphasis: var(--bs-body-color);
+}
+
 .page > header[role="banner"] {
   transition: box-shadow 0.3s ease-out;
   background-color: var(--bs-body-bg);
