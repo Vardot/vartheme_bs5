@@ -51,8 +51,7 @@ Use this component when you need to:
 
 ## Available attributes
 
-- `attributes`: attributes array available to the component
-- `taxonomy_attributes`: attributes for the rendered badge element (`<a>` or `<span>`)
+- `attributes`: attributes for the rendered badge element (`<a>` or `<span>`)
 
 ## Example
 

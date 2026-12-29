@@ -46,7 +46,7 @@ Use this component when you need a reusable blockquote that can:
 
 The template exposes named attribute objects you can pass in to add classes or attributes to specific elements:
 
-- `blockquote_attributes` — HTML attributes for the `<blockquote>` element
+- `attributes` — HTML attributes for the `<blockquote>` element
 - `footer_attributes` — HTML attributes for the `<footer>` element
 - `cite_attributes` — HTML attributes for the `<cite>` element
 

@@ -30,8 +30,7 @@ Use this component when you need to render a Bootstrap dropdown menu that can:
 
 ## Available attributes
 
-- `attributes` — attributes array for the component
-- `menu_attributes` — attributes for the dropdown menu `<ul>` element (the `dropdown-menu` and `level-*` classes are added by the template)
+- `attributes` — attributes for the dropdown menu `<ul>` element (the `dropdown-menu` and `level-*` classes are added by the template)
 
 ## Example
 
