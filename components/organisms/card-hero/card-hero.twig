@@ -55,10 +55,16 @@
 
 {% set section_padding_class = 'py-5' %}
 {% set merge_media = true %}
-{% set slots = slots|default({}) %}
-{% set actions_slot = (slots.actions is defined) ? (slots.actions|render|trim) : '' %}
-{% set media_slot_override = (slots.media_slot is defined) ? (slots.media_slot|render|trim) : '' %}
-{% set has_media = media_position != 'none' and ((media is defined and media and media.src is defined and media.src is not empty) or (slots.media_slot is defined and slots.media_slot|render|trim)) %}
+
+{# Logic: the two slots. A slot with only spaces, comments or the placeholder of the Canvas editor is empty.
+ # An empty slot is still printed: the editor needs a place to drop a component.
+ #}
+{% set media_slot_content %}{% block media_slot %}{{ media_slot }}{% endblock %}{% endset %}
+{% set actions_content %}{% block actions %}{{ actions }}{% endblock %}{% endset %}
+{% set empty_slot = '~^(?>[[:space:]]+|<!--.*?-->|<div class="canvas--slot-empty-placeholder"></div>)*$~s' %}
+{% set has_media_slot = not (media_slot_content matches empty_slot) %}
+{% set has_actions = not (actions_content matches empty_slot) %}
+{% set has_media = media_position != 'none' and (has_media_slot or (media is defined and media and media.src is defined and media.src is not empty)) %}
 
 {# Logic: content color. Auto-switch to white text on dark backgrounds. #}
 {% set dark_backgrounds = ['bg-primary', 'bg-success', 'bg-danger', 'bg-dark', 'bg-black'] %}
@@ -122,7 +128,7 @@
 {% endif %}
 {% set stack_alignment_classes = stack_alignment_classes|merge([vertical_alignment]) %}
 
-{% set overlay_background_image = bg_edge2edge and media_position == 'overlay' and has_media and (media_src or media_slot_override) %}
+{% set overlay_background_image = bg_edge2edge and media_position == 'overlay' and has_media and (media_src or has_media_slot) %}
 {% set overlay_color_layer = bg_edge2edge and media_position == 'overlay' and has_media %}
 
 {% set split_gap_number = split_gap == 'g-2' ? '3' : (split_gap == 'g-5' ? '5' : '4') %}
@@ -204,6 +210,8 @@
 {% set text_classes = ['card-text', 'mb-0'] %}
 {% set content_media_wrapper_classes = ['mb-3'] %}
 {% set button_wrapper_classes = ['mt-3'] %}
+{% set actions_alignment = horizontal_alignment == 'text-center' ? 'justify-content-center' : (horizontal_alignment == 'text-end' ? 'justify-content-end' : 'justify-content-start') %}
+{% set actions_wrapper_classes = button_wrapper_classes|merge(['d-flex', 'flex-wrap', 'gap-2', actions_alignment]) %}
 
 {# Logic: button variant / outline / size / target mapping. #}
 {% set button_variant = button_1_style|default('btn-primary') %}
@@ -233,6 +241,7 @@
 {% set text_attributes = create_attribute().addClass(text_classes) %}
 {% set content_media_wrapper_attributes = create_attribute().addClass(content_media_wrapper_classes) %}
 {% set button_wrapper_attributes = create_attribute().addClass(button_wrapper_classes) %}
+{% set actions_wrapper_attributes = create_attribute().addClass(actions_wrapper_classes) %}
 {% set overlay_background_media_attributes = create_attribute().addClass(overlay_background_media_classes) %}
 {% set overlay_media_wrapper_attributes = create_attribute().addClass(overlay_media_wrapper_classes) %}
 
@@ -259,21 +268,24 @@
 {% endset %}
 
 {% set button_markup %}
-  {% if actions_slot %}
-    {{ actions_slot|raw }}
-  {% elseif (button_1_label|default('')|trim) and (button_1_url|default('')|trim) %}
-    <div {{ button_wrapper_attributes }}>
-      {{ include('vartheme_bs5:button', {
-        label: button_1_label,
-        href: button_1_url,
-        variant: button_variant,
-        outline: button_outline,
-        size: button_size,
-        target: button_target,
-        alignment: 'inline',
-        radius: 'rounded',
-      }, false) }}
-    </div>
+  {% if has_actions %}
+    <div {{ actions_wrapper_attributes }}>{{ actions_content }}</div>
+  {% else %}
+    {% if (button_1_label|default('')|trim) and (button_1_url|default('')|trim) %}
+      <div {{ button_wrapper_attributes }}>
+        {{ include('vartheme_bs5:button', {
+          label: button_1_label,
+          href: button_1_url,
+          variant: button_variant,
+          outline: button_outline,
+          size: button_size,
+          target: button_target,
+          alignment: 'inline',
+          radius: 'rounded',
+        }, false) }}
+      </div>
+    {% endif %}
+    {{ actions_content }}
   {% endif %}
 {% endset %}
 
@@ -303,18 +315,19 @@
 }) %}
 
 {% set standard_media_markup %}
-  {% if media_slot_override %}
-    {{ media_slot_override|raw }}
+  {% if has_media_slot %}
+    {{ media_slot_content }}
   {% elseif media_src %}
     <div style="{{ media_style }}">
       {{ include('vartheme_bs5:image', standard_image_props, false) }}
+      {{ media_slot_content }}
     </div>
   {% endif %}
 {% endset %}
 
 {% set split_media_markup %}
-  {% if media_slot_override %}
-    <div {{ split_background_media_attributes }}>{{ media_slot_override|raw }}</div>
+  {% if has_media_slot %}
+    <div {{ split_background_media_attributes }}>{{ media_slot_content }}</div>
   {% elseif media_src %}
     <div {{ split_background_media_attributes }}>
       {{ include('vartheme_bs5:image', {
@@ -326,23 +339,25 @@
         },
         loading: 'lazy',
       }, false, true) }}
+      {{ media_slot_content }}
     </div>
   {% endif %}
 {% endset %}
 
 {% set content_media_markup %}
-  {% if media_slot_override %}
-    {{ media_slot_override|raw }}
+  {% if has_media_slot %}
+    {{ media_slot_content }}
   {% elseif media_src %}
     <div style="{{ media_style }}">
       {{ include('vartheme_bs5:image', standard_image_props, false) }}
+      {{ media_slot_content }}
     </div>
   {% endif %}
 {% endset %}
 
 {% set overlay_background_media_markup %}
-  {% if media_slot_override %}
-    <div {{ overlay_background_media_attributes }}>{{ media_slot_override|raw }}</div>
+  {% if has_media_slot %}
+    <div {{ overlay_background_media_attributes }}>{{ media_slot_content }}</div>
   {% elseif media_src %}
     <div {{ overlay_background_media_attributes }}>
       {{ include('vartheme_bs5:image', {
@@ -354,16 +369,18 @@
         },
         loading: 'lazy',
       }, false, true) }}
+      {{ media_slot_content }}
     </div>
   {% endif %}
 {% endset %}
 
 {% set overlay_media_markup %}
-  {% if media_slot_override %}
-    {{ media_slot_override|raw }}
+  {% if has_media_slot %}
+    {{ media_slot_content }}
   {% elseif media_src %}
     <div {{ overlay_media_wrapper_attributes }} style="{{ media_style }}">
       {{ include('vartheme_bs5:image', overlay_image_props, false) }}
+      {{ media_slot_content }}
     </div>
   {% endif %}
 {% endset %}

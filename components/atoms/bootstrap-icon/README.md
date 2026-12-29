@@ -39,7 +39,7 @@ A lightweight Bootstrap icon component that renders icons with Bootstrap Icons c
 ```twig
 {{ include('vartheme_bs5:bootstrap-icon', {
   icon: 'arrow-right',
-  icon_size: '2',
+  icon_size: 'fs-2',
   color: 'text-primary'
 }, with_context: false) }}
 ```

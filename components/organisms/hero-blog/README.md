@@ -62,18 +62,18 @@ Use this component when you need an editorial hero that can:
 ## Example: linked author with media slot
 
 ```twig
-{% embed 'vartheme_bs5:hero-blog' with {
+{% set blog_media %}
+  <img src="/path/to/cover.jpg" alt="Blog cover" class="img-fluid rounded">
+{% endset %}
+{{ include('vartheme_bs5:hero-blog', {
   heading_text: 'Inside the new publishing workflow',
   level: 2,
   heading_size: 'display-4',
   date: '2026-03-24',
   author: 'Jane Doe',
-  author_url: 'https://example.com/authors/jane-doe'
-} only %}
-  {% block blog_media %}
-    <img src="/path/to/cover.jpg" alt="Blog cover" class="img-fluid rounded">
-  {% endblock %}
-{% endembed %}
+  author_url: 'https://example.com/authors/jane-doe',
+  blog_media: blog_media
+}, with_context: false) }}
 ```
 
 ## Notes

@@ -47,8 +47,8 @@ Use this component when you need a lightweight logo card that can:
   media: {
     src: '/components/foundation/images/assets/full-logo-dark.svg',
     alt: 'Partner logo',
-    width: '600',
-    height: '240'
+    width: 600,
+    height: 240
   },
   alignment: 'center',
   shadow: 'shadow'
@@ -62,8 +62,8 @@ Use this component when you need a lightweight logo card that can:
   media: {
     src: '/components/foundation/images/assets/full-logo-dark.svg',
     alt: 'Partner logo',
-    width: '600',
-    height: '240'
+    width: 600,
+    height: 240
   },
   url: 'https://example.com',
   alignment: 'left',

@@ -95,7 +95,9 @@ The template builds these named attribute objects internally:
   button_variant: 'btn-primary',
   background_image: {
     src: 'https://picsum.photos/1600/900',
-    alt: 'Abstract background'
+    alt: 'Abstract background',
+    width: 1600,
+    height: 900
   }
 } only %}
 ```

@@ -1,3 +1,10 @@
+{% set demo_media = {
+  src: '/components/foundation/images/assets/hero-1.png',
+  alt: 'Two people look at a document',
+  width: 2764,
+  height: 1498,
+} %}
+
 {% stories HeroBlog with {
   title: 'Hero/Hero Blog',
   parameters: {
@@ -80,16 +87,21 @@
     author_url: '',
   },
 } %}
-{% embed 'vartheme_bs5:hero-blog' with {
+{% set blog_media %}
+  {{ include('vartheme_bs5:image', {
+    media: demo_media,
+    ratio: 'ratio-16x9',
+  }, with_context: false) }}
+{% endset %}
+{{ include('vartheme_bs5:hero-blog', {
   heading_text: heading_text,
   level: level,
   heading_size: heading_size,
   date: date,
   author: author,
   author_url: author_url,
-} %}
-  {% block blog_media %}{% endblock %}
-{% endembed %}
+  blog_media: blog_media,
+}, with_context: false) }}
 {% endstory %}
 
 {% story HeadingSize with {
@@ -103,16 +115,14 @@
     author_url: '',
   },
 } %}
-{% embed 'vartheme_bs5:hero-blog' with {
+{{ include('vartheme_bs5:hero-blog', {
   heading_text: heading_text,
   level: level,
   heading_size: heading_size,
   date: date,
   author: author,
   author_url: author_url,
-} %}
-  {% block blog_media %}{% endblock %}
-{% endembed %}
+}, with_context: false) }}
 {% endstory %}
 
 {% story AuthorLink with {
@@ -126,16 +136,14 @@
     author_url: 'https://example.com/authors/jane-doe',
   },
 } %}
-{% embed 'vartheme_bs5:hero-blog' with {
+{{ include('vartheme_bs5:hero-blog', {
   heading_text: heading_text,
   level: level,
   heading_size: heading_size,
   date: date,
   author: author,
   author_url: author_url,
-} %}
-  {% block blog_media %}{% endblock %}
-{% endembed %}
+}, with_context: false) }}
 {% endstory %}
 
 {% story DateOnly with {
@@ -149,16 +157,14 @@
     author_url: '',
   },
 } %}
-{% embed 'vartheme_bs5:hero-blog' with {
+{{ include('vartheme_bs5:hero-blog', {
   heading_text: heading_text,
   level: level,
   heading_size: heading_size,
   date: date,
   author: author,
   author_url: author_url,
-} %}
-  {% block blog_media %}{% endblock %}
-{% endembed %}
+}, with_context: false) }}
 {% endstory %}
 
 {% endstories %}

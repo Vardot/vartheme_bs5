@@ -61,7 +61,26 @@ Use this component when you need a hero banner that can:
 ## Example: basic slider with two slides
 
 ```twig
-{% embed 'vartheme_bs5:hero-slider-container' with {
+{% set slides %}
+  {{ include('vartheme_bs5:hero-slide', {
+    active: true,
+    title: 'Build faster with reusable components',
+    content: '<p>Create flexible pages using consistent slider patterns.</p>',
+    button_text: 'Get started',
+    button_url: '#',
+    media_position: 'overlay'
+  }, with_context = false) }}
+
+  {{ include('vartheme_bs5:hero-slide', {
+    active: false,
+    title: 'Keep content clean and scalable',
+    content: '<p>Use separate slide items while the container handles behavior.</p>',
+    button_text: 'Explore more',
+    button_url: '#',
+    media_position: 'overlay'
+  }, with_context = false) }}
+{% endset %}
+{{ include('vartheme_bs5:hero-slider-container', {
   transition: 'slide',
   autoplay: true,
   interval_ms: 5000,
@@ -69,52 +88,33 @@ Use this component when you need a hero banner that can:
   show_indicators: true,
   show_controls: true,
   slider_height: '700',
-  controller_color: 'primary'
-} only %}
-  {% block slides %}
-    {{ include('vartheme_bs5:hero-slide', {
-      active: true,
-      title: 'Build faster with reusable components',
-      content: '<p>Create flexible pages using consistent slider patterns.</p>',
-      button_text: 'Get started',
-      button_url: '#',
-      media_position: 'overlay'
-    }, with_context = false) }}
-
-    {{ include('vartheme_bs5:hero-slide', {
-      active: false,
-      title: 'Keep content clean and scalable',
-      content: '<p>Use separate slide items while the container handles behavior.</p>',
-      button_text: 'Explore more',
-      button_url: '#',
-      media_position: 'overlay'
-    }, with_context = false) }}
-  {% endblock %}
-{% endembed %}
+  controller_color: 'primary',
+  slides: slides
+}, with_context: false) }}
 ```
 
 ## Example: fade transition without autoplay
 
 ```twig
-{% embed 'vartheme_bs5:hero-slider-container' with {
+{% set slides %}
+  {{ include('vartheme_bs5:hero-slide', {
+    active: true,
+    title: 'Manual navigation mode',
+    content: '<p>Use this setup when slides should not rotate automatically.</p>',
+    media_position: 'none',
+    background_color: 'bg-dark',
+    text_color: 'text-white'
+  }, with_context = false) }}
+{% endset %}
+{{ include('vartheme_bs5:hero-slider-container', {
   transition: 'fade',
   autoplay: false,
   show_indicators: true,
   show_controls: true,
   slider_height: '500',
-  controller_color: 'white'
-} only %}
-  {% block slides %}
-    {{ include('vartheme_bs5:hero-slide', {
-      active: true,
-      title: 'Manual navigation mode',
-      content: '<p>Use this setup when slides should not rotate automatically.</p>',
-      media_position: 'none',
-      background_color: 'bg-dark',
-      text_color: 'text-white'
-    }, with_context = false) }}
-  {% endblock %}
-{% endembed %}
+  controller_color: 'white',
+  slides: slides
+}, with_context: false) }}
 ```
 
 ## Notes

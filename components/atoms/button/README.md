@@ -108,7 +108,7 @@ The template exposes named attribute objects you can pass in to add classes or a
 {% include 'vartheme_bs5:button' with {
   label: 'Read more',
   variant: 'btn-primary',
-  size: 'btn',
+  size: 'btn-md',
   radius: 'rounded'
 } only %}
 ```
@@ -131,6 +131,7 @@ The template exposes named attribute objects you can pass in to add classes or a
 {% include 'vartheme_bs5:button' with {
   label: 'Search',
   variant: 'btn-primary',
+  size: 'btn-md',
   outline: true,
   icon: 'search',
   icon_first: true,

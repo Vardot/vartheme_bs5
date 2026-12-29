@@ -66,58 +66,58 @@ Use this component when you need a reusable accordion wrapper that can:
 ## Example: basic grouped accordion
 
 ```twig
-{% embed 'vartheme_bs5:accordion-container' with {
+{% set accordion_content %}
+  {% set body %}
+    <p class="mb-0">First accordion content.</p>
+  {% endset %}
+  {{ include('vartheme_bs5:accordion-block', {
+    title: 'First item',
+    heading_level: 3,
+    open_by_default: true,
+    color: 'inherit',
+    accordion_content: body
+  }, with_context: false) }}
+
+  {% set body %}
+    <p class="mb-0">Second accordion content.</p>
+  {% endset %}
+  {{ include('vartheme_bs5:accordion-block', {
+    title: 'Second item',
+    heading_level: 3,
+    open_by_default: false,
+    color: 'inherit',
+    accordion_content: body
+  }, with_context: false) }}
+{% endset %}
+{{ include('vartheme_bs5:accordion-container', {
   id: 'faq-accordion',
   flush: false,
-  always_open: false
-} only %}
-  {% block accordion_content %}
-    {% embed 'vartheme_bs5:accordion-block' with {
-      title: 'First item',
-      heading_level: 3,
-      open_by_default: true,
-      color: 'inherit'
-    } only %}
-      {% block accordion_content %}
-        <p class="mb-0">First accordion content.</p>
-      {% endblock %}
-    {% endembed %}
-
-    {% embed 'vartheme_bs5:accordion-block' with {
-      title: 'Second item',
-      heading_level: 3,
-      open_by_default: false,
-      color: 'inherit'
-    } only %}
-      {% block accordion_content %}
-        <p class="mb-0">Second accordion content.</p>
-      {% endblock %}
-    {% endembed %}
-  {% endblock %}
-{% endembed %}
+  always_open: false,
+  accordion_content: accordion_content
+}, with_context: false) }}
 ```
 
 ## Example: always-open, flush, colored
 
 ```twig
-{% embed 'vartheme_bs5:accordion-container' with {
+{% set accordion_content %}
+  {% set body %}
+    <p class="mb-0">This item can stay open alongside other items.</p>
+  {% endset %}
+  {{ include('vartheme_bs5:accordion-block', {
+    title: 'Topic 1',
+    open_by_default: true,
+    color: 'inherit',
+    accordion_content: body
+  }, with_context: false) }}
+{% endset %}
+{{ include('vartheme_bs5:accordion-container', {
   id: 'support-topics',
   flush: true,
   always_open: true,
-  color: 'text-bg-primary'
-} only %}
-  {% block accordion_content %}
-    {% embed 'vartheme_bs5:accordion-block' with {
-      title: 'Topic 1',
-      open_by_default: true,
-      color: 'inherit'
-    } only %}
-      {% block accordion_content %}
-        <p class="mb-0">This item can stay open alongside other items.</p>
-      {% endblock %}
-    {% endembed %}
-  {% endblock %}
-{% endembed %}
+  color: 'text-bg-primary',
+  accordion_content: accordion_content
+}, with_context: false) }}
 ```
 
 ## Notes

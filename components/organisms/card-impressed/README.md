@@ -64,7 +64,9 @@ Use this component when you need a stacked media card that can:
   media_position: 'top',
   media_image: {
     src: 'https://picsum.photos/id/1011/1200/800',
-    alt: 'A scenic photo'
+    alt: 'A scenic photo',
+    width: 1200,
+    height: 800
   },
   ratio: 'ratio-16x9',
   fit: 'object-fit-cover',
@@ -86,7 +88,7 @@ Use this component when you need a stacked media card that can:
 ```twig
 {% embed 'vartheme_bs5:card-impressed' with {
   media_position: 'top',
-  media_image: { src: '/path/to/photo.jpg', alt: 'Photo' },
+  media_image: { src: '/path/to/photo.jpg', alt: 'Photo', width: 1200, height: 800 },
   padded: true
 } only %}
   {% block overlay %}

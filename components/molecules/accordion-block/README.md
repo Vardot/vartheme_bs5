@@ -72,34 +72,34 @@ Use this component when you need a reusable accordion item that can:
 ## Example: single item bound to a container
 
 ```twig
-{% embed 'vartheme_bs5:accordion-block' with {
+{% set accordion_content %}
+  <p class="mb-0">You can request a refund within 30 days of purchase.</p>
+{% endset %}
+{{ include('vartheme_bs5:accordion-block', {
   title: 'What is your refund policy?',
   heading_level: 3,
   open_by_default: true,
   parent_id: 'faq-accordion',
   item_id: 'refunds',
-  color: 'inherit'
-} only %}
-  {% block accordion_content %}
-    <p class="mb-0">You can request a refund within 30 days of purchase.</p>
-  {% endblock %}
-{% endembed %}
+  color: 'inherit',
+  accordion_content: accordion_content
+}, with_context: false) }}
 ```
 
 ## Example: independent item with a color override
 
 ```twig
-{% embed 'vartheme_bs5:accordion-block' with {
+{% set accordion_content %}
+  <p class="mb-0">This item is not controlled by the parent accordion.</p>
+{% endset %}
+{{ include('vartheme_bs5:accordion-block', {
   title: 'Standalone note',
   heading_level: 4,
   open_by_default: false,
   always_open: true,
-  color: 'text-bg-primary'
-} only %}
-  {% block accordion_content %}
-    <p class="mb-0">This item is not controlled by the parent accordion.</p>
-  {% endblock %}
-{% endembed %}
+  color: 'text-bg-primary',
+  accordion_content: accordion_content
+}, with_context: false) }}
 ```
 
 ## Notes

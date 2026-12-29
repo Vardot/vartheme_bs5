@@ -63,7 +63,9 @@ Use this component when you need a media-backed overlay card that can:
 {% embed 'vartheme_bs5:card-overlay' with {
   media_image: {
     src: 'https://via.placeholder.com/1200x675',
-    alt: 'Overlay card example'
+    alt: 'Overlay card example',
+    width: 1200,
+    height: 675
   },
   ratio: 'ratio-16x9',
   fit: 'object-fit-cover',
@@ -91,7 +93,9 @@ Use this component when you need a media-backed overlay card that can:
 {% embed 'vartheme_bs5:card-overlay' with {
   media_image: {
     src: 'https://via.placeholder.com/1200x675',
-    alt: 'Linked overlay card example'
+    alt: 'Linked overlay card example',
+    width: 1200,
+    height: 675
   },
   ratio: 'ratio-21x9',
   fit: 'object-fit-cover',
