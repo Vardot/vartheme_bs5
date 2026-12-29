@@ -49,6 +49,14 @@ props:
         - text-dark
         - text-muted
         - text-white
+        - text-body-secondary
+        - text-body-tertiary
+        - text-primary-emphasis
+        - text-secondary-emphasis
+        - text-success-emphasis
+        - text-danger-emphasis
+        - text-warning-emphasis
+        - text-info-emphasis
       default: text-body
       examples:
         - text-body
@@ -64,3 +72,11 @@ props:
         text-dark: Dark
         text-muted: Muted
         text-white: White
+        text-body-secondary: Body secondary
+        text-body-tertiary: Body tertiary
+        text-primary-emphasis: Primary emphasis
+        text-secondary-emphasis: Secondary emphasis
+        text-success-emphasis: Success emphasis
+        text-danger-emphasis: Danger emphasis
+        text-warning-emphasis: Warning emphasis
+        text-info-emphasis: Info emphasis

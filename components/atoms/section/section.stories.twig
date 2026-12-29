@@ -367,23 +367,23 @@
   {% block header_slot %}
     <div class="text-center">
       <h2 class="h3 mb-2">Default section</h2>
-      <p class="mb-0 text-muted">A simple two-column layout inside a standard container.</p>
+      <p class="mb-0 opacity-75">A simple two-column layout inside a standard container.</p>
     </div>
   {% endblock %}
   {% block col_1 %}
-    <div class="p-4 border rounded-3 h-100 bg-white">
+    <div class="p-4 border rounded-3 h-100 bg-white text-dark">
       <h3 class="h5">Column one</h3>
       <p class="mb-0">Use this area for introductory copy, feature text, or layout building blocks.</p>
     </div>
   {% endblock %}
   {% block col_2 %}
-    <div class="p-4 border rounded-3 h-100 bg-white">
+    <div class="p-4 border rounded-3 h-100 bg-white text-dark">
       <h3 class="h5">Column two</h3>
       <p class="mb-0">The component only renders the selected number of columns for the chosen preset.</p>
     </div>
   {% endblock %}
   {% block footer_slot %}
-    <div class="small text-muted text-center">Footer region example</div>
+    <div class="small opacity-75 text-center">Footer region example</div>
   {% endblock %}
 {% endembed %}
 {% endstory %}
@@ -395,7 +395,6 @@
     container_type: 'container',
     background_color: 'bg-dark',
     text_color: 'text-white',
-    background_media: {},
     background_overlay: 'none',
     columns: '100',
     gutter: 'gx-0 gy-0',
@@ -440,7 +439,6 @@
     container_type: 'container',
     background_color: 'bg-body-tertiary',
     text_color: 'auto',
-    background_media: {},
     background_overlay: 'none',
     columns: '100',
     gutter: 'gx-3 gy-3',
@@ -470,7 +468,7 @@
     </div>
   {% endblock %}
   {% block col_1 %}
-    <div class="p-4 border rounded-3 bg-white">
+    <div class="p-4 border rounded-3 bg-white text-dark">
       <h3 class="h5">One-column layout</h3>
       <p class="mb-0">Useful for announcements, intro copy, long-form content, or sections that do not need a split layout.</p>
     </div>
@@ -512,13 +510,13 @@
     <h2 class="h3 text-center mb-0">Three-column section</h2>
   {% endblock %}
   {% block col_1 %}
-    <div class="p-4 rounded-3 bg-body-tertiary h-100"><h3 class="h6">Card one</h3><p class="mb-0">Equal-width content column.</p></div>
+    <div class="p-4 rounded-3 bg-body-tertiary h-100 text-white"><h3 class="h6">Card one</h3><p class="mb-0">Equal-width content column.</p></div>
   {% endblock %}
   {% block col_2 %}
-    <div class="p-4 rounded-3 bg-body-tertiary h-100"><h3 class="h6">Card two</h3><p class="mb-0">Useful for feature grids and summaries.</p></div>
+    <div class="p-4 rounded-3 bg-body-tertiary h-100 text-white"><h3 class="h6">Card two</h3><p class="mb-0">Useful for feature grids and summaries.</p></div>
   {% endblock %}
   {% block col_3 %}
-    <div class="p-4 rounded-3 bg-body-tertiary h-100"><h3 class="h6">Card three</h3><p class="mb-0">Add as much inner markup as needed.</p></div>
+    <div class="p-4 rounded-3 bg-body-tertiary h-100 text-white"><h3 class="h6">Card three</h3><p class="mb-0">Add as much inner markup as needed.</p></div>
   {% endblock %}
 {% endembed %}
 {% endstory %}
@@ -530,7 +528,6 @@
     container_type: 'container',
     background_color: 'none',
     text_color: 'auto',
-    background_media: {},
     background_overlay: 'none',
     columns: '50-50',
     gutter: 'gx-4 gy-4',
@@ -566,7 +563,7 @@
     </div>
   {% endblock %}
   {% block col_2 %}
-    <div class="p-4 border rounded-3 h-100 bg-body-tertiary">
+    <div class="p-4 border rounded-3 h-100 bg-body-tertiary text-white">
       <h3 class="h5">Supporting panel</h3>
       <p class="mb-0">Use this side for related links, stats, CTAs, or secondary details.</p>
     </div>
@@ -608,13 +605,13 @@
     <h2 class="h3 mb-0">Asymmetric 67/33 split</h2>
   {% endblock %}
   {% block col_1 %}
-    <div class="p-4 bg-white rounded-3 h-100">
+    <div class="p-4 bg-white rounded-3 h-100 text-dark">
       <h3 class="h5">Primary content</h3>
       <p class="mb-0">Great for main content plus a supporting sidebar.</p>
     </div>
   {% endblock %}
   {% block col_2 %}
-    <aside class="p-4 bg-white rounded-3 h-100">
+    <aside class="p-4 bg-white rounded-3 h-100 text-dark">
       <h3 class="h6">Sidebar</h3>
       <ul class="mb-0 ps-3">
         <li>Supporting links</li>
