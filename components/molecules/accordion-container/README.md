@@ -74,6 +74,7 @@ Use this component when you need a reusable accordion wrapper that can:
     title: 'First item',
     heading_level: 3,
     open_by_default: true,
+    parent_id: 'faq-accordion',
     color: 'inherit',
     accordion_content: body
   }, with_context: false) }}
@@ -85,6 +86,7 @@ Use this component when you need a reusable accordion wrapper that can:
     title: 'Second item',
     heading_level: 3,
     open_by_default: false,
+    parent_id: 'faq-accordion',
     color: 'inherit',
     accordion_content: body
   }, with_context: false) }}
@@ -107,7 +109,7 @@ Use this component when you need a reusable accordion wrapper that can:
   {{ include('vartheme_bs5:accordion-block', {
     title: 'Topic 1',
     open_by_default: true,
-    color: 'inherit',
+    color: 'text-bg-primary',
     accordion_content: body
   }, with_context: false) }}
 {% endset %}
@@ -122,7 +124,7 @@ Use this component when you need a reusable accordion wrapper that can:
 
 ## Notes
 
-- The container passes `accordion_parent_id`, `accordion_always_open`, and `accordion_color` to nested accordion items through the Twig context, so child items inherit binding, multi-open behavior, and color automatically when they use `inherit`.
+- The items are rendered before the container and do not receive its values. Give each item the container's `id` as `parent_id`, and its `color`, as in the examples. An always-open group needs no `parent_id`.
 - If no `id` is provided, an `accordion-*` ID is generated automatically.
 - When `always_open` is enabled, items are not given a `data-bs-parent`, so opening one does not close the others.
 - When the `accordion_content` slot is empty, a built-in two-item demo accordion is rendered for preview purposes.

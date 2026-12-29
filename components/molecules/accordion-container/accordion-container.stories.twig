@@ -48,7 +48,7 @@
 {% story Default with {
   name: 'Default',
   args: {
-    id: '',
+    id: 'default-accordion',
     flush: false,
     always_open: false,
     color: '',
@@ -62,7 +62,9 @@
       title: 'What is this component?',
       heading_level: 3,
       open_by_default: true,
-      color: 'inherit',
+      parent_id: id,
+      always_open: always_open,
+      color: color|default('inherit'),
       accordion_content: accordion_content,
     }, with_context: false) }}
 
@@ -73,7 +75,9 @@
       title: 'When should I use it?',
       heading_level: 3,
       open_by_default: false,
-      color: 'inherit',
+      parent_id: id,
+      always_open: always_open,
+      color: color|default('inherit'),
       accordion_content: accordion_content,
     }, with_context: false) }}
 
@@ -84,7 +88,9 @@
       title: 'How does it work?',
       heading_level: 3,
       open_by_default: false,
-      color: 'inherit',
+      parent_id: id,
+      always_open: always_open,
+      color: color|default('inherit'),
       accordion_content: accordion_content,
     }, with_context: false) }}
   {% endset %}
@@ -115,7 +121,9 @@
       title: 'No outer border or rounding',
       heading_level: 3,
       open_by_default: true,
-      color: 'inherit',
+      parent_id: id,
+      always_open: always_open,
+      color: color|default('inherit'),
       accordion_content: accordion_content,
     }, with_context: false) }}
 
@@ -126,7 +134,9 @@
       title: 'Clean divider lines only',
       heading_level: 3,
       open_by_default: false,
-      color: 'inherit',
+      parent_id: id,
+      always_open: always_open,
+      color: color|default('inherit'),
       accordion_content: accordion_content,
     }, with_context: false) }}
   {% endset %}
@@ -157,7 +167,9 @@
       title: 'First topic',
       heading_level: 3,
       open_by_default: true,
-      color: 'inherit',
+      parent_id: id,
+      always_open: always_open,
+      color: color|default('inherit'),
       accordion_content: accordion_content,
     }, with_context: false) }}
 
@@ -168,7 +180,9 @@
       title: 'Second topic',
       heading_level: 3,
       open_by_default: true,
-      color: 'inherit',
+      parent_id: id,
+      always_open: always_open,
+      color: color|default('inherit'),
       accordion_content: accordion_content,
     }, with_context: false) }}
 
@@ -179,7 +193,9 @@
       title: 'Third topic',
       heading_level: 3,
       open_by_default: false,
-      color: 'inherit',
+      parent_id: id,
+      always_open: always_open,
+      color: color|default('inherit'),
       accordion_content: accordion_content,
     }, with_context: false) }}
   {% endset %}
@@ -214,7 +230,9 @@
       title: 'Plan features',
       heading_level: 3,
       open_by_default: true,
-      color: 'inherit',
+      parent_id: id,
+      always_open: always_open,
+      color: color|default('inherit'),
       accordion_content: accordion_content,
     }, with_context: false) }}
 
@@ -225,7 +243,9 @@
       title: 'Billing cycle',
       heading_level: 3,
       open_by_default: false,
-      color: 'inherit',
+      parent_id: id,
+      always_open: always_open,
+      color: color|default('inherit'),
       accordion_content: accordion_content,
     }, with_context: false) }}
 
@@ -236,7 +256,9 @@
       title: 'Upgrade or downgrade',
       heading_level: 3,
       open_by_default: false,
-      color: 'inherit',
+      parent_id: id,
+      always_open: always_open,
+      color: color|default('inherit'),
       accordion_content: accordion_content,
     }, with_context: false) }}
   {% endset %}
@@ -267,7 +289,9 @@
       title: 'Inherited color (light)',
       heading_level: 3,
       open_by_default: true,
-      color: 'inherit',
+      parent_id: id,
+      always_open: always_open,
+      color: color|default('inherit'),
       accordion_content: accordion_content,
     }, with_context: false) }}
 
@@ -278,6 +302,8 @@
       title: 'Override: Primary',
       heading_level: 3,
       open_by_default: false,
+      parent_id: id,
+      always_open: always_open,
       color: 'text-bg-primary',
       accordion_content: accordion_content,
     }, with_context: false) }}
@@ -289,6 +315,8 @@
       title: 'Override: Success',
       heading_level: 3,
       open_by_default: false,
+      parent_id: id,
+      always_open: always_open,
       color: 'text-bg-success',
       accordion_content: accordion_content,
     }, with_context: false) }}
@@ -320,8 +348,10 @@
       title: 'How do I reset my password?',
       heading_level: 3,
       open_by_default: true,
+      parent_id: id,
+      always_open: always_open,
       item_id: 'faq-password',
-      color: 'inherit',
+      color: color|default('inherit'),
       accordion_content: accordion_content,
     }, with_context: false) }}
 
@@ -332,8 +362,10 @@
       title: 'Can I change my email address?',
       heading_level: 3,
       open_by_default: false,
+      parent_id: id,
+      always_open: always_open,
       item_id: 'faq-email',
-      color: 'inherit',
+      color: color|default('inherit'),
       accordion_content: accordion_content,
     }, with_context: false) }}
 
@@ -344,8 +376,10 @@
       title: 'How do I cancel my subscription?',
       heading_level: 3,
       open_by_default: false,
+      parent_id: id,
+      always_open: always_open,
       item_id: 'faq-cancel',
-      color: 'inherit',
+      color: color|default('inherit'),
       accordion_content: accordion_content,
     }, with_context: false) }}
 
@@ -356,8 +390,10 @@
       title: 'Is my data deleted after cancellation?',
       heading_level: 3,
       open_by_default: false,
+      parent_id: id,
+      always_open: always_open,
       item_id: 'faq-data',
-      color: 'inherit',
+      color: color|default('inherit'),
       accordion_content: accordion_content,
     }, with_context: false) }}
   {% endset %}

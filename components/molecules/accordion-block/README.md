@@ -45,7 +45,7 @@ Use this component when you need a reusable accordion item that can:
 
 ### Binding
 
-- `parent_id`: optional accordion container ID for Bootstrap `data-bs-parent` binding; usually provided automatically by the Accordion container
+- `parent_id`: optional accordion container ID for Bootstrap `data-bs-parent` binding
 - `item_id`: optional stable ID suffix for this item, useful for links, testing, or automation
 
 ### Appearance
@@ -104,8 +104,7 @@ Use this component when you need a reusable accordion item that can:
 
 ## Notes
 
-- The component reads `accordion_parent_id`, `accordion_always_open`, and `accordion_color` from the Twig context supplied by the Accordion container, so nesting items inside a container wires up parent binding, multi-open behavior, and color automatically.
-- `parent_id`, `item_id`, and `color` set directly on the item override the container-provided values.
+- An item in the slot of an Accordion container is rendered before the container and does not receive its values: set `parent_id`, `always_open` and `color` on the item.
 - When `item_id` is empty, a unique ID is generated so the `heading-*` / `collapse-*` IDs stay unique on the page.
 - `data-bs-parent` is only added when a parent ID is resolved and the item is not in always-open mode.
 - In the Canvas / SDC component preview, items are forced open so their body content is visible while editing.

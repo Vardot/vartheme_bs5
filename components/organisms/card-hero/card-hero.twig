@@ -203,6 +203,7 @@
 
 {% set overlay_background_media_classes = ['card-img', 'position-absolute', 'top-0', 'start-0', 'w-100', 'h-100', 'z-0'] %}
 {% set overlay_media_wrapper_classes = ['card-img', 'w-100', 'h-100'] %}
+{% set overlay_empty_slot_classes = ['position-absolute', 'top-0', 'start-0', 'w-100'] %}
 {% set overlay_layer_classes = ['position-absolute', 'top-0', 'start-0', 'w-100', 'h-100'] %}
 {% set overlay_color_layer_classes = overlay_layer_classes|merge([overlay_bg, overlay_opacity, 'z-0']) %}
 
@@ -244,6 +245,7 @@
 {% set actions_wrapper_attributes = create_attribute().addClass(actions_wrapper_classes) %}
 {% set overlay_background_media_attributes = create_attribute().addClass(overlay_background_media_classes) %}
 {% set overlay_media_wrapper_attributes = create_attribute().addClass(overlay_media_wrapper_classes) %}
+{% set overlay_empty_slot_attributes = create_attribute().addClass(overlay_empty_slot_classes) %}
 
 {% set split_background_media_attributes = create_attribute().addClass(['w-100', 'h-100']) %}
 {% set split_background_media_class = 'w-100 h-100 img-fluid ' ~ overlay_image_mode %}
@@ -355,6 +357,13 @@
   {% endif %}
 {% endset %}
 
+{# The picture of an overlay fills the card, so its empty slot stands on top of the picture. #}
+{% set overlay_empty_slot_markup %}
+  {% if media_slot_content|trim %}
+    <div {{ overlay_empty_slot_attributes }}>{{ media_slot_content }}</div>
+  {% endif %}
+{% endset %}
+
 {% set overlay_background_media_markup %}
   {% if has_media_slot %}
     <div {{ overlay_background_media_attributes }}>{{ media_slot_content }}</div>
@@ -369,7 +378,7 @@
         },
         loading: 'lazy',
       }, false, true) }}
-      {{ media_slot_content }}
+      {{ overlay_empty_slot_markup }}
     </div>
   {% endif %}
 {% endset %}
@@ -380,12 +389,16 @@
   {% elseif media_src %}
     <div {{ overlay_media_wrapper_attributes }} style="{{ media_style }}">
       {{ include('vartheme_bs5:image', overlay_image_props, false) }}
-      {{ media_slot_content }}
+      {{ overlay_empty_slot_markup }}
     </div>
   {% endif %}
 {% endset %}
 
 {% set content_block_markup %}
+  {# Without a picture the empty slot stands above the title. #}
+  {% if not has_media and media_position != 'none' %}
+    {{ media_slot_content }}
+  {% endif %}
   {{ heading_markup }}
   {{ text_markup }}
   {{ button_markup }}
@@ -396,6 +409,8 @@
     <div {{ content_media_wrapper_attributes }}>
       {{ content_media_markup }}
     </div>
+  {% else %}
+    {{ media_slot_content }}
   {% endif %}
   {{ heading_markup }}
   {{ text_markup }}

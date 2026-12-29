@@ -58,6 +58,9 @@ A content header for blog posts, articles, and editorial pages. Renders a format
 ### Example #3 : Hero blog with media
 
 ```twig
+{% set blog_media %}
+  <img src="/components/foundation/images/assets/hero-blog-placeholder.svg" alt="Hero blog media" class="img-fluid rounded">
+{% endset %}
 {% include 'vartheme_bs5:hero-blog' with {
   heading_text: 'Hero blog with media',
   level: 2,
@@ -65,7 +68,7 @@ A content header for blog posts, articles, and editorial pages. Renders a format
   date: '2026-03-24',
   author: 'John Smith',
   author_url: '',
-  blog_media: '<img src="/components/foundation/images/assets/hero-blog-placeholder.svg" alt="Hero blog media" class="img-fluid rounded">'
+  blog_media: blog_media
 } %}
 ```
 

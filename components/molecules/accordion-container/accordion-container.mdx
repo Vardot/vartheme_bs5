@@ -10,8 +10,7 @@ A Bootstrap 5 accordion wrapper that manages a group of collapsible **Accordion 
 
 - `flush: true` removes outer borders and border-radius for edge-to-edge layouts
 - `always_open: true` lets multiple items be expanded at the same time
-- `color` sets the default `text-bg-*` class passed to every nested accordion block that uses `color: inherit`
-- Nested items can override the container color individually
+- The items are rendered before the container: give each one the container's `id` as `parent_id`, and its `color`, as in the examples
 - Leave `id` empty to have the container generate a unique ID automatically
 
 > ### Bootstrap documentation
@@ -42,6 +41,7 @@ A Bootstrap 5 accordion wrapper that manages a group of collapsible **Accordion 
     heading_level: 3,
     open_by_default: true,
     item_id: 'faq-password',
+    parent_id: 'faq-accordion',
     color: 'inherit',
     accordion_content: body
   }, with_context: false) }}
@@ -54,6 +54,7 @@ A Bootstrap 5 accordion wrapper that manages a group of collapsible **Accordion 
     heading_level: 3,
     open_by_default: false,
     item_id: 'faq-email',
+    parent_id: 'faq-accordion',
     color: 'inherit',
     accordion_content: body
   }, with_context: false) }}
@@ -77,7 +78,7 @@ A Bootstrap 5 accordion wrapper that manages a group of collapsible **Accordion 
   {{ include('vartheme_bs5:accordion-block', {
     title: 'Topic 1',
     open_by_default: true,
-    color: 'inherit',
+    color: 'text-bg-info',
     accordion_content: body
   }, with_context: false) }}
 
@@ -87,7 +88,7 @@ A Bootstrap 5 accordion wrapper that manages a group of collapsible **Accordion 
   {{ include('vartheme_bs5:accordion-block', {
     title: 'Topic 2',
     open_by_default: true,
-    color: 'inherit',
+    color: 'text-bg-info',
     accordion_content: body
   }, with_context: false) }}
 {% endset %}
