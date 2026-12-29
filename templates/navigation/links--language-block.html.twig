@@ -1,0 +1,15 @@
+{#
+/**
+ * @file
+ * Theme override for the language switcher block's links.
+ *
+ * @see template_preprocess_links()
+ * @see vartheme_bs5_preprocess_links__language_block()
+ */
+#}
+{# Links arrive keyed by langcode; language-switcher wants a list. #}
+{% set switcher_links = [] %}
+{% for link in links %}
+  {% set switcher_links = switcher_links|merge([link]) %}
+{% endfor %}
+{% include 'vartheme_bs5:language-switcher' with { links: switcher_links, attributes: attributes } only %}

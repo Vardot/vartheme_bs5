@@ -366,6 +366,20 @@ class ThemeHooks {
   }
 
   /**
+   * Implements hook_preprocess_HOOK() for links__language_block.
+   */
+  #[Hook('preprocess_links__language_block')]
+  public function preprocessLinksLanguageBlock(array &$variables): void {
+    // Each link names its language in that language, so mark it (WCAG 3.1.2).
+    foreach ($variables['links'] as $langcode => &$item) {
+      if (isset($item['link']['#type'])) {
+        $item['link']['#options']['attributes']['lang'] = $langcode;
+        $item['link']['#options']['attributes']['class'][] = 'language-switcher__link';
+      }
+    }
+  }
+
+  /**
    * Implements hook_preprocess_HOOK() for facets_item_list.
    */
   #[Hook('preprocess_facets_item_list')]
