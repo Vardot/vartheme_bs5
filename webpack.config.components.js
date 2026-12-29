@@ -30,6 +30,7 @@ module.exports = {
     'molecules/share/share': ['./components/molecules/share/share.scss'],
     'molecules/breadcrumb/breadcrumb': ['./components/molecules/breadcrumb/breadcrumb.scss'],
     'molecules/tabs/tabs': ['./components/molecules/tabs/tabs.scss'],
+    'molecules/language-switcher/language-switcher': ['./components/molecules/language-switcher/language-switcher.scss'],
     'molecules/navbar-brand/navbar-brand': ['./components/molecules/navbar-brand/navbar-brand.scss'],
     'organisms/nav/nav': ['./components/organisms/nav/nav.scss'],
     'organisms/navbar/navbar': ['./components/organisms/navbar/navbar.scss'],
