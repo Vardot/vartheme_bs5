@@ -60,8 +60,8 @@ Use this component when you need a row wrapper that can:
 
 ## Available attributes
 
-- `attributes` / `row_attributes`: the `.row` element
-- `wrapper_attributes`: the outer wrapper element
+- `attributes`: the outer wrapper element
+- `row_attributes`: the `.row` element
 - `container_attributes`: the optional container element
 
 ## Example

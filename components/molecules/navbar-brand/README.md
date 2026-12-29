@@ -38,8 +38,7 @@ Use this component when you need a navbar brand that can:
 
 ## Available attributes
 
-- `attributes`: the component attributes array
-- `brand_attributes`: HTML attributes for the brand wrapper element (the link or span)
+- `attributes`: HTML attributes for the brand element (the link or span)
 
 ## Example: linked brand with logo
 
@@ -67,4 +66,3 @@ Use this component when you need a navbar brand that can:
 
 - When `path` is set, the brand renders as a link with the classes `navbar-brand d-flex align-items-center`; otherwise it renders as a span with `navbar-brand h1 mb-0`.
 - The logo image is only rendered when `image_path` is supplied, and is output with the `brand-logo-image` class.
-- The component declares library dependencies on `vartheme_bs5/bs-collapse-script` and `vartheme_bs5/bs-dropdown-script`.

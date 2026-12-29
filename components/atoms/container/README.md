@@ -27,10 +27,6 @@ Use this component when you need a generic wrapping element that can:
 - `withContainer`: `true` or `false` — adds the Bootstrap `container` class; defaults to `false`
 - `container_utility_classes`: array of extra Bootstrap utility or custom classes; defaults to `[]`
 
-### Content
-
-- `children`: string content for the container
-
 ## Slots
 
 - `children` — content placed inside the container
@@ -55,9 +51,10 @@ Use this component when you need a generic wrapping element that can:
 You can also pass content through the `children` variable instead of the block:
 
 ```twig
+{% set content %}<p class="mb-0">Contained content</p>{% endset %}
 {% include 'vartheme_bs5:container' with {
   withContainer: true,
-  children: '<p class="mb-0">Plain children content.</p>'
+  children: content
 } only %}
 ```
 

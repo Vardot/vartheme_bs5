@@ -45,7 +45,7 @@ Use this component when you need a prominent hero/CTA band that can:
 
 ### Button
 
-- `button_text`: optional primary button label; defaults to empty (no button renders)
+- `button_text`: optional primary button label; empty by default, so no button renders. A new CTA in Drupal Canvas starts with a sample button
 - `button_url`: optional primary button URL (a button renders only when both text and URL are provided); defaults to empty
 - `button_variant`: Bootstrap button variant — `btn-primary`, `btn-secondary`, `btn-success`, `btn-danger`, `btn-warning`, `btn-info`, `btn-light`, `btn-dark`, `btn-outline-primary`, `btn-outline-secondary`, `btn-outline-success`, `btn-outline-danger`, `btn-outline-warning`, `btn-outline-info`, `btn-outline-light`, `btn-outline-dark`, `btn-link`; defaults to `btn-primary`
 - `button_size`: Bootstrap button size — `btn-sm`, `btn-md`, `btn-lg`; defaults to `btn-md`
@@ -69,7 +69,7 @@ Use this component when you need a prominent hero/CTA band that can:
 
 The template builds these named attribute objects internally:
 
-- `section_attributes` — the outer `<section>` element
+- `attributes` — the outer `<section>` element
 - `background_media_attributes` — the background image wrapper
 - `overlay_attributes` — the overlay layer
 - `container_attributes` — the inner `.container`

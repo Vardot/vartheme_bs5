@@ -91,7 +91,7 @@ Each prop accepts a `NN_NN` value where the two halves are the start/content col
 
 The template exposes named attribute objects on the structural wrappers:
 
-- `card_attributes` — the card wrapper
+- `attributes` — the card wrapper
 - `row_attributes` — the row
 - `media_col_attributes` — the media column
 - `content_col_attributes` — the content column

@@ -100,7 +100,7 @@ Use this component when you need a reusable button that can:
 The template exposes named attribute objects you can pass in to add classes or attributes to specific elements:
 
 - `wrapper_attributes` — HTML attributes for the alignment wrapper element (rendered only for non-inline alignments)
-- `button_attributes` — HTML attributes for the button or link element
+- `attributes` — HTML attributes for the button or link element
 
 ## Example: basic button
 
