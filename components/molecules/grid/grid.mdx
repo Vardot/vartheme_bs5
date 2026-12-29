@@ -44,47 +44,47 @@ import templateSource from './grid.twig?raw';
 ### Example #1 : Equal-width three columns
 
 ```twig
-{% embed 'vartheme_bs5:grid' with {
-  container_type: 'container',
-  gutter: 'g-3'
-} %}
-  {% block content %}
-    <div class="col"><div class="p-3 border rounded">Column 1</div></div>
-    <div class="col"><div class="p-3 border rounded">Column 2</div></div>
-    <div class="col"><div class="p-3 border rounded">Column 3</div></div>
-  {% endblock %}
-{% endembed %}
+{% set items = [] %}
+{% for label in ['Column 1', 'Column 2', 'Column 3'] %}
+  {% set item %}<div class="p-3 border rounded">{{ label }}</div>{% endset %}
+  {% set items = items|merge([item]) %}
+{% endfor %}
+{{ include('vartheme_bs5:grid', {
+  items: items,
+  col_xs: 'col',
+  grid_utility_classes: ['g-3']
+}, with_context: false) }}
 ```
 
 ### Example #2 : Responsive stacked-to-horizontal
 
 ```twig
-{% embed 'vartheme_bs5:grid' with {
-  container_type: 'container',
-  gutter: 'g-4'
-} %}
-  {% block content %}
-    <div class="col-12 col-md-8"><div class="p-3 border rounded">Main content</div></div>
-    <div class="col-6 col-md-4"><div class="p-3 border rounded">Sidebar</div></div>
-  {% endblock %}
-{% endembed %}
+{% set items = [] %}
+{% for label in ['Main content', 'Sidebar'] %}
+  {% set item %}<div class="p-3 border rounded">{{ label }}</div>{% endset %}
+  {% set items = items|merge([item]) %}
+{% endfor %}
+{{ include('vartheme_bs5:grid', {
+  items: items,
+  col_xs: 'col-12',
+  col_md: 'col-md-6',
+  grid_utility_classes: ['g-4']
+}, with_context: false) }}
 ```
 
 ### Example #3 : Row columns responsive layout
 
 ```twig
-{% embed 'vartheme_bs5:grid' with {
-  container_type: 'container',
-  row_cols: 'row-cols-1 row-cols-sm-2 row-cols-md-4',
-  gutter: 'g-3'
-} %}
-  {% block content %}
-    <div class="col"><div class="p-3 border rounded">Item 1</div></div>
-    <div class="col"><div class="p-3 border rounded">Item 2</div></div>
-    <div class="col"><div class="p-3 border rounded">Item 3</div></div>
-    <div class="col"><div class="p-3 border rounded">Item 4</div></div>
-  {% endblock %}
-{% endembed %}
+{% set items = [] %}
+{% for label in ['Item 1', 'Item 2', 'Item 3', 'Item 4'] %}
+  {% set item %}<div class="p-3 border rounded">{{ label }}</div>{% endset %}
+  {% set items = items|merge([item]) %}
+{% endfor %}
+{{ include('vartheme_bs5:grid', {
+  items: items,
+  col_xs: 'col',
+  grid_utility_classes: ['row-cols-1', 'row-cols-sm-2', 'row-cols-md-4', 'g-3']
+}, with_context: false) }}
 ```
 
 ## Source code

@@ -285,4 +285,44 @@
 {{ include('vartheme_bs5:card-hero') }}
 {% endstory %}
 
+{% story Slots with {
+  name: 'Own media and buttons',
+  args: {
+    title: 'Your own media and buttons',
+    content_text: '<p>A video in the media slot and two buttons in the actions slot replace the image and the button of the card.</p>',
+    media_position: 'end',
+    background_color: 'bg-light',
+    content_color: 'text-dark',
+    horizontal_alignment: 'text-start',
+    padding: true,
+  },
+} %}
+{% set media_slot %}
+  {{ include('vartheme_bs5:video', {
+    video_file: {
+      src: '/components/atoms/video/assets/sample.mp4',
+      poster: '/components/foundation/images/assets/banner-1.jpg',
+    },
+    ratio: '16x9',
+    loading: 'lazy',
+  }, with_context: false) }}
+{% endset %}
+{% set actions %}
+  {{ include('vartheme_bs5:button', {
+    label: 'Get started',
+    href: '#',
+    variant: 'btn-primary',
+    size: 'btn-md',
+  }, with_context: false) }}
+  {{ include('vartheme_bs5:button', {
+    label: 'Learn more',
+    href: '#',
+    variant: 'btn-primary',
+    outline: true,
+    size: 'btn-md',
+  }, with_context: false) }}
+{% endset %}
+{{ include('vartheme_bs5:card-hero') }}
+{% endstory %}
+
 {% endstories %}

@@ -33,55 +33,55 @@ A single Bootstrap 5 accordion item with a clickable header and a collapsible bo
 ### Example #1: Basic item, closed by default
 
 ```twig
-{% embed 'vartheme_bs5:accordion-block' with {
+{% set accordion_content %}
+  <p class="mb-0">This section contains the accordion body content.</p>
+{% endset %}
+{{ include('vartheme_bs5:accordion-block', {
   title: 'What is included?',
   heading_level: 3,
   open_by_default: false,
   color: 'inherit',
-} %}
-  {% block accordion_content %}
-    <p class="mb-0">This section contains the accordion body content.</p>
-  {% endblock %}
-{% endembed %}
+  accordion_content: accordion_content
+}, with_context: false) }}
 ```
 
 ### Example #2: Item with a custom color and stable ID
 
 ```twig
-{% embed 'vartheme_bs5:accordion-block' with {
+{% set accordion_content %}
+  <ul class="mb-0">
+    <li>Monthly invoicing</li>
+    <li>Tax summary</li>
+    <li>Payment methods</li>
+  </ul>
+{% endset %}
+{{ include('vartheme_bs5:accordion-block', {
   title: 'Billing details',
   heading_level: 3,
   item_id: 'billing-details',
   open_by_default: true,
   color: 'text-bg-primary',
-} %}
-  {% block accordion_content %}
-    <ul class="mb-0">
-      <li>Monthly invoicing</li>
-      <li>Tax summary</li>
-      <li>Payment methods</li>
-    </ul>
-  {% endblock %}
-{% endembed %}
+  accordion_content: accordion_content
+}, with_context: false) }}
 ```
 
 ### Example #3: Rich body content
 
 ```twig
-{% embed 'vartheme_bs5:accordion-block' with {
+{% set accordion_content %}
+  <p>Free standard shipping on orders over $50.</p>
+  <ul class="mb-0">
+    <li>Standard: 5–7 business days</li>
+    <li>Express: 2–3 business days</li>
+  </ul>
+{% endset %}
+{{ include('vartheme_bs5:accordion-block', {
   title: 'Shipping & returns',
   heading_level: 3,
   open_by_default: true,
   color: 'inherit',
-} %}
-  {% block accordion_content %}
-    <p>Free standard shipping on orders over $50.</p>
-    <ul class="mb-0">
-      <li>Standard: 5–7 business days</li>
-      <li>Express: 2–3 business days</li>
-    </ul>
-  {% endblock %}
-{% endembed %}
+  accordion_content: accordion_content
+}, with_context: false) }}
 ```
 
 ## Source code

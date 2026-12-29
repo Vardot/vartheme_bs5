@@ -51,8 +51,8 @@ import templateSource from './list.twig?raw';
 {{ include('vartheme_bs5:list', {
   type: 'ul',
   items: ['Home', 'About', 'Contact'],
-  list_utility_classes: 'list-group',
-  list_item_utility_classes: 'list-group-item'
+  list_utility_classes: ['list-group'],
+  list_item_utility_classes: ['list-group-item']
 }, with_context: false) }}
 ```
 
