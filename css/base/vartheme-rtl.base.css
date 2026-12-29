@@ -1,21 +1,3 @@
-[dir="rtl"] .justify-content-center.nav-pills > li + li {
-  margin-left: inherit;
-}
-
-[dir="rtl"] [dir="rtl"] .justify-content-center.nav-pills > li + li {
-  margin-right: inherit;
-  margin-left: 0;
-}
-
-[dir="rtl"] [dir="rtl"] .justify-content-center.nav-pills > li + li {
-  margin-right: inherit;
-  margin-left: 0;
-}
-
-[dir="rtl"] [dir="rtl"] [dir="rtl"] .justify-content-center.nav-pills > li + li {
-  margin-right: 0;
-  margin-left: inherit;
-}
 [dir="rtl"] input[type="email"],
 [dir="rtl"] input[type="tel"],
 [dir="rtl"] input[type="url"],
@@ -24,11 +6,23 @@
   direction: rtl;
   unicode-bidi: plaintext;
 }
-
-[dir="rtl"] [dir="rtl"] input[type="email"],
-[dir="rtl"] [dir="rtl"] input[type="tel"],
-[dir="rtl"] [dir="rtl"] input[type="url"],
-[dir="rtl"] [dir="rtl"] input[type="number"] {
-  text-align: left;
+[dir="rtl"] [class*="bi-arrow-"]:not([class*="clockwise"], .bi-arrow-repeat)::before,
+[dir="rtl"] [class*="bi-box-arrow-"]::before,
+[dir="rtl"] [class*="bi-caret-"]::before,
+[dir="rtl"] [class*="bi-chevron-"]::before {
+  transform: scaleX(-1);
+}
+[dir="rtl"] .iti {
   direction: ltr;
+}
+[dir="rtl"] [data-extlink-placement="append"],
+[dir="rtl"] [data-extlink-placement="after"] {
+  padding-right: 0.2rem;
+  padding-left: 0;
+}
+
+[dir="rtl"] [data-extlink-placement="prepend"],
+[dir="rtl"] [data-extlink-placement="before"] {
+  padding-right: 0;
+  padding-left: 0.2rem;
 }

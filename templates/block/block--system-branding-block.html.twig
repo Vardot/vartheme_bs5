@@ -14,7 +14,7 @@
     image_path: site_logo,
     height: 'auto',
     path: path('<front>'),
-    alt: elements.content.site_name['#markup'] ~ ' logo',
+    alt: '@site_name logo'|t({'@site_name': elements.content.site_name['#markup']}),
   } only %}
 	{% endblock %}
 

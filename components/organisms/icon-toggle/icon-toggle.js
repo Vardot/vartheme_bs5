@@ -95,11 +95,14 @@
             // Open towards the side with more room, so the bar never runs off
             // the edge of its region.
             const rootRect = root.getBoundingClientRect();
+            const isRtl = window.getComputedStyle(root).direction === 'rtl';
+            const [start, end] = isRtl ? ['right', 'left'] : ['left', 'right'];
+            const sign = isRtl ? -1 : 1;
             const startEdge = brand
-              ? brand.getBoundingClientRect().right
-              : bandRect.left;
-            const roomBeforeTrigger = rootRect.right - startEdge;
-            const roomAfterTrigger = bandRect.right - rootRect.left;
+              ? brand.getBoundingClientRect()[end]
+              : bandRect[start];
+            const roomBeforeTrigger = sign * (rootRect[end] - startEdge);
+            const roomAfterTrigger = sign * (bandRect[end] - rootRect[start]);
             const opensFromStart = roomAfterTrigger > roomBeforeTrigger;
             root.style.setProperty(
               '--icon-toggle-bar-available',

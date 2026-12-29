@@ -48,22 +48,12 @@
   width: 1.5rem;
   max-width: 100%;
   max-height: 40px;
-  margin-right: 0.75rem;
-  margin-left: 0;
-}
-
-[dir="rtl"] .social-auth .auth-icon {
-  margin-right: 0;
-  margin-left: 0.75rem;
+  margin-inline-start: 0;
+  margin-inline-end: 0.75rem;
 }
 
 @media (max-width: 575.98px) {
   .social-auth .social-network {
-    padding-right: 0.75rem;
-  }
-
-  [dir="rtl"] .social-auth .social-network {
-    padding-right: 0;
-    padding-left: 0.75rem;
+    padding-inline-end: 0.75rem;
   }
 }

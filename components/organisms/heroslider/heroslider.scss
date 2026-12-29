@@ -226,6 +226,13 @@ $carousel-control-play-icon-dark: url("data:image/svg+xml,<svg xmlns='http://www
         background-image: $carousel-control-next-icon-dark;
       }
     }
+
+    [dir="rtl"] & {
+      .carousel-control-prev-icon,
+      .carousel-control-next-icon {
+        transform: scaleX(-1);
+      }
+    }
   }
 
   &.hero-style-start,

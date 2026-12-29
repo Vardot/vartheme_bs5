@@ -122,7 +122,7 @@
       {% if has_content_slot %}
         {{ content_slot }}
       {% elseif canvas_is_preview|default(false) %}
-        <div{{ empty_state_attributes }}>Drop content here</div>
+        <div{{ empty_state_attributes }}>{{ 'Drop content here'|t }}</div>
       {% endif %}
     </div>
   </div>

@@ -26,6 +26,15 @@ Outlook) do not show SVG images, so a PNG is needed there. It keeps the site log
 because the email template sets no width on the logo. Varbase Starter points the Easy Email Theme
 logo at it.
 
+## Right-to-left languages
+Pages follow the direction of their language. Add a language such as Arabic at
+Configuration > Regional and language > Languages, and its pages are drawn from right to left:
+layout, spacing, arrows, sliders and tabs, with an Arabic font. There is nothing to switch on in
+the theme. Place the core "Language switcher" block to let visitors change the language.
+
+In custom SCSS write left and right as usual. The build turns them into the start and end of the
+text, and mirrors what is left. Put `/* rtl:ignore */` before a declaration that must not turn.
+
 ## Compile custom styling
 Uses [Webpack](https://webpack.js.org) to compile and
 bundle SASS and JS.

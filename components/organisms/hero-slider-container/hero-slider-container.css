@@ -170,6 +170,10 @@
   display: none !important;
 }
 
+[dir="rtl"] .hero-slider .hero-slider__control svg {
+  transform: scaleX(-1);
+}
+
 .hero-slider img {
   display: block;
   max-inline-size: 100%;
@@ -192,7 +196,7 @@
     background: linear-gradient(90deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.45) 42%, rgba(0, 0, 0, 0) 75%);
   }
 
-  [dir="rtl"] .hero-slider .hero-slider__overlay-gradient {
+  :where([dir="rtl"]) .hero-slider .hero-slider__overlay-gradient {
     background: linear-gradient(-90deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.45) 42%, rgba(0, 0, 0, 0) 75%);
   }
 }

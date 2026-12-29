@@ -29,17 +29,13 @@
   width: 100%;
   padding: var(--bs-accordion-btn-padding-y) var(--bs-accordion-btn-padding-x);
   transition: var(--bs-accordion-transition);
-  text-align: left;
+  text-align: start;
   color: var(--bs-accordion-btn-color);
   border: 0;
   border-radius: 0;
   background-color: var(--bs-accordion-btn-bg);
   font-size: 1.125rem;
   overflow-anchor: none;
-}
-
-[dir="rtl"] .accordion-button {
-  text-align: right;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -63,17 +59,12 @@
   flex-shrink: 0;
   width: var(--bs-accordion-btn-icon-width);
   height: var(--bs-accordion-btn-icon-width);
-  margin-left: auto;
+  margin-inline-start: auto;
   content: "";
   transition: var(--bs-accordion-btn-icon-transition);
   background-image: var(--bs-accordion-btn-icon);
   background-repeat: no-repeat;
   background-size: var(--bs-accordion-btn-icon-width);
-}
-
-[dir="rtl"] .accordion-button::after {
-  margin-right: auto;
-  margin-left: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,5 +1,5 @@
 [dir="rtl"]:root,
 [dir="rtl"][data-bs-theme="light"],
 [dir="rtl"][data-bs-theme="dark"] {
-  --bs-font-sans-serif: "Droid Arabic Kufi", sans-serif;
+  --bs-font-sans-serif: "Droid Arabic Kufi", figtree, sans-serif;
 }
