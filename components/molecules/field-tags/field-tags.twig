@@ -16,6 +16,7 @@
  * - field_name: The name of the field.
  * - field_type: The type of the field.
  * - label_display: The display settings for the label.
+ * - field_tags_utility_classes: Extra utility classes for the main wrapper.
  *
  * @see template_preprocess_field()
  */
@@ -32,6 +33,7 @@
 
 {# Variables: inline-label state. #}
 {% set is_inline_label = label_display == 'inline' %}
+{% set field_tags_utility_classes = field_tags_utility_classes ?? [] %}
 
 {# Logic: merge the field and label classes as arrays. #}
 {%
@@ -46,7 +48,7 @@
 %}
 {% set inline_label_classes = is_inline_label ? ['inline'] : [] %}
 {% set title_classes = ['field__label']|merge(inline_label_classes) %}
-{% set attributes = attributes.addClass(classes) %}
+{% set attributes = attributes.addClass(classes|merge(field_tags_utility_classes)) %}
 {% set title_attributes = title_attributes.addClass(title_classes) %}
 
 {# Print the HTML. #}
