@@ -40,9 +40,14 @@
   'text-end': 'justify-content-end',
 }[align_class]|default('justify-content-center') %}
 
-{# Logic: background color and resolved content color. #}
+{# Logic: background color and resolved content color. A picture with a medium
+ # or stronger overlay is dark, so the automatic text color is white there.
+ #}
 {% set bg_class = bg_value == 'bg-none' ? '' : bg_value %}
-{% set auto_content_color = ('text-white' in bg_class) ? 'text-white' : 'text-body' %}
+{% set is_dark_picture = background_image.src is defined
+  and background_image.src is not empty
+  and overlay_opacity_value in ['40%', '60%', '75%'] %}
+{% set auto_content_color = ('text-white' in bg_class or is_dark_picture) ? 'text-white' : 'text-body' %}
 {% set resolved_content_color = content_color_value == 'auto' ? auto_content_color : content_color_value %}
 {% set content_text_class = resolved_content_color %}
 
@@ -115,7 +120,7 @@
 {% set attributes = attributes.addClass(section_classes) %}
 
 {% set background_media_attributes = create_attribute({
-  class: ['position-absolute', 'top-0', 'start-0', 'w-100', 'h-100'],
+  class: ['hero-cta__media', 'position-absolute', 'top-0', 'start-0', 'w-100', 'h-100'],
 }).setAttribute('aria-hidden', 'true') %}
 {% set overlay_attributes = create_attribute({
   class: ['position-absolute', 'top-0', 'start-0', 'w-100', 'h-100', overlay_class]|filter(v => v is not empty),
@@ -141,6 +146,8 @@
   },
   fit: 'object-fit-cover',
   width: 'w-100',
+  height: 'h-100',
+  cover_fill: true,
 } %}
 
 {# Print the HTML. #}

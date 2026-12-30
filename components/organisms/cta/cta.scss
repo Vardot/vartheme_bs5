@@ -1,0 +1,15 @@
+// @file cta component styles.
+
+// The picture fills the section, also when the text is taller than the picture.
+.hero-cta__media {
+  figure,
+  figure > div,
+  picture,
+  img {
+    height: 100%;
+  }
+
+  picture {
+    display: block;
+  }
+}
