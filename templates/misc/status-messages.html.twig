@@ -2,6 +2,14 @@
 /**
  * @file
  * Template for status messages.
+ *
+ * Available variables:
+ * - message_list: List of messages, grouped by type.
+ * - status_headings: Names of the message types.
+ * - attributes: HTML attributes for the element around the messages.
+ *
+ * Scripts find the messages by "data-drupal-messages" and add their own ones to
+ * its first child. Errors and warnings interrupt a screen reader, others wait.
  */
 #}
 {% set types = {
@@ -15,30 +23,32 @@
   dark: 'dark',
 } %}
 
-{% for type, messages in message_list %}
-	<div role="region" aria-label="{{ status_headings[type] }}" {{ attributes|without('role', 'aria-label') }}>
-		{# Give each embedded alert its OWN fresh attributes object so it never
-		 # mutates the loop-level `attributes` used by the wrapper above. Without
-		 # this, the alert's addClass()/setAttribute() pollute the shared object
-		 # and the next message type's wrapper renders as a nested .alert. #}
-		{% embed 'vartheme_bs5:alert' with {
-      variant: types[type]|default(''),
-      attributes: create_attribute({ class: ['my-3'] }),
-    } %}
-			{% block content %}
-				{% if status_headings[type] %}
-					<h2 class="visually-hidden">{{ status_headings[type] }}</h2>
-				{% endif %}
-				{% if messages|length > 1 %}
-					<ul class="mb-0">
-						{% for message in messages %}
-							<li>{{ message }}</li>
-						{% endfor %}
-					</ul>
-				{% else %}
-					{{ messages|first }}
-				{% endif %}
-			{% endblock %}
-		{% endembed %}
-	</div>
-{% endfor %}
+<div data-drupal-messages>
+  <div{{ attributes.addClass('messages__wrapper')|without('role', 'aria-label') }}>
+    {% for type, messages in message_list %}
+      {% set label = status_headings[type]|default('Status message'|t) %}
+      {# Each alert gets attributes of its own, because the component changes them. #}
+      {% embed 'vartheme_bs5:alert' with {
+        variant: types[type]|default('info'),
+        attributes: create_attribute({
+          class: ['my-3'],
+          role: type in ['error', 'warning'] ? 'alert' : 'status',
+          'aria-label': label,
+        }),
+      } %}
+        {% block content %}
+          <h2 class="visually-hidden">{{ label }}</h2>
+          {% if messages|length > 1 %}
+            <ul class="mb-0">
+              {% for message in messages %}
+                <li>{{ message }}</li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            {{ messages|first }}
+          {% endif %}
+        {% endblock %}
+      {% endembed %}
+    {% endfor %}
+  </div>
+</div>

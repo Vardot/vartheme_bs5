@@ -35,8 +35,11 @@
   'alert',
 ]|merge(variant_classes)|merge(dismissible_classes) %}
 
+{# Logic: only a danger or a warning interrupts a screen reader. #}
+{% set role = attributes.role ?: (variant in ['danger', 'warning'] ? 'alert' : 'status') %}
+
 {% set attributes = attributes.addClass(classes) %}
-{% set attributes = attributes.setAttribute('role', 'alert') %}
+{% set attributes = attributes.setAttribute('role', role) %}
 
 {# Print the HTML. #}
 

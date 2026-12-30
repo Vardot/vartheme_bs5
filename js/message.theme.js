@@ -26,7 +26,10 @@
   Drupal.theme.message = ({ text }, { type, id }) => {
     const alert = document.createElement('div');
     alert.className = `alert alert-${variants[type] || 'info'} alert-dismissible my-3`;
-    alert.setAttribute('role', type === 'status' ? 'status' : 'alert');
+    alert.setAttribute(
+      'role',
+      ['error', 'warning'].includes(type) ? 'alert' : 'status',
+    );
     alert.setAttribute('aria-labelledby', `${id}-title`);
     alert.setAttribute('data-drupal-message-id', id);
     alert.setAttribute('data-drupal-message-type', type);
