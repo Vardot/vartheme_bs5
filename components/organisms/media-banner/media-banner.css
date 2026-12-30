@@ -47,6 +47,24 @@
   }
 }
 
+.media-banner__overlay {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+@media (min-width: 992px) {
+  .media-banner--gradient .media-banner__overlay {
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.6) 55%, rgba(0, 0, 0, 0) 90%);
+  }
+
+  :where([dir="rtl"]) .media-banner--gradient .media-banner__overlay {
+    background: linear-gradient(-90deg, rgba(0, 0, 0, 0.6) 55%, rgba(0, 0, 0, 0) 90%);
+  }
+
+  .media-banner--gradient .media-banner__content {
+    max-width: 50%;
+  }
+}
+
 .media-banner .breadcrumb .breadcrumb-item,
 .media-banner .breadcrumb .breadcrumb-item.active {
   color: rgba(255, 255, 255, 0.8);
