@@ -36,8 +36,8 @@ Use this component when you need a banner that can:
 
 - `media`: background image object
 - `object_position`: background image position — `top`, `center`, `bottom`; defaults to `center`
-- `overlay_bg`: overlay background utility — `bg-transparent`, `bg-dark`, `bg-black`, `bg-primary`, `bg-secondary`, `bg-success`, `bg-danger`, `bg-warning`, `bg-info`, `bg-white`; defaults to `bg-transparent`
-- `overlay_opacity`: overlay opacity utility — `opacity-0`, `opacity-25`, `opacity-50`, `opacity-75`, `opacity-100`; defaults to `opacity-50`
+- `overlay_bg`: overlay background utility — `bg-transparent`, `bg-dark`, `bg-black`, `bg-primary`, `bg-secondary`, `bg-success`, `bg-danger`, `bg-warning`, `bg-info`, `bg-white`, or `gradient` (dark under the text, clear at the other side); defaults to `bg-transparent`
+- `overlay_opacity`: overlay opacity utility, not used by `gradient` — `opacity-0`, `opacity-25`, `opacity-50`, `opacity-75`, `opacity-100`; defaults to `opacity-50`
 
 ### Spacing and appearance
 
@@ -53,10 +53,12 @@ Use this component when you need a banner that can:
 
 | Value | Vertical alignment | Text alignment |
 |---|---|---|
-| `top-left` | top (`justify-content-start`) | start |
-| `center-left` | center (`justify-content-center`) | start |
-| `bottom-left` | bottom (`justify-content-end`) | start |
-| `hero-center` | center (`justify-content-center`) | center |
+| `top-left` | top (`justify-content-md-start`) | start |
+| `center-left` | center (`justify-content-md-center`) | start |
+| `bottom-left` | bottom (`justify-content-md-end`) | start |
+| `hero-center` | center (`justify-content-md-center`) | center |
+
+On phones the content is always at the bottom.
 
 ## Example
 
@@ -91,5 +93,6 @@ Use this component when you need a banner that can:
 - The media source is normalized from a string or iterable value (`url`, `uri`, or `value`).
 - `height: large` applies `py-5 py-lg-6`; `ribbon` applies `py-4 py-lg-5`.
 - The section carries `text-bg-dark` by default, so light content sits well over the overlay.
+- `overlay_bg: gradient` keeps white text readable (4.5:1) on any picture. From `lg` up the text stays in the dark half; below it, and with `hero-center`, the whole picture is dark. In right-to-left languages the dark part is on the right.
 - `container_type: none` removes the inner container class while keeping the content wrapper.
 - The boolean prop `bg_edge2edge` arrives as a real boolean from SDC; only a presence fallback is applied in the template.

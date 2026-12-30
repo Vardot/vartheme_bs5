@@ -63,6 +63,25 @@
     justify-content: flex-end;
   }
 
+  // Gradient overlay: dark under the text, clear at the other side. White text
+  // keeps a contrast of 4.5:1 in the dark part on any picture. Below lg the
+  // text is as wide as the banner, so the dark part is as well.
+  &__overlay {
+    background: rgba($black, 0.6);
+  }
+
+  &--gradient {
+    @include media-breakpoint-up(lg) {
+      .media-banner__overlay {
+        background: linear-gradient(90deg, rgba($black, 0.6) 55%, rgba($black, 0) 90%);
+      }
+
+      .media-banner__content {
+        max-width: 50%;
+      }
+    }
+  }
+
   // Breadcrumb sits on the dark banner overlay, so use light, legible colors.
   // The extra `.breadcrumb` qualifier outranks the breadcrumb component's
   // default `--bs-dark` item/divider color. Breadcrumbs rendered outside the
