@@ -59,8 +59,8 @@
       // at the start of an AJAX form.
       const message =
         context === document
-          ? '[role="region"] > .alert-danger'
-          : '.webform-ajax-form-wrapper [role="region"] > .alert';
+          ? '[data-drupal-messages] .alert-danger'
+          : '.webform-ajax-form-wrapper [data-drupal-messages] .alert';
       const results = once(
         'form-result',
         `${message}:not(.webform-message *), form .invalid-feedback, .webform-confirmation`,
