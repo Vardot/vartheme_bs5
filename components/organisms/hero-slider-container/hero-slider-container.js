@@ -150,72 +150,48 @@
     const toggle = carouselEl.querySelector('[data-hero-toggle="pause"]');
     if (!toggle) return;
 
-    // Some pages load JS late; resolve the carousel instance lazily on click.
-    let instance = null;
-    function getInstance() {
-      if (instance) return instance;
-      if (!(window.bootstrap && window.bootstrap.Carousel)) return null;
-      try {
-        instance = window.bootstrap.Carousel.getOrCreateInstance(carouselEl);
-      } catch (e) {
-        instance = null;
-      }
-      return instance;
+    let paused = toggle.getAttribute('data-paused') === 'true';
+
+    // With `ride`, Bootstrap starts again by itself: when the pointer leaves,
+    // after a swipe and after a click on an arrow.
+    function run(on) {
+      if (!window.Carousel) return;
+      const instance = window.Carousel.getOrCreateInstance(carouselEl);
+      instance._config.ride = on ? 'carousel' : false;
+      if (on) instance.cycle();
+      else instance.pause();
     }
 
-    function setPaused(paused) {
+    function setPaused(value) {
+      paused = value;
       toggle.setAttribute('data-paused', paused ? 'true' : 'false');
-      const label = paused ? Drupal.t('Play') : Drupal.t('Pause');
-      toggle.setAttribute('aria-label', label);
-      const hidden = toggle.querySelector('.visually-hidden');
-      if (hidden) hidden.textContent = label;
+      toggle.setAttribute(
+        'aria-label',
+        paused ? Drupal.t('Play') : Drupal.t('Pause'),
+      );
+      run(!paused);
     }
 
-    // Align initial state with autoplay.
-    // Prefer explicit data attribute from Twig, otherwise infer from Bootstrap attrs.
-    const autoplayAttr = carouselEl.getAttribute('data-hero-autoplay');
-    let autoplay =
-      autoplayAttr === '1' || autoplayAttr === 'true' || autoplayAttr === 'yes';
-    if (autoplayAttr === null) {
-      autoplay =
-        carouselEl.getAttribute('data-bs-ride') === 'carousel' &&
-        carouselEl.getAttribute('data-bs-interval') !== 'false';
-    }
-    if (!autoplay) {
-      setPaused(true);
-      const inst0 = getInstance();
-      if (inst0) {
-        try {
-          inst0.pause();
-        } catch (e) {}
-      }
-    }
+    toggle.addEventListener('click', () => setPaused(!paused));
 
-    toggle.addEventListener('click', function () {
-      const inst = getInstance();
-      if (!inst) return;
-      const paused = toggle.getAttribute('data-paused') === 'true';
-      const nextPaused = !paused;
-      if (nextPaused) inst.pause();
-      else inst.cycle();
-      setPaused(nextPaused);
+    // The slides wait while somebody uses them with the keyboard.
+    carouselEl.addEventListener('focusin', (event) => {
+      if (event.target.matches(':focus-visible')) run(false);
     });
+    carouselEl.addEventListener('focusout', (event) => {
+      if (!paused && !carouselEl.contains(event.relatedTarget)) run(true);
+    });
+
+    // Nothing moves by itself for people who asked their system for that.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setPaused(true);
+    }
   }
 
   function initCarousel(carouselEl) {
     flattenCarouselItems(carouselEl);
     ensureSingleActive(carouselEl);
     setActiveLayout(carouselEl);
-
-    // Bootstrap instance (if available).
-    const bs = window.bootstrap;
-    if (bs && bs.Carousel) {
-      try {
-        bs.Carousel.getOrCreateInstance(carouselEl);
-      } catch (e) {
-        // ignore
-      }
-    }
 
     const indicatorsEl = carouselEl.querySelector('[data-hero-indicators]');
     buildIndicators(carouselEl, indicatorsEl);

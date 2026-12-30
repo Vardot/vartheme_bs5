@@ -15,6 +15,8 @@
  *   control labels.
  * - prev_icon_attributes / next_icon_attributes: control <svg> elements.
  * - prev_icon_path_attributes / next_icon_path_attributes: control <svg> <path>.
+ * - pause_icon_attributes: the <svg> of the pause button, which is there while
+ *   the slides move by themselves (WCAG 2.2.2).
  */
 #}
 
@@ -181,6 +183,7 @@
 {% set fallback_title_attributes = create_attribute({class: fallback_title_classes}) %}
 {% set fallback_text_attributes = create_attribute({class: fallback_text_classes}) %}
 
+{% set pause_icon_attributes = create_attribute({viewBox: '0 0 24 24', fill: 'none', 'aria-hidden': 'true', focusable: 'false'}) %}
 {% set prev_hidden_label_attributes = create_attribute({class: ['visually-hidden']}) %}
 {% set prev_icon_attributes = create_attribute({class: ['icon-prev'], viewBox: '0 0 24 24', fill: 'none', 'aria-hidden': 'true', focusable: 'false'}) %}
 {% set prev_icon_path_attributes = create_attribute({d: 'M15 18l-6-6 6-6', stroke: 'currentColor', 'stroke-width': '2.5', 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}) %}
@@ -220,7 +223,7 @@
       {% endif %}
     </div>
 
-    {% if hero_slider_show_indicators or hero_slider_show_controls %}
+    {% if hero_slider_show_indicators or hero_slider_show_controls or hero_slider_autoplay %}
       <div{{ nav_attributes }}>
         <div{{ content_container_attributes }}>
           <div{{ nav_row_attributes }}>
@@ -230,21 +233,32 @@
                   <div{{ indicators_attributes }}></div>
                 {% endif %}
 
-                {% if hero_slider_show_controls %}
+                {% if hero_slider_show_controls or hero_slider_autoplay %}
                   <div{{ controls_attributes }}>
-                    <button{{ prev_button_attributes }}>
-                      <span{{ prev_hidden_label_attributes }}>{{ 'Previous'|t }}</span>
-                      <svg{{ prev_icon_attributes }}>
-                        <path{{ prev_icon_path_attributes }}/>
-                      </svg>
-                    </button>
+                    {% if hero_slider_autoplay %}
+                      <button{{ pause_button_attributes }}>
+                        <svg{{ pause_icon_attributes }}>
+                          <path class="hero-slider__icon-pause" d="M9 6v12M15 6v12"/>
+                          <path class="hero-slider__icon-play" d="M9 6l8 6-8 6z"/>
+                        </svg>
+                      </button>
+                    {% endif %}
 
-                    <button{{ next_button_attributes }}>
-                      <span{{ next_hidden_label_attributes }}>{{ 'Next'|t }}</span>
-                      <svg{{ next_icon_attributes }}>
-                        <path{{ next_icon_path_attributes }}/>
-                      </svg>
-                    </button>
+                    {% if hero_slider_show_controls %}
+                      <button{{ prev_button_attributes }}>
+                        <span{{ prev_hidden_label_attributes }}>{{ 'Previous'|t }}</span>
+                        <svg{{ prev_icon_attributes }}>
+                          <path{{ prev_icon_path_attributes }}/>
+                        </svg>
+                      </button>
+
+                      <button{{ next_button_attributes }}>
+                        <span{{ next_hidden_label_attributes }}>{{ 'Next'|t }}</span>
+                        <svg{{ next_icon_attributes }}>
+                          <path{{ next_icon_path_attributes }}/>
+                        </svg>
+                      </button>
+                    {% endif %}
                   </div>
                 {% endif %}
               </div>
