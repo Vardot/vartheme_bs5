@@ -125,3 +125,4 @@ Use this component when you need a hero banner that can:
 - The navigation block is only rendered when `show_indicators` or `show_controls` is enabled.
 - Boolean props are validated by SDC and arrive as real booleans; only a presence fallback is applied in the template.
 - When the `slides` slot is empty, a fallback placeholder slide is rendered prompting the editor to add Hero Slide components.
+- In the Drupal Canvas editor every slide shows, one below the other, and nothing moves, so all of them can be selected and edited. The preview (the eye button) shows the slider as on the page.

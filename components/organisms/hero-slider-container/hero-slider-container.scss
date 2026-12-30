@@ -8,6 +8,20 @@
  * - Keeps existing visual behaviour intact.
  */
 
+// Every slide shows, one below the other.
+@mixin hero-slider-all-slides {
+  .carousel-item {
+    display: block;
+    float: none;
+    margin-inline: 0;
+    opacity: 1;
+
+    & + .carousel-item {
+      margin-block-start: 0.5rem;
+    }
+  }
+}
+
 .hero-slider {
   display: flex;
   flex-direction: column;
@@ -41,6 +55,11 @@
   &.hero-slider--h-900 .hero-slider__item {
     height: 900px;
     min-height: 900px;
+  }
+
+  // The Canvas editor shows all slides, so each of them can be edited.
+  &.hero-slider--all-slides {
+    @include hero-slider-all-slides;
   }
 
   .hero-slider__img-pos-center {
@@ -209,6 +228,15 @@
 
     @media (min-width: 992px) {
       background: linear-gradient(90deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.45) 42%, rgba(0, 0, 0, 0) 75%);
+    }
+  }
+
+  // Without a script no slide would show, and no button would work.
+  @media (scripting: none) {
+    @include hero-slider-all-slides;
+
+    .hero-slider__nav {
+      display: none;
     }
   }
 

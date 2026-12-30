@@ -7,8 +7,9 @@
  * - Track active slide layout (overlay/start/end/none) on the carousel element.
  *   This enables CSS to reposition nav on responsive for per-slide overrides.
  * - Optional play/pause toggle support.
+ * - Show every slide in the Drupal Canvas editor, where nothing moves.
  */
-(function (Drupal) {
+(function (Drupal, once) {
   function trim(str) {
     return String(str || '').trim();
   }
@@ -188,7 +189,36 @@
     }
   }
 
+  // The preview iframe's host element carries `data-canvas-preview`.
+  function inCanvasEditor() {
+    try {
+      return Boolean(
+        window.frameElement && 'canvasPreview' in window.frameElement.dataset,
+      );
+    } catch (e) {
+      return false;
+    }
+  }
+
+  // In the editor nothing moves, and every slide shows, so all of them can be
+  // selected and edited.
+  function initEditor(carouselEl) {
+    carouselEl.classList.add('hero-slider--all-slides');
+    carouselEl.removeAttribute('data-bs-ride');
+    ensureSingleActive(carouselEl);
+    setActiveLayout(carouselEl);
+    buildIndicators(
+      carouselEl,
+      carouselEl.querySelector('[data-hero-indicators]'),
+    );
+  }
+
   function initCarousel(carouselEl) {
+    if (inCanvasEditor()) {
+      initEditor(carouselEl);
+      return;
+    }
+
     flattenCarouselItems(carouselEl);
     ensureSingleActive(carouselEl);
     setActiveLayout(carouselEl);
@@ -202,23 +232,32 @@
       syncIndicators(carouselEl, indicatorsEl);
     });
 
+    // Bootstrap only starts the sliders it finds when the page loads.
+    if (window.Carousel) window.Carousel.getOrCreateInstance(carouselEl);
+
     initPauseToggle(carouselEl);
   }
 
-  function boot() {
-    // Carousels are rendered as `.carousel` and also receive `hero-slider` modifier classes.
-    // Use a tolerant selector to cover both nested and direct cases.
-    const carousels = document.querySelectorAll(
-      '.hero-slider .carousel, .carousel.hero-slider',
-    );
-    for (let i = 0; i < carousels.length; i++) {
-      initCarousel(carousels[i]);
-    }
-  }
+  const SLIDERS = '.hero-slider .carousel, .carousel.hero-slider';
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', boot);
-  } else {
-    boot();
-  }
-})(Drupal);
+  Drupal.behaviors.varthemeBs5HeroSlider = {
+    attach(context) {
+      once('vartheme-bs5-hero-slider', SLIDERS, context).forEach(initCarousel);
+
+      // The editor renders a changed slide alone, inside its slider.
+      if (inCanvasEditor() && context.closest) {
+        const slider = context.closest(SLIDERS);
+        if (slider) initEditor(slider);
+      }
+    },
+    detach(context, settings, trigger) {
+      if (trigger !== 'unload') return;
+      once
+        .remove('vartheme-bs5-hero-slider', SLIDERS, context)
+        .forEach((carouselEl) => {
+          const instance = window.Carousel?.getInstance(carouselEl);
+          if (instance) instance.dispose();
+        });
+    },
+  };
+})(Drupal, once);
