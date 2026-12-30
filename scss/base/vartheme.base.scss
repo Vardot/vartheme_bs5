@@ -170,10 +170,17 @@ a {
       position: relative;
     }
 
+    // The logo keeps its line when the open menu makes the row taller.
+    .row > :first-child {
+      align-self: flex-start;
+    }
+
     // The menu column right-aligns + shrinks its block at lg+; on mobile let the
-    // block fill the column so the open menu spans the full width below the logo.
-    .block:has(.navbar) {
+    // open menu span the full width below the logo and the other blocks. Closed,
+    // it takes no line of its own.
+    .block:has(.navbar-collapse:is(.show, .collapsing)) {
       flex: 1 1 100%;
+      order: 1;
       width: 100%;
     }
 
@@ -187,7 +194,9 @@ a {
     // up with the brand.
     .navbar-toggler {
       position: absolute;
-      inset-block-start: var(--bs-gutter-y, 0);
+      inset-block-start: calc(
+        var(--bs-gutter-y, 0) - var(--bs-navbar-toggler-padding-y)
+      );
       inset-inline-end: calc(var(--bs-gutter-x, 1.5rem) * 0.5);
       z-index: 2;
       padding-inline: 0;
@@ -198,6 +207,14 @@ a {
         box-shadow: none;
       }
     }
+  }
+}
+
+// From md the menu column stands beside the brand, so a language switcher in it
+// ends before the search and menu buttons.
+@include media-breakpoint-between(md, lg) {
+  .page > header[role="banner"] .row:has(.navbar-toggler) .block-language {
+    margin-inline-end: $spacer * 5.75;
   }
 }
 
