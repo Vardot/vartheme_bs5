@@ -161,15 +161,50 @@ class ThemeHooks {
       return;
     }
     foreach (Element::children($tree) as $root) {
-      foreach (Element::children($tree[$root]) as $uuid) {
-        $page = $tree[$root][$uuid]['#component'] ?? [];
-        if (($page['#theme'] ?? '') === 'page' && isset($page['content'])) {
-          $variables['content']['content'][$root][$uuid]['#component']['content'] = ['messages' => $messages] + $page['content'];
-          unset($variables['content']['messages']);
-          return;
+      if ($this->addMessages($tree[$root], $messages)) {
+        $variables['content']['content'] = $tree;
+        unset($variables['content']['messages']);
+        return;
+      }
+    }
+  }
+
+  /**
+   * Adds the messages to the component that holds the content of the page.
+   *
+   * @return bool
+   *   TRUE if one of the components, or one in their slots, holds the content.
+   */
+  protected function addMessages(array &$components, array $messages): bool {
+    foreach (Element::children($components) as $uuid) {
+      if (!is_array($components[$uuid]['#component'] ?? NULL)) {
+        continue;
+      }
+      $component = &$components[$uuid]['#component'];
+      if (($component['#theme'] ?? '') === 'page' && isset($component['content'])) {
+        $component['content'] = ['messages' => $messages] + $component['content'];
+        return TRUE;
+      }
+      // A page template made in Drupal Canvas can have the content without the
+      // page template of the theme.
+      if (isset($component['main_content'])) {
+        $component['main_content'] = [
+          'messages' => [
+            '#type' => 'container',
+            '#attributes' => ['class' => ['container']],
+            'messages' => $messages,
+          ],
+          'content' => $component['main_content'],
+        ];
+        return TRUE;
+      }
+      foreach (array_keys($component['#slots'] ?? []) as $slot) {
+        if (is_array($component['#slots'][$slot]) && $this->addMessages($component['#slots'][$slot], $messages)) {
+          return TRUE;
         }
       }
     }
+    return FALSE;
   }
 
   /**
@@ -331,7 +366,8 @@ class ThemeHooks {
   #[Hook('preprocess_textarea')]
   public function preprocessFieldError(array &$variables): void {
     $element = $variables['element'];
-    if (!empty($element['#errors']) && empty($element['#error_no_message']) && in_array('form_element', $element['#theme_wrappers'] ?? [], TRUE)) {
+    if (!empty($element['#errors']) && empty($element['#error_no_message']) && in_array('form_element', $element['#theme_wrappers'] ?? [], TRUE)
+      && $this->moduleHandler->moduleExists('inline_form_errors')) {
       $variables['attributes']['aria-describedby'] = trim(($variables['attributes']['aria-describedby'] ?? '') . ' ' . $element['#id'] . '--error-message');
     }
   }

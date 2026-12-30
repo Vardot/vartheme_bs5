@@ -86,7 +86,7 @@
 {% set attributes = attributes.addClass(classes) %}
 
 {# Logic: the wrong field names its message, see aria-describedby. #}
-{% set error_attributes = create_attribute({ class: ['invalid-feedback', 'd-block'] }) %}
+{% set error_attributes = create_attribute({ class: ['invalid-feedback', 'form-item--error-message', 'd-block'] }) %}
 {% if element['#id'] is defined %}
   {% set error_attributes = error_attributes.setAttribute('id', element['#id'] ~ '--error-message') %}
 {% endif %}

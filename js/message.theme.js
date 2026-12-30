@@ -40,7 +40,10 @@
     button.type = 'button';
     button.className = 'btn btn-close btn-sm';
     button.setAttribute('aria-label', Drupal.t('Close'));
-    button.addEventListener('click', () => alert.remove());
+    // The script that added the message can still remove it later.
+    button.addEventListener('click', () => {
+      alert.hidden = true;
+    });
     alert.append(button);
 
     // The visitor can be far below the messages when a request fails.

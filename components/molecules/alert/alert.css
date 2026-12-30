@@ -116,10 +116,15 @@
   height: 0.75rem !important;
   margin: 1.22rem !important;
   padding: 0.225rem !important;
-  mask-image: var(--bs-btn-close-bg) !important;
-  mask-position: center;
-  mask-size: 0.75rem;
-  mask-repeat: no-repeat;
+  background: none !important;
+}
+
+.alert-dismissible .btn-close::before {
+  position: absolute;
+  content: "";
+  background-color: var(--bs-alert-color);
+  inset: 0;
+  mask: var(--bs-btn-close-bg) center/0.75rem no-repeat;
 }
 
 .alert-primary {
@@ -170,10 +175,6 @@
 .alert-accent {
   --bs-alert-color: var(--bs-body-color);
   --bs-alert-link-color: var(--bs-body-color);
-}
-
-.alert.alert-dismissible .btn-close {
-  background: var(--bs-alert-color);
 }
 
 .alert a:not(.btn) {
