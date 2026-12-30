@@ -107,7 +107,7 @@ Use this component when you need a reusable badge that can:
 ## Notes
 
 - The root tag is `<a>` when a non-empty `url` (other than `No URL`) is provided, otherwise `<span>`.
-- The `label` is also set as the `aria-label` on the root element.
+- Screen readers read the `label`, then the counter; the dot is read as "New".
 - An internal SCSS size-modifier class (`badge-small` / `badge-medium` / `badge-large`) is mapped from the `size` utility to keep indicator sizing consistent.
 - The icon is rendered through the `vartheme_bs5:icon` component using the `icon` value without its `bi-` prefix.
 - The count bubble and dot are positioned absolutely on the badge; the root gains `position-relative` when an indicator is present.
