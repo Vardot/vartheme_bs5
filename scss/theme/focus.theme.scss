@@ -1,0 +1,86 @@
+@import "../defaults";
+
+// Room for the ring when the page scrolls to a control at the edge of the window.
+html {
+  scroll-padding-block: $spacer * 0.5;
+}
+
+// Keyboard focus, one look for every control: a ring of two colors, so that
+// one of them stands out on any background (WCAG 2.4.7 and 1.4.11).
+:root {
+  --vartheme-focus-inner-color: var(--bs-white);
+  --vartheme-focus-outer-color: var(--bs-primary);
+}
+
+// A white line around a light button would look like a part of it.
+.btn-light,
+.btn-white {
+  --vartheme-focus-inner-color: var(--bs-dark);
+  --vartheme-focus-outer-color: var(--bs-white);
+}
+
+// Fields have their own rule below, and `tabindex="-1"` is for scripts only.
+:root :focus-visible:not(.form-control, .form-select, [tabindex="-1"]),
+:root .btn-check:focus-visible + .btn {
+  @include focus-ring;
+}
+
+// A stretched link covers its card, so the card shows the ring.
+:root .card:has(.stretched-link:focus-visible):not(:has(.card .stretched-link:focus-visible)) {
+  @include focus-ring;
+  // The utility class `shadow-none` is important, too.
+  box-shadow: 0 0 0 ($spacer * 0.25) var(--vartheme-focus-outer-color) !important;
+}
+
+:root .card .stretched-link.stretched-link:focus-visible {
+  outline: 0;
+  box-shadow: none;
+}
+
+// A part of an SVG cannot have a shadow, so its line has the outer color.
+:root svg :focus-visible:not([tabindex="-1"]) {
+  outline-color: var(--vartheme-focus-outer-color);
+}
+
+// The skip link is a button above the header, and does not move the page.
+.skip-link:focus {
+  position: fixed;
+  z-index: $zindex-fixed;
+  inset-inline-start: calc(var(--drupal-displace-offset-left, 0px) + #{$spacer * 0.5});
+  top: calc(var(--drupal-displace-offset-top, 0px) + #{$spacer * 0.5});
+  padding: ($spacer * 0.5) $spacer;
+  color: var(--bs-body-color);
+  border-radius: var(--bs-border-radius);
+  background: var(--bs-body-bg);
+
+  [dir="rtl"] & {
+    inset-inline-start: calc(var(--drupal-displace-offset-right, 0px) + #{$spacer * 0.5});
+  }
+}
+
+// A focused field has a solid line and a soft ring in the color of its state.
+@mixin focus-field($name) {
+  border-color: var(--bs-#{$name});
+  outline: 0;
+  box-shadow: 0 0 0 1px var(--bs-#{$name}), 0 0 0 ($spacer * 0.25) rgba(var(--bs-#{$name}-rgb), 0.25);
+}
+
+:root .form-control:focus,
+:root .form-select:focus {
+  @include focus-field("primary");
+
+  &.is-valid {
+    @include focus-field("success");
+  }
+
+  &.is-invalid {
+    @include focus-field("danger");
+  }
+}
+
+// Contrast themes of the system drop shadows and colors.
+@media (forced-colors: active) {
+  :root :focus-visible {
+    outline: ($spacer * 0.125) solid Highlight !important;
+  }
+}

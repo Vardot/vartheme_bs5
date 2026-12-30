@@ -29,9 +29,4 @@
     text-decoration: underline;
     text-decoration-thickness: 0.125em;
   }
-
-  &:focus-visible {
-    outline: 0.125rem solid currentcolor;
-    outline-offset: 0.125rem;
-  }
 }

@@ -193,7 +193,8 @@ a {
       padding-inline: 0;
       border: 0;
 
-      &:focus {
+      // The focus ring is for the keyboard, not for a mouse click.
+      &:focus:not(:focus-visible) {
         box-shadow: none;
       }
     }
@@ -634,7 +635,6 @@ footer.footer {
   --vb-filter-input-bg: var(--bs-body-bg);
   --vb-filter-input-border: var(--bs-border-color);
   --vb-filter-input-radius: 0.5rem;
-  --vb-filter-input-focus: var(--bs-primary);
 
   display: flex;
   flex-wrap: wrap;
@@ -706,9 +706,7 @@ footer.footer {
     }
 
     &:focus {
-      border-color: var(--vb-filter-input-focus);
-      outline: 0;
-      box-shadow: 0 0 0 0.2rem rgba(var(--bs-primary-rgb), 0.15);
+      --vb-filter-input-border: var(--bs-primary);
     }
   }
 
@@ -739,6 +737,10 @@ footer.footer {
       opacity: 0.85;
       color: var(--bs-primary-text-emphasis);
       background: transparent;
+    }
+
+    &:focus-visible {
+      @include focus-ring;
     }
   }
 

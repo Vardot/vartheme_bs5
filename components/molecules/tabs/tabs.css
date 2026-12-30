@@ -61,11 +61,6 @@
   opacity: 0.65;
 }
 
-.tabs > .nav > .nav-item > .nav-link:focus-visible {
-  outline: 0.125rem solid var(--tabs-pill-bg, transparent);
-  outline-offset: 0.25rem;
-}
-
 .tabs > .tab-content:not(:has(> .active)) > .tab-pane:first-child {
   display: block;
   opacity: 1;

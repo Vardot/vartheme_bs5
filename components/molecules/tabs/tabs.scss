@@ -92,13 +92,6 @@ $tabs-colors: map-merge(
     opacity: $btn-disabled-opacity;
   }
 
-  // A second ring, because Bootstrap's blue one cannot be seen on a dark or blue
-  // background.
-  > .nav > .nav-item > .nav-link:focus-visible {
-    outline: $focus-ring-width * 0.5 solid var(--tabs-pill-bg, transparent);
-    outline-offset: $focus-ring-width;
-  }
-
   // The first pane is open until tabs.js runs.
   > .tab-content:not(:has(> .active)) > .tab-pane:first-child {
     display: block;

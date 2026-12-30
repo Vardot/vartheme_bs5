@@ -1,0 +1,84 @@
+html {
+  scroll-padding-block: 0.5rem;
+}
+
+:root {
+  --vartheme-focus-inner-color: var(--bs-white);
+  --vartheme-focus-outer-color: var(--bs-primary);
+}
+
+.btn-light,
+.btn-white {
+  --vartheme-focus-inner-color: var(--bs-dark);
+  --vartheme-focus-outer-color: var(--bs-white);
+}
+
+:root :focus-visible:not(.form-control, .form-select, [tabindex="-1"]),
+:root .btn-check:focus-visible + .btn {
+  outline: 0.125rem solid var(--vartheme-focus-inner-color);
+  outline-offset: 0;
+  box-shadow: 0 0 0 0.25rem var(--vartheme-focus-outer-color);
+}
+
+:root .card:has(.stretched-link:focus-visible):not(:has(.card .stretched-link:focus-visible)) {
+  outline: 0.125rem solid var(--vartheme-focus-inner-color);
+  outline-offset: 0;
+  box-shadow: 0 0 0 0.25rem var(--vartheme-focus-outer-color) !important;
+}
+
+:root .card .stretched-link.stretched-link:focus-visible {
+  outline: 0;
+  box-shadow: none;
+}
+
+:root svg :focus-visible:not([tabindex="-1"]) {
+  outline-color: var(--vartheme-focus-outer-color);
+}
+
+.skip-link:focus {
+  position: fixed;
+  z-index: 1030;
+  top: calc(var(--drupal-displace-offset-top, 0px) + 0.5rem);
+  padding: 0.5rem 1rem;
+  color: var(--bs-body-color);
+  border-radius: var(--bs-border-radius);
+  background: var(--bs-body-bg);
+  inset-inline-start: calc(var(--drupal-displace-offset-left, 0px) + 0.5rem);
+}
+
+[dir="rtl"] .skip-link:focus {
+  inset-inline-start: calc(var(--drupal-displace-offset-right, 0px) + 0.5rem);
+}
+
+:root .form-control:focus,
+:root .form-select:focus {
+  border-color: var(--bs-primary);
+  outline: 0;
+  box-shadow:
+    0 0 0 1px var(--bs-primary),
+    0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.25);
+}
+
+:root .form-control:focus.is-valid,
+:root .form-select:focus.is-valid {
+  border-color: var(--bs-success);
+  outline: 0;
+  box-shadow:
+    0 0 0 1px var(--bs-success),
+    0 0 0 0.25rem rgba(var(--bs-success-rgb), 0.25);
+}
+
+:root .form-control:focus.is-invalid,
+:root .form-select:focus.is-invalid {
+  border-color: var(--bs-danger);
+  outline: 0;
+  box-shadow:
+    0 0 0 1px var(--bs-danger),
+    0 0 0 0.25rem rgba(var(--bs-danger-rgb), 0.25);
+}
+
+@media (forced-colors: active) {
+  :root :focus-visible {
+    outline: 0.125rem solid Highlight !important;
+  }
+}
