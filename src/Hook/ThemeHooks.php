@@ -13,6 +13,7 @@ use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\Core\Language\LanguageInterface;
 use Drupal\Core\Language\LanguageManagerInterface;
 use Drupal\Core\Path\PathMatcherInterface;
+use Drupal\Core\Render\Element;
 use Drupal\Core\Routing\RouteMatchInterface;
 use Drupal\Core\Session\AccountProxyInterface;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
@@ -148,6 +149,30 @@ class ThemeHooks {
   }
 
   /**
+   * Implements hook_preprocess_HOOK() for canvas_page_variant.
+   */
+  #[Hook('preprocess_canvas_page_variant')]
+  public function preprocessCanvasPageVariant(array &$variables): void {
+    // Drupal Canvas prints the messages above the page, before the header. They
+    // go to the start of the content, where a page without Canvas has them.
+    $messages = $variables['content']['messages'] ?? NULL;
+    $tree = $variables['content']['content'] ?? NULL;
+    if (!$messages || !is_array($tree)) {
+      return;
+    }
+    foreach (Element::children($tree) as $root) {
+      foreach (Element::children($tree[$root]) as $uuid) {
+        $page = $tree[$root][$uuid]['#component'] ?? [];
+        if (($page['#theme'] ?? '') === 'page' && isset($page['content'])) {
+          $variables['content']['content'][$root][$uuid]['#component']['content'] = ['messages' => $messages] + $page['content'];
+          unset($variables['content']['messages']);
+          return;
+        }
+      }
+    }
+  }
+
+  /**
    * Implements hook_preprocess_page().
    */
   #[Hook('preprocess_page')]
@@ -174,6 +199,17 @@ class ThemeHooks {
         && $theme_settings_for_contained_region !== '') {
         $variables[$contained_region] = $theme_settings_for_contained_region;
       }
+    }
+
+    // Messages are as wide as the content.
+    $messages = $variables['page']['content']['messages'] ?? [];
+    if (($messages['#type'] ?? '') === 'status_messages' && empty($variables['container_content'])) {
+      $variables['page']['content']['messages'] = [
+        '#type' => 'container',
+        '#weight' => -1000,
+        '#attributes' => ['class' => ['container']],
+        'messages' => $messages,
+      ];
     }
 
     // Pages that are not built in Drupal Canvas have no title of their own. The
@@ -235,6 +271,11 @@ class ThemeHooks {
   #[Hook('form_alter')]
   public function formAlter(array &$form, $form_state, $form_id): void {
 
+    // The errors stand at their fields. Varbase Components leaves out the
+    // message that lists all of them above the page.
+    $form['#disable_inline_form_errors_summary'] = TRUE;
+    $form['#attached']['library'][] = 'vartheme_bs5/form-result';
+
     // Have a default style for moderation entity form.
     if ($form_id == 'content_moderation_entity_moderation_form') {
       $form['#attributes']['class'][] = 'card card-body bg-light mb-3';
@@ -277,6 +318,21 @@ class ThemeHooks {
       if (isset($form['industry']['#options']['All'])) {
         $form['industry']['#options']['All'] = $this->t('Select industry');
       }
+    }
+  }
+
+  /**
+   * Implements hook_preprocess_HOOK() for the fields of a form.
+   *
+   * Names the message of a wrong field, so a screen reader reads it.
+   */
+  #[Hook('preprocess_input')]
+  #[Hook('preprocess_select')]
+  #[Hook('preprocess_textarea')]
+  public function preprocessFieldError(array &$variables): void {
+    $element = $variables['element'];
+    if (!empty($element['#errors']) && empty($element['#error_no_message']) && in_array('form_element', $element['#theme_wrappers'] ?? [], TRUE)) {
+      $variables['attributes']['aria-describedby'] = trim(($variables['attributes']['aria-describedby'] ?? '') . ' ' . $element['#id'] . '--error-message');
     }
   }
 

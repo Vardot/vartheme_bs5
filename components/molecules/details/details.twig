@@ -42,7 +42,9 @@
 
   <div{{ content_attributes.addClass(content_wrapper_classes) }}>
     {% if errors %}
-      {{ errors }}
+      <div class="invalid-feedback d-block mb-3">
+        {{ errors }}
+      </div>
     {% endif %}
     {%- if description -%}
       {{ description }}

@@ -425,4 +425,20 @@
 {{ include('vartheme_bs5:input') }}
 {% endstory %}
 
+{% story InputInvalid with {
+  name: 'Input Invalid',
+  args: {
+    type: 'text',
+    value: '',
+    bs_form_control: true,
+    bs_size: '',
+    placeholder: 'Your name',
+    children: '',
+    input_utility_classes: ['is-invalid'],
+  },
+} %}
+{{ include('vartheme_bs5:input') }}
+<div class="invalid-feedback">Your name field is required.</div>
+{% endstory %}
+
 {% endstories %}

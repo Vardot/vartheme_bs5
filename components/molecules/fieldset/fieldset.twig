@@ -53,15 +53,20 @@
 %}
 {% set attributes = attributes.addClass(classes) %}
 
+{# Logic: the group names its message, so a screen reader reads it. #}
+{% set error_attributes = create_attribute({ class: ['invalid-feedback', 'd-block', 'mb-3'] }) %}
+{% if errors and attributes.id %}
+  {% set error_id = attributes.id ~ '--error-message' %}
+  {% set error_attributes = error_attributes.setAttribute('id', error_id) %}
+  {% set attributes = attributes.setAttribute('aria-describedby', (attributes['aria-describedby']|default('') ~ ' ' ~ error_id)|trim) %}
+{% endif %}
+
 {# Print the HTML. #}
 <fieldset{{ attributes }}>
   {% if title_display != 'none' %}
     <div class="card-header">
       <legend{{ legend.attributes.addClass('m-0') }}>
         <label{{ legend_span.attributes.addClass(legend_span_classes) }}>{{ legend.title }}</label>
-        {%- if required and title_display == 'before' -%}
-          <span class="font-weight-bolder form-required--indicator ps-1 text-danger">*</span>
-        {%- endif -%}
       </legend>
     </div>
   {% endif %}
@@ -71,7 +76,7 @@
       <small{{ description.attributes.addClass(['description', 'form-text', 'text-muted']) }}>{{ description.content }}</small>
     {% endif %}
     {% if errors %}
-      <div>
+      <div{{ error_attributes }}>
         {{ errors }}
       </div>
     {% endif %}

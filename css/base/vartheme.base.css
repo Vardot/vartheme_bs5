@@ -106,7 +106,6 @@ a {
   --bs-emphasis-color-rgb: 0, 0, 0;
 }
 
-.alert-secondary,
 .list-group-item-secondary {
   --bs-secondary-text-emphasis: var(--bs-body-color);
 }
@@ -860,6 +859,71 @@ footer.footer hr {
   }
 }
 
+.invalid-feedback,
+.form-item--error-message {
+  position: relative;
+  padding: 0.625rem 0.9375rem;
+  padding-inline-start: 2.5625rem;
+  color: var(--bs-body-color);
+  border: 1px solid var(--bs-danger-border-subtle);
+  border-radius: 0.125rem;
+  background-color: var(--bs-danger-bg-subtle);
+}
+
+.invalid-feedback::before,
+.form-item--error-message::before {
+  position: absolute;
+  width: 1rem;
+  height: 1.5em;
+  content: "";
+  background-color: currentColor;
+  inset-inline-start: 0.9375rem;
+  mask: url("data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27 fill=%27%23000%27%3e%3cpath d=%27M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414%27/%3e%3c/svg%3e") center/0.5625rem no-repeat;
+}
+
+.invalid-feedback a,
+.form-item--error-message a {
+  color: inherit;
+}
+
+.form-item--error-message {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.875em;
+  font-weight: 400;
+}
+
+.form-select.is-valid,
+.form-select.is-invalid {
+  background-image: var(--bs-form-select-bg-img), var(--bs-form-select-bg-icon, none);
+}
+
+.form-control.error:not(.is-invalid, .form-select) {
+  padding-inline-end: calc(1.5em + 0.75rem);
+  border-color: var(--bs-form-invalid-border-color);
+  background-image: url("data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 12 12%27 width=%2712%27 height=%2712%27 fill=%27none%27 stroke=%27%23dc3545%27%3e%3ccircle cx=%276%27 cy=%276%27 r=%274.5%27/%3e%3cpath stroke-linejoin=%27round%27 d=%27M5.8 3.6h.4L6 6.5z%27/%3e%3ccircle cx=%276%27 cy=%278.2%27 r=%27.6%27 fill=%27%23dc3545%27 stroke=%27none%27/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right calc(0.375em + 0.1875rem) center;
+  background-size: calc(0.75em + 0.375rem) calc(0.75em + 0.375rem);
+}
+
+:where([dir="rtl"]) .form-control.error:not(.is-invalid, .form-select) {
+  background-position: left calc(0.375em + 0.1875rem) center;
+}
+
+.is-invalid.h-100 {
+  height: auto !important;
+}
+
+.form-check-input.is-invalid ~ .form-check-label {
+  color: inherit;
+}
+
+.alert:focus,
+.webform-confirmation:focus {
+  outline: 0;
+}
+
 .webform-type-checkbox,
 .webform-type-radio {
   display: flex;
@@ -869,6 +933,11 @@ footer.footer hr {
 .webform-type-checkbox > label,
 .webform-type-radio > label {
   flex: 1;
+}
+
+.webform-type-checkbox > input + label,
+.webform-type-radio > input + label {
+  margin-inline-start: 0.5rem;
 }
 
 .webform-type-checkbox > .description,

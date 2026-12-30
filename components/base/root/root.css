@@ -120,9 +120,9 @@
     --bs-focus-ring-opacity: 0.25;
     --bs-focus-ring-color: rgba(13, 110, 253, 0.25);
     --bs-form-valid-color: #198754;
-    --bs-form-valid-border-color: #198754;
+    --bs-form-valid-border-color: var(--bs-success-border-subtle);
     --bs-form-invalid-color: #dc3545;
-    --bs-form-invalid-border-color: #dc3545;
+    --bs-form-invalid-border-color: var(--bs-danger-border-subtle);
   }
 
   [data-bs-theme="dark"] {

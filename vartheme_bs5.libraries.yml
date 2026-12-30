@@ -171,6 +171,24 @@ global-scripts:
     - core/jquery
     - core/once
 
+# Shows the result of a sent form: the first error, or the confirmation.
+form-result:
+  js:
+    js/form-result.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+
+# Messages that a script adds look like the Alert component.
+message:
+  css:
+    component:
+      components/molecules/alert/alert.css: {}
+  js:
+    js/message.theme.js: {}
+  dependencies:
+    - core/drupal
+
 # Sticky header styles + behavior. Attached from src/Hook/ThemeHooks.php only when
 # the "Sticky header" theme setting is enabled, so it never loads otherwise.
 sticky-header:
