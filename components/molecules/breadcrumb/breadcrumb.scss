@@ -11,6 +11,11 @@ $breadcrumb-padding-x: 0.0625rem;
 
 // Change the color for text in the breadcrumb.
 .breadcrumb {
+  // The gutter of the first section reaches over it, so its links need to be
+  // on top to be clicked.
+  position: relative;
+  z-index: 3;
+
   .breadcrumb-item {
     color: var(--bs-dark);
   }

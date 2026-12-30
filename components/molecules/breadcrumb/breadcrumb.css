@@ -38,6 +38,11 @@
   color: var(--bs-breadcrumb-item-active-color);
 }
 
+.breadcrumb {
+  position: relative;
+  z-index: 3;
+}
+
 .breadcrumb .breadcrumb-item {
   color: var(--bs-dark);
 }
