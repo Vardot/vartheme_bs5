@@ -41,11 +41,6 @@
   &:active {
     background: var(--webshare-button-bg-active);
   }
-
-  &:focus-visible {
-    outline: var(--webshare-focus-ring);
-    outline-offset: var(--webshare-focus-offset);
-  }
 }
 
 .webshare {
@@ -73,9 +68,7 @@
   --webshare-heading-font-weight: #{$font-weight-bold};
   --webshare-heading-line-height: #{$line-height-base};
 
-  // ── Focus + interaction (Bootstrap focus ring + transition) ─────
-  --webshare-focus-ring: #{$focus-ring-width} solid var(--bs-focus-ring-color);
-  --webshare-focus-offset: #{$spacer * 0.125}; // 2 px
+  // ── Interaction ─────────────────────────────────────────────────
   --webshare-transition: #{$transition-base};
 
   // ── Rail-end placement ──────────────────────────────────────────

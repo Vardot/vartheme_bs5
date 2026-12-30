@@ -23,8 +23,3 @@
   text-decoration: underline;
   text-decoration-thickness: 0.125em;
 }
-
-.language-switcher__link:focus-visible {
-  outline: 0.125rem solid currentColor;
-  outline-offset: 0.125rem;
-}

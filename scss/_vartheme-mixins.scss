@@ -1,2 +1,9 @@
 // Vartheme custom mixins
 // -----------------------------------------------------------------------------
+
+// The focus ring: two colors, so one of them stands out on any background.
+@mixin focus-ring {
+  outline: 0.125rem solid var(--vartheme-focus-inner-color);
+  outline-offset: 0;
+  box-shadow: 0 0 0 0.25rem var(--vartheme-focus-outer-color);
+}

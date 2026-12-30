@@ -4,7 +4,6 @@
   --icon-toggle-button-bg: transparent;
   --icon-toggle-button-bg-hover: var(--bs-secondary-bg);
   --icon-toggle-button-radius: 50rem;
-  --icon-toggle-focus-ring: 0.25rem solid var(--bs-focus-ring-color);
   --icon-toggle-transition: all 0.2s ease-in-out;
   --icon-toggle-panel-bg: var(--bs-body-bg);
   --icon-toggle-panel-border: var(--bs-border-color);
@@ -52,11 +51,6 @@
 .icon-toggle__button:hover,
 .icon-toggle__button:focus {
   background: var(--icon-toggle-button-bg-hover);
-}
-
-.icon-toggle__button:focus-visible {
-  outline: var(--icon-toggle-focus-ring);
-  outline-offset: 0.125rem;
 }
 
 .icon-toggle__icon {
@@ -161,11 +155,6 @@
 .icon-toggle--panel-bar .icon-toggle__close:hover,
 .icon-toggle--panel-bar .icon-toggle__close:focus {
   background: var(--icon-toggle-button-bg-hover);
-}
-
-.icon-toggle--panel-bar .icon-toggle__close:focus-visible {
-  outline: var(--icon-toggle-focus-ring);
-  outline-offset: 0.125rem;
 }
 
 .icon-toggle--panel-bar .icon-toggle__panel-inner .block,

@@ -157,6 +157,7 @@ global-styles:
       css/layout/equal-height.layout.css: {}
       css/layout/print.layout.css: { media: print }
     theme:
+      css/theme/focus.theme.css: {}
       fonts/figtree/css/figtree.css: {}
       fonts/dm-mono/css/dm-mono.css: {}
 
