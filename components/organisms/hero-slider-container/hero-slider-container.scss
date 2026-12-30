@@ -176,13 +176,16 @@
     }
   }
 
-  // Hide pause button — new design omits it
+  // The button shows what a click does: stop the slides, or start them again.
   .hero-slider__control--pause {
-    display: none !important;
+    &[data-paused='false'] .hero-slider__icon-play,
+    &[data-paused='true'] .hero-slider__icon-pause {
+      display: none;
+    }
   }
 
-  // The arrows point along the reading direction.
-  [dir="rtl"] & .hero-slider__control svg {
+  // The arrows point along the reading direction. The sign for play never turns.
+  [dir="rtl"] & .hero-slider__control:not(.hero-slider__control--pause) svg {
     transform: scaleX(-1);
   }
 
@@ -257,10 +260,6 @@
     &[data-hero-active-layout='end'] .hero-slider__nav-inner,
     &[data-hero-active-layout='none'] .hero-slider__nav-inner {
       grid-template-columns: 1fr auto;
-    }
-
-    .hero-slider__control--pause {
-      display: none !important;
     }
   }
 
