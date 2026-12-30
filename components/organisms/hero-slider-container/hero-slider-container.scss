@@ -5,8 +5,10 @@
  * Notes:
  * - Scoped to `.hero-slider`.
  * - Uses CSS logical properties where practical.
- * - Keeps existing visual behaviour intact.
+ * - Keeps existing visual behavior intact.
  */
+
+@import "../../defaults"; // Global component defaults.
 
 // Every slide shows, one below the other.
 @mixin hero-slider-all-slides {
@@ -43,18 +45,18 @@
   }
 
   &.hero-slider--h-500 .hero-slider__item {
-    height: 500px;
-    min-height: 500px;
+    height: 31.25rem;
+    min-height: 31.25rem;
   }
 
   &.hero-slider--h-700 .hero-slider__item {
-    height: 700px;
-    min-height: 700px;
+    height: 43.75rem;
+    min-height: 43.75rem;
   }
 
   &.hero-slider--h-900 .hero-slider__item {
-    height: 900px;
-    min-height: 900px;
+    height: 56.25rem;
+    min-height: 56.25rem;
   }
 
   // The Canvas editor shows all slides, so each of them can be edited.
@@ -70,13 +72,55 @@
     object-fit: cover;
   }
 
-  // The title takes the colour of its caption, not the one of all headings.
+  // The title takes the color of its caption, not the one of all headings.
   .hero-slider__title {
     color: inherit;
+
+    &.display-1 {
+      @include media-breakpoint-down(lg) {
+        font-size: 2.625rem;
+      }
+    }
   }
 
-  // The image fills the slide, whatever its own proportions are.
-  [data-hero-layout='overlay'] .hero-slider__item > figure {
+  // The slide grows with its text, so that nothing is cut off.
+  [data-hero-layout='overlay'] .hero-slider__item {
+    height: auto !important;
+
+    @include media-breakpoint-down(lg) {
+      min-height: 37.5rem !important;
+    }
+  }
+
+  [data-hero-layout='overlay'] .hero-slider__content-wrap {
+    padding-block: 3.75rem 1.5rem;
+
+    @include media-breakpoint-up(lg) {
+      padding-block: 5rem;
+    }
+  }
+
+  // The text ends above the controls.
+  &:has(.hero-slider__nav) {
+    [data-hero-layout='overlay'] .hero-slider__content-wrap {
+      @include media-breakpoint-down(lg) {
+        padding-block-end: 6rem;
+      }
+    }
+
+    .hero-slider__content-wrap {
+      @include media-breakpoint-up(lg) {
+        padding-block-end: 7.5rem;
+
+        &.align-items-end {
+          padding-block-end: 13.75rem;
+        }
+      }
+    }
+  }
+
+  // The image fills its box, whatever its own proportions are.
+  .hero-slider__item figure {
     &,
     > div,
     picture,
@@ -97,25 +141,21 @@
     order: 2;
     position: absolute;
     inset-inline: 0;
-    inset-block-end: 2.5rem;
+    inset-block-end: 1.5rem;
     z-index: 5;
     pointer-events: none;
 
     * {
       pointer-events: auto;
     }
-  }
 
-  .hero-slider__nav-inner {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    column-gap: 1.25rem;
-    row-gap: 0.75rem;
+    @include media-breakpoint-up(lg) {
+      inset-block-end: 5rem;
+    }
   }
 
   .hero-slider__nav-col--offset {
-    @media (min-width: 992px) {
+    @include media-breakpoint-up(lg) {
       padding-inline-start: 1.8rem !important;
     }
   }
@@ -127,84 +167,36 @@
     display: none;
   }
 
-  .carousel-indicators {
-    position: static;
-    justify-content: flex-start;
-    margin: 0;
-    margin-inline-start: -8px;
+  // The dots show the position, the arrows are the controls. The transparent
+  // borders of Bootstrap widen the click area, so they count for the corners.
+  .carousel-indicators [data-bs-slide-to] {
+    inline-size: 0.375rem;
+    block-size: 0.375rem;
+    border-radius: 0.1875rem / 0.8125rem;
+    background-color: var(--hero-controller-color);
 
-    // The transparent border makes a dot of 8px a target of 24px (WCAG 2.5.8).
-    [data-bs-target] {
-      inline-size: 8px;
-      block-size: 8px;
-      border-radius: 999px !important;
-      border: 8px solid transparent !important;
-      background-color: rgba(255, 255, 255, 0.45) !important;
-      color: var(--hero-controller-color, #fff);
-      opacity: 1 !important;
-      margin: 0;
-      transition: inline-size 0.3s ease, background-color 0.3s ease;
+    &.active {
+      inline-size: 3.5rem;
     }
-
-    .active {
-      inline-size: 1.75rem;
-      background-color: var(--hero-controller-color) !important;
-      opacity: 1;
-    }
-  }
-
-  .hero-slider__controls {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 0.5rem;
   }
 
   .hero-slider__control {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    inline-size: 2.75rem;
-    block-size: 2.75rem;
-    border: 1.5px solid rgba(255, 255, 255, 0.85) !important;
-    border-radius: 0.5rem !important;
-    padding: 0;
-    text-decoration: none;
-    background: rgba(255, 255, 255, 0.92) !important;
-    box-shadow: none;
-    color: var(--bs-primary) !important;
-    transition: background 0.2s ease, border-color 0.2s ease;
+    --bs-btn-color: var(--bs-primary);
+    --bs-btn-hover-bg: var(--bs-secondary-bg-subtle);
+    --bs-btn-hover-color: var(--bs-dark);
+    --bs-btn-active-bg: var(--bs-secondary-bg-subtle);
+    --bs-btn-active-color: var(--bs-dark);
 
-    &:hover {
-      background: #ffffff !important;
-      border-color: #ffffff !important;
-      opacity: 1;
-    }
-
-    svg {
-      inline-size: 1rem;
-      block-size: 1rem;
-
-      path {
-        fill: none;
-        stroke: var(--bs-primary);
-        stroke-width: 2.5;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-      }
-    }
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
   }
 
-  // The button shows what a click does: stop the slides, or start them again.
-  .hero-slider__control--pause {
-    &[data-paused='false'] .hero-slider__icon-play,
-    &[data-paused='true'] .hero-slider__icon-pause {
-      display: none;
-    }
+  &[data-hero-active-layout='overlay'] .hero-slider__control {
+    --bs-btn-bg: var(--bs-white);
   }
 
-  // The arrows point along the reading direction. The sign for play never turns.
-  [dir="rtl"] & .hero-slider__control:not(.hero-slider__control--pause) svg {
+  // The arrows point along the reading direction.
+  [dir="rtl"] & .hero-slider__control svg {
     transform: scaleX(-1);
   }
 
@@ -218,16 +210,14 @@
     color: var(--bs-body-color);
   }
 
-  // The shade keeps the text readable (4.5:1). Below lg the text is as wide as
-  // the slide, so the shade is as well.
   .hero-slider__overlay-gradient {
     position: absolute;
     inset: 0;
-    background: rgba(0, 0, 0, 0.55);
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 2%, rgba(0, 0, 0, 0.5) 73%);
     pointer-events: none;
 
-    @media (min-width: 992px) {
-      background: linear-gradient(90deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.45) 42%, rgba(0, 0, 0, 0) 75%);
+    @include media-breakpoint-up(lg) {
+      background: linear-gradient(90deg, rgba(0, 0, 0, 0.6) 25%, rgba(0, 0, 0, 0) 75%);
     }
   }
 
@@ -240,7 +230,7 @@
     }
   }
 
-  @media (max-width: 991.98px) {
+  @include media-breakpoint-down(lg) {
     .hero-slider__item {
       min-height: auto !important;
       height: auto !important;
@@ -251,23 +241,6 @@
     .hero-slider__item .row.h-100,
     .hero-slider__img {
       height: auto !important;
-    }
-
-    // The slide grows with its text, so that nothing is cut off, and the image
-    // fills the slide behind it. The padding keeps the controls below the text.
-    [data-hero-layout='overlay'] .hero-slider__item {
-      display: grid;
-      min-height: 28rem !important;
-
-      > figure {
-        position: absolute;
-        inset: 0;
-      }
-
-      > .h-100 {
-        position: relative !important;
-        padding-block-end: 5rem;
-      }
     }
 
     &[data-hero-active-layout='start'] .hero-slider__item .container,
@@ -283,15 +256,9 @@
       margin-block-start: 1rem;
       pointer-events: auto;
     }
-
-    &[data-hero-active-layout='start'] .hero-slider__nav-inner,
-    &[data-hero-active-layout='end'] .hero-slider__nav-inner,
-    &[data-hero-active-layout='none'] .hero-slider__nav-inner {
-      grid-template-columns: 1fr auto;
-    }
   }
 
-  @media (max-width: 991.98px) {
+  @include media-breakpoint-down(lg) {
     &[data-hero-active-layout='none'] .hero-slider__nav {
       position: relative !important;
       inset: auto !important;

@@ -87,7 +87,6 @@
   {% set pad_y = 'py-0' %}
   {% if resolved_media_position == 'overlay' %}
     {% set pad_x = 'px-0' %}
-    {% set pad_y = 'pt-4 pt-lg-0 pb-4 pb-lg-0' %}
   {% elseif resolved_media_position == 'none' %}
     {% set pad_x = 'px-0' %}
     {% set pad_y = 'py-4' %}
@@ -148,7 +147,7 @@
     lg: 'g-4',
   } %}
 
-  {% set content_wrap_class = resolved_media_position == 'none' ? 'position-relative w-100 h-100' : 'position-absolute top-0 start-0 w-100 h-100' %}
+  {% set content_wrap_class = resolved_media_position == 'none' ? 'position-relative w-100 h-100' : 'position-relative w-100' %}
 
   {% set content_container_class = '' %}
   {% if (resolved_media_position == 'overlay' or resolved_media_position == 'none') and container_type == 'container' %}
@@ -197,7 +196,9 @@
   {% set slide_item_attributes = create_attribute({
     class: ['hero-slider__item', 'position-relative', 'w-100'],
   }) %}
-  {% if resolved_media_position != 'overlay' and bg_color %}
+  {% if resolved_media_position == 'overlay' %}
+    {% set slide_item_attributes = slide_item_attributes.addClass('d-flex') %}
+  {% elseif bg_color %}
     {% set slide_item_attributes = slide_item_attributes.addClass(bg_color) %}
   {% endif %}
 
@@ -222,7 +223,7 @@
   }) %}
 
   {% set overlay_layer_attributes = create_attribute({
-    class: ['position-absolute', 'top-0', 'start-0', 'w-100', 'h-100'],
+    class: ['position-absolute', 'top-0', 'bottom-0', 'start-0', 'w-100'],
     'aria-hidden': 'true',
   }) %}
   {% if overlay_classes %}
@@ -230,7 +231,7 @@
   {% endif %}
 
   {% set fallback_overlay_attributes = create_attribute({
-    class: ['position-absolute', 'top-0', 'start-0', 'w-100', 'h-100', 'bg-black'],
+    class: ['position-absolute', 'top-0', 'bottom-0', 'start-0', 'w-100', 'bg-black'],
     'aria-hidden': 'true',
   }) %}
 
@@ -252,7 +253,7 @@
   }) %}
 
   {% set title_attributes = create_attribute({
-    class: ['hero-slider__title', title_size_resolved, 'mb-3'],
+    class: ['hero-slider__title', title_size_resolved, 'fw-bold', 'mb-2', 'mb-lg-3'],
   }) %}
 
   {% set text_attributes = create_attribute({
@@ -260,7 +261,7 @@
   }) %}
 
   {% set cta_wrap_attributes = create_attribute({
-    class: ['mt-3'],
+    class: ['pt-2'],
   }) %}
 
   {% set split_row_attributes = create_attribute({
@@ -272,7 +273,7 @@
   }) %}
 
   {% set split_text_wrap_attributes = create_attribute({
-    class: ['w-100', 'd-flex', justify_map[horizontal_align], align_map[vertical_align]],
+    class: ['w-100', 'd-flex', justify_map[horizontal_align], align_map[vertical_align], 'hero-slider__content-wrap'],
   }) %}
 
   {% set content_col_classes = ['col-12', width_map[max_width]] %}
@@ -348,9 +349,12 @@
     <div{{ media_frame_attributes }}>
       {% if has_media %}
         {{ include('vartheme_bs5:image', {
+          attributes: create_attribute({class: ['h-100']}),
           media: { src: src_final, alt: alt_final },
           fit: 'object-fit-' ~ img_fit,
           width: 'w-100',
+          rounded: 'rounded',
+          cover_fill: true,
           loading: 'lazy',
         }, with_context=false) }}
       {% else %}
@@ -364,10 +368,11 @@
       {% if resolved_media_position == 'overlay' or resolved_media_position == 'none' %}
         {% if has_media %}
           {{ include('vartheme_bs5:image', {
+            attributes: create_attribute({class: ['position-absolute', 'top-0', 'bottom-0', 'start-0']}),
             media: { src: src_final, alt: alt_final },
             fit: 'object-fit-' ~ img_fit,
             width: 'w-100',
-            cover_fill: resolved_media_position == 'overlay',
+            cover_fill: true,
             loading: 'lazy',
           }, with_context=false) }}
         {% elseif resolved_media_position != 'none' %}
