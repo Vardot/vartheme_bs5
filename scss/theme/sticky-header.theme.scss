@@ -20,6 +20,12 @@
   }
 }
 
+// What gets the focus, or is the target of a link, must not end up behind the
+// header. sticky-header.js writes the height.
+:root {
+  scroll-padding-top: calc(var(--drupal-displace-offset-top, 0px) + var(--vartheme-sticky-header-height, 0px) + #{$spacer * 0.5});
+}
+
 // Admin Navigation integration. Bootstrap's $zindex-sticky (1020) sits above the
 // Drupal admin Navigation toolbar (top bar 490, control bar 499, sidebar 501),
 // so a logged-in editor would see the sticky site header cover the admin nav —

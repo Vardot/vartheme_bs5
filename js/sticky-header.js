@@ -45,6 +45,14 @@
         };
         window.addEventListener('scroll', onScroll, { passive: true });
         onScroll();
+
+        // The page leaves this much room when it scrolls to a focused control.
+        new ResizeObserver(() => {
+          document.documentElement.style.setProperty(
+            '--vartheme-sticky-header-height',
+            `${header.offsetHeight}px`,
+          );
+        }).observe(header);
       });
     },
   };
