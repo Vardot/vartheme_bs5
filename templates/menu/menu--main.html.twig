@@ -14,7 +14,7 @@
   {% set menu_items = menu_items|merge([item]) %}
 {% endfor %}
 {% set collapse_id = 'main-menu-collapse-' ~ random(99999) %}
-<nav class="navbar navbar-expand-lg w-100 p-0">
+<div class="navbar navbar-expand-lg w-100 p-0">
   <button class="navbar-toggler ms-auto" type="button"
           data-bs-toggle="collapse"
           data-bs-target="#{{ collapse_id }}"
@@ -31,4 +31,4 @@
       ],
     } %}
   </div>
-</nav>
+</div>
