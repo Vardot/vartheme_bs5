@@ -8,6 +8,10 @@
   box-shadow: 0 0.3125rem 0.625rem 0 rgba(var(--bs-body-color-rgb), 0.1);
 }
 
+:root {
+  scroll-padding-top: calc(var(--drupal-displace-offset-top, 0px) + var(--vartheme-sticky-header-height, 0px) + 0.5rem);
+}
+
 html[data-admin-toolbar] .page > header[role="banner"] {
   z-index: 489;
 }
