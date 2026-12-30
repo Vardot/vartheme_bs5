@@ -1,0 +1,13 @@
+{#
+/**
+ * @file
+ * Template for the language switcher block.
+ */
+#}
+{# Core makes the block a navigation landmark, named here by the block label. #}
+{% if configuration.label is not empty %}
+  {% set attributes = attributes.setAttribute('aria-label', configuration.label) %}
+{% endif %}
+{% include 'vartheme_bs5:block' with {
+  html_tag: 'div'
+} %}

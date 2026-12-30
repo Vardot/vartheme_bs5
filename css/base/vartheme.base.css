@@ -124,8 +124,13 @@ a {
     position: relative;
   }
 
-  .page > header[role="banner"] .block:has(.navbar) {
+  .page > header[role="banner"] .row > :first-child {
+    align-self: flex-start;
+  }
+
+  .page > header[role="banner"] .block:has(.navbar-collapse:is(.show, .collapsing)) {
     flex: 1 1 100%;
+    order: 1;
     width: 100%;
   }
 
@@ -137,13 +142,19 @@ a {
     position: absolute;
     z-index: 2;
     border: 0;
-    inset-block-start: var(--bs-gutter-y, 0);
+    inset-block-start: calc(var(--bs-gutter-y, 0) - var(--bs-navbar-toggler-padding-y));
     inset-inline-end: calc(var(--bs-gutter-x, 1.5rem) * 0.5);
     padding-inline: 0;
   }
 
   .page > header[role="banner"] .navbar-toggler:focus:not(:focus-visible) {
     box-shadow: none;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .page > header[role="banner"] .row:has(.navbar-toggler) .block-language {
+    margin-inline-end: 5.75rem;
   }
 }
 
