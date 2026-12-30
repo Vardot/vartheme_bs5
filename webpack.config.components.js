@@ -41,6 +41,7 @@ module.exports = {
     'organisms/card-impressed/card-impressed': ['./components/organisms/card-impressed/card-impressed.scss'],
     'organisms/card-overlay/card-overlay': ['./components/organisms/card-overlay/card-overlay.scss'],
     'organisms/card-text/card-text': ['./components/organisms/card-text/card-text.scss'],
+    'organisms/cta/cta': ['./components/organisms/cta/cta.scss'],
     'organisms/media-banner/media-banner': ['./components/organisms/media-banner/media-banner.scss'],
     'organisms/heroslider/heroslider': ['./components/organisms/heroslider/heroslider.scss'],
     'organisms/media-hero-slide/media-hero-slide': ['./components/organisms/media-hero-slide/media-hero-slide.scss'],

@@ -1,0 +1,10 @@
+.hero-cta__media figure,
+.hero-cta__media figure > div,
+.hero-cta__media picture,
+.hero-cta__media img {
+  height: 100%;
+}
+
+.hero-cta__media picture {
+  display: block;
+}

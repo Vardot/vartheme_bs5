@@ -125,8 +125,8 @@ The template builds these named attribute objects internally:
 
 ## Notes
 
-- `content_color: auto` resolves to `text-white` when the background color contains `text-white`, otherwise `text-body`.
+- `content_color: auto` resolves to `text-white` when the background color contains `text-white`, or over a background image with an overlay of `40%` or more; otherwise `text-body`.
 - An explicit brand text color (for example `text-primary`) is also passed to the heading component; `auto`, `text-body`, etc. are not.
 - Outline button variants are detected automatically; the variant is converted to the base `btn-*` class and rendered with `outline: true`.
-- The background image is rendered through the shared `vartheme_bs5:image` component with `object-fit-cover` and `w-100`.
+- The background image is rendered through the shared `vartheme_bs5:image` component with `object-fit-cover`, and fills the whole section.
 - Boolean props (`bg_edge2edge`) are validated by SDC, so only a presence fallback is applied in the template.
