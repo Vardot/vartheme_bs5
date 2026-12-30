@@ -116,9 +116,7 @@
 ] %}
 
 {# Logic: attributes. #}
-{% set attributes = attributes
-  .addClass(root_classes)
-  .setAttribute('aria-label', label|default('')) %}
+{% set attributes = attributes.addClass(root_classes) %}
 {% if has_url %}
   {% set attributes = attributes.setAttribute('href', url) %}
 {% endif %}
@@ -128,6 +126,7 @@
 {% set label_after_icon_attributes = create_attribute().addClass(label_after_icon_classes) %}
 {% set count_indicator_attributes = create_attribute().addClass(count_indicator_classes) %}
 {% set dot_indicator_attributes = create_attribute().addClass(dot_indicator_classes) %}
+{% set dot_text_attributes = create_attribute().addClass(['visually-hidden']) %}
 
 {# Print the HTML. #}
 <{{ root_tag }}{{ attributes }}>
@@ -149,7 +148,7 @@
     {% if indicator == 'count' %}
       <span{{ count_indicator_attributes }}>{{ indicator_text }}</span>
     {% elseif indicator == 'dot' %}
-      <span{{ dot_indicator_attributes }}></span>
+      <span{{ dot_indicator_attributes }}><span{{ dot_text_attributes }}>{{ 'New'|t }}</span></span>
     {% endif %}
   {% endif %}
 </{{ root_tag }}>
