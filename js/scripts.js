@@ -3,7 +3,7 @@
  * Behaviors for the Vartheme BS5 theme.
  */
 
-(function ($, Drupal, once) {
+(function ($, Drupal) {
   Drupal.behaviors.varthemeBS5 = {
     attach() {
       // Vartheme JavaScript behaviors goes here.
@@ -54,10 +54,10 @@
     attach(context) {
       // After all other behaviors, as a module may set the target.
       setTimeout(() => {
-        once('vartheme-new-tab', 'a[href][target="_blank"]', context).forEach(
-          announceNewTab,
-        );
+        context
+          .querySelectorAll('a[href][target="_blank"]')
+          .forEach(announceNewTab);
       });
     },
   };
-})(window.jQuery, window.Drupal, window.once);
+})(window.jQuery, window.Drupal);
