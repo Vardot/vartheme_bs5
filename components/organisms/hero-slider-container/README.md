@@ -9,7 +9,7 @@ Use this component when you need a hero banner that can:
 - wrap one or more `vartheme_bs5:hero-slide` components as carousel slides
 - accept unlimited slides through the `slides` slot (drag-and-drop reorder in Canvas)
 - toggle autoplay with a configurable interval and pause-on-hover
-- show or hide indicators and previous/next (plus pause/play) controls
+- show or hide the indicators and the previous/next controls
 - switch between `slide` and `fade` transitions
 - set a fixed slider height preset and a controller color
 - optionally span the background full width with `bg-edge2edge`
@@ -20,7 +20,7 @@ Use this component when you need a hero banner that can:
 - `hero-slider-container.component.yml` — component schema and props
 - `hero-slider-container.twig` — component template
 - `hero-slider-container.scss` / `hero-slider-container.css` — component styles
-- `hero-slider-container.js` — carousel behavior (pause/play, navigation)
+- `hero-slider-container.js` — carousel behavior (autoplay, navigation)
 - `README.md` — usage notes and examples
 - `hero-slider-container.mdx` — Storybook docs page
 - `hero-slider-container.stories.json` — Storybook story configuration
@@ -38,7 +38,7 @@ Use this component when you need a hero banner that can:
 ### Navigation
 
 - `show_indicators`: show the indicator dots; defaults to `true`
-- `show_controls`: show prev/next and pause/play controls; defaults to `true`
+- `show_controls`: show the prev/next controls; defaults to `true`
 - `controller_color`: controller color — `primary`, `light`, `dark`, `white`; defaults to `primary`
 
 ### Layout
@@ -122,6 +122,7 @@ Use this component when you need a hero banner that can:
 - The container exposes shared context to nested slides, including `hero_slider_media_position` (defaults to `overlay`) and `hero_slider_container_type` (defaults to `container`).
 - When `autoplay` is enabled, the carousel renders `data-bs-ride="carousel"` and `data-bs-interval` from `interval_ms`; when disabled, `data-bs-interval` is set to `false`.
 - `pause_on_hover` sets `data-bs-pause` to `hover` or `false`.
+- Autoplay moves the slides on desktops only (from `lg` up). It ends when a visitor picks a slide with an indicator or an arrow, waits while the keyboard is inside the slider, and never starts for visitors who prefer reduced motion.
 - The navigation block is only rendered when `show_indicators` or `show_controls` is enabled.
 - Boolean props are validated by SDC and arrive as real booleans; only a presence fallback is applied in the template.
 - When the `slides` slot is empty, a fallback placeholder slide is rendered prompting the editor to add Hero Slide components.

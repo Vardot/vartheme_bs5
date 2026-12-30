@@ -15,8 +15,6 @@
  *   control labels.
  * - prev_icon_attributes / next_icon_attributes: control <svg> elements.
  * - prev_icon_path_attributes / next_icon_path_attributes: control <svg> <path>.
- * - pause_icon_attributes: the <svg> of the pause button, which is there while
- *   the slides move by themselves (WCAG 2.2.2).
  */
 #}
 
@@ -57,7 +55,6 @@
 {% set hero_slider_container_type = 'container' %}
 {% set hero_slider_section_padding_y = 'py-0' %}
 {% set hero_slider_slider_height = slider_height %}
-{% set hero_slider_controller_shape = 'round' %}
 {% set hero_slider_controller_color = controller_color %}
 {% set hero_slider_transition = transition %}
 {% set hero_slider_autoplay = autoplay %}
@@ -96,20 +93,8 @@
 {% endif %}
 
 {# Controller classes. #}
-{% set control_classes = ['hero-slider__control', 'btn', 'btn-link'] %}
-{% if hero_slider_controller_shape == 'round' %}
-  {% set control_classes = control_classes|merge(['rounded-circle']) %}
-{% elseif hero_slider_controller_shape == 'pill' %}
-  {% set control_classes = control_classes|merge(['rounded-pill']) %}
-{% else %}
-  {% set control_classes = control_classes|merge(['rounded-0']) %}
-{% endif %}
-
-{# Bootstrap utility names should remain directly reusable in Twig. #}
+{% set control_classes = ['hero-slider__control', 'btn', 'btn-secondary', 'd-inline-flex', 'align-items-center', 'justify-content-center', 'border-0', 'rounded-1', 'p-0'] %}
 {% set control_text_class = hero_slider_controller_color == 'white' ? 'text-white' : 'text-' ~ hero_slider_controller_color %}
-{% set prev_control_classes = control_classes|merge([control_text_class]) %}
-{% set next_control_classes = control_classes|merge([control_text_class]) %}
-{% set pause_control_classes = control_classes|merge(['hero-slider__control--pause', control_text_class]) %}
 
 {# Nav alignment classes. #}
 {% set nav_col_class = 'col-12 col-lg-6' %}
@@ -150,6 +135,7 @@
   id: carousel_id,
   class: carousel_classes,
   'data-hero-media-position': hero_slider_media_position,
+  'data-hero-active-layout': hero_slider_media_position,
   'data-hero-autoplay': hero_slider_autoplay ? '1' : '0',
   'data-bs-pause': hero_slider_pause_on_hover ? 'hover' : 'false',
 }) %}
@@ -166,11 +152,10 @@
 {% set nav_row_attributes = create_attribute({class: ['row']}) %}
 {% set nav_col_attributes = create_attribute({class: nav_col_class|split(' '), 'data-hero-nav-col': true}) %}
 {% set nav_inner_attributes = create_attribute({class: nav_inner_classes}) %}
-{% set indicators_attributes = create_attribute({class: ['carousel-indicators', 'position-static', 'justify-content-start'], 'data-hero-indicators': true}) %}
-{% set controls_attributes = create_attribute({class: ['hero-slider__controls', 'd-flex', 'align-items-center', 'gap-2'], role: 'group', 'aria-label': 'Carousel controls'|t}) %}
-{% set prev_button_attributes = create_attribute({class: prev_control_classes, type: 'button', 'data-bs-target': '#' ~ carousel_id, 'data-bs-slide': 'prev'}) %}
-{% set pause_button_attributes = create_attribute({class: pause_control_classes, type: 'button', 'data-hero-toggle': 'pause', 'data-paused': hero_slider_autoplay ? 'false' : 'true', 'aria-label': hero_slider_autoplay ? 'Pause'|t : 'Play'|t}) %}
-{% set next_button_attributes = create_attribute({class: next_control_classes, type: 'button', 'data-bs-target': '#' ~ carousel_id, 'data-bs-slide': 'next'}) %}
+{% set indicators_attributes = create_attribute({class: ['carousel-indicators', 'position-static', 'align-items-center', 'justify-content-start', 'gap-2', 'm-0'], 'data-hero-indicators': true}) %}
+{% set controls_attributes = create_attribute({class: ['hero-slider__controls', 'd-flex', 'gap-3'], role: 'group', 'aria-label': 'Carousel controls'|t}) %}
+{% set prev_button_attributes = create_attribute({class: control_classes, type: 'button', 'data-bs-target': '#' ~ carousel_id, 'data-bs-slide': 'prev'}) %}
+{% set next_button_attributes = create_attribute({class: control_classes, type: 'button', 'data-bs-target': '#' ~ carousel_id, 'data-bs-slide': 'next'}) %}
 
 {% set fallback_carousel_item_attributes = create_attribute({class: ['carousel-item', 'active'], 'data-hero-slide': true}) %}
 {% set fallback_item_attributes = create_attribute({class: fallback_item_classes}) %}
@@ -183,13 +168,12 @@
 {% set fallback_title_attributes = create_attribute({class: fallback_title_classes}) %}
 {% set fallback_text_attributes = create_attribute({class: fallback_text_classes}) %}
 
-{% set pause_icon_attributes = create_attribute({viewBox: '0 0 24 24', fill: 'none', 'aria-hidden': 'true', focusable: 'false'}) %}
 {% set prev_hidden_label_attributes = create_attribute({class: ['visually-hidden']}) %}
-{% set prev_icon_attributes = create_attribute({class: ['icon-prev'], viewBox: '0 0 24 24', fill: 'none', 'aria-hidden': 'true', focusable: 'false'}) %}
-{% set prev_icon_path_attributes = create_attribute({d: 'M15 18l-6-6 6-6', stroke: 'currentColor', 'stroke-width': '2.5', 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}) %}
+{% set prev_icon_attributes = create_attribute({class: ['icon-prev'], viewBox: '0 0 16 16', width: '1rem', height: '1rem', fill: 'currentColor', 'aria-hidden': 'true', focusable: 'false'}) %}
+{% set prev_icon_path_attributes = create_attribute({d: 'M10.5 4.55346L9.42847 3.5L5.76194 7.10471L5.5 7.36223L5.5 8.63777L5.76194 8.89529L9.42847 12.5L10.5 11.4465L6.99434 8L10.5 4.55346Z'}) %}
 {% set next_hidden_label_attributes = create_attribute({class: ['visually-hidden']}) %}
-{% set next_icon_attributes = create_attribute({class: ['icon-next'], viewBox: '0 0 24 24', fill: 'none', 'aria-hidden': 'true', focusable: 'false'}) %}
-{% set next_icon_path_attributes = create_attribute({d: 'M9 18l6-6-6-6', stroke: 'currentColor', 'stroke-width': '2.5', 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}) %}
+{% set next_icon_attributes = create_attribute({class: ['icon-next'], viewBox: '0 0 16 16', width: '1rem', height: '1rem', fill: 'currentColor', 'aria-hidden': 'true', focusable: 'false'}) %}
+{% set next_icon_path_attributes = create_attribute({d: 'M5.5 4.55346L6.57153 3.5L10.23806 7.10471L10.5 7.36223L10.5 8.63777L10.23806 8.89529L6.57153 12.5L5.5 11.4465L9.00566 8L5.5 4.55346Z'}) %}
 
 <section{{ attributes }}>
   {% if outer_container_attributes %}
@@ -223,7 +207,7 @@
       {% endif %}
     </div>
 
-    {% if hero_slider_show_indicators or hero_slider_show_controls or hero_slider_autoplay %}
+    {% if hero_slider_show_indicators or hero_slider_show_controls %}
       <div{{ nav_attributes }}>
         <div{{ content_container_attributes }}>
           <div{{ nav_row_attributes }}>
@@ -233,32 +217,21 @@
                   <div{{ indicators_attributes }}></div>
                 {% endif %}
 
-                {% if hero_slider_show_controls or hero_slider_autoplay %}
+                {% if hero_slider_show_controls %}
                   <div{{ controls_attributes }}>
-                    {% if hero_slider_autoplay %}
-                      <button{{ pause_button_attributes }}>
-                        <svg{{ pause_icon_attributes }}>
-                          <path class="hero-slider__icon-pause" d="M9 6v12M15 6v12"/>
-                          <path class="hero-slider__icon-play" d="M9 6l8 6-8 6z"/>
-                        </svg>
-                      </button>
-                    {% endif %}
+                    <button{{ prev_button_attributes }}>
+                      <span{{ prev_hidden_label_attributes }}>{{ 'Previous'|t }}</span>
+                      <svg{{ prev_icon_attributes }}>
+                        <path{{ prev_icon_path_attributes }}/>
+                      </svg>
+                    </button>
 
-                    {% if hero_slider_show_controls %}
-                      <button{{ prev_button_attributes }}>
-                        <span{{ prev_hidden_label_attributes }}>{{ 'Previous'|t }}</span>
-                        <svg{{ prev_icon_attributes }}>
-                          <path{{ prev_icon_path_attributes }}/>
-                        </svg>
-                      </button>
-
-                      <button{{ next_button_attributes }}>
-                        <span{{ next_hidden_label_attributes }}>{{ 'Next'|t }}</span>
-                        <svg{{ next_icon_attributes }}>
-                          <path{{ next_icon_path_attributes }}/>
-                        </svg>
-                      </button>
-                    {% endif %}
+                    <button{{ next_button_attributes }}>
+                      <span{{ next_hidden_label_attributes }}>{{ 'Next'|t }}</span>
+                      <svg{{ next_icon_attributes }}>
+                        <path{{ next_icon_path_attributes }}/>
+                      </svg>
+                    </button>
                   </div>
                 {% endif %}
               </div>

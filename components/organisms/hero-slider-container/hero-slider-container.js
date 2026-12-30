@@ -6,7 +6,7 @@
  * - Build indicators dynamically (Canvas slot content prevents counting in Twig).
  * - Track active slide layout (overlay/start/end/none) on the carousel element.
  *   This enables CSS to reposition nav on responsive for per-slide overrides.
- * - Optional play/pause toggle support.
+ * - Stop the movement once a visitor picks a slide.
  * - Show every slide in the Drupal Canvas editor, where nothing moves.
  */
 (function (Drupal, once) {
@@ -101,6 +101,27 @@
     }
   }
 
+  function syncIndicators(carouselEl, indicatorsEl) {
+    if (!indicatorsEl) return;
+    const dots = qsa(indicatorsEl, '[data-bs-slide-to]');
+    if (!dots.length) return;
+
+    const activeIndex = getActiveIndex(carouselEl);
+    for (let i = 0; i < dots.length; i++) {
+      dots[i].classList.toggle('active', i === activeIndex);
+      dots[i].classList.toggle('opacity-50', i !== activeIndex);
+    }
+    indicatorsEl.setAttribute(
+      'aria-label',
+      Drupal.t('Slide @number of @total', {
+        '@number': activeIndex + 1,
+        '@total': dots.length,
+      }),
+    );
+  }
+
+  // The dots show the position, the arrows are the controls. A click on a dot
+  // works as well, by the data attributes of Bootstrap.
   function buildIndicators(carouselEl, indicatorsEl) {
     if (!indicatorsEl) return;
     const items = qsa(carouselEl, '.carousel-item');
@@ -111,82 +132,61 @@
 
     // Clear existing (defensive against re-renders).
     indicatorsEl.innerHTML = '';
+    indicatorsEl.setAttribute('role', 'img');
 
-    const activeIndex = getActiveIndex(carouselEl);
     for (let i = 0; i < items.length; i++) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.setAttribute('data-bs-target', `#${id}`);
-      btn.setAttribute('data-bs-slide-to', String(i));
-      btn.setAttribute(
-        'aria-label',
-        Drupal.t('Slide @number', { '@number': i + 1 }),
-      );
-      if (i === activeIndex) {
-        btn.classList.add('active');
-        btn.setAttribute('aria-current', 'true');
-      }
-      indicatorsEl.appendChild(btn);
+      const dot = document.createElement('span');
+      dot.className = 'm-0';
+      dot.setAttribute('data-bs-target', `#${id}`);
+      dot.setAttribute('data-bs-slide-to', String(i));
+      indicatorsEl.appendChild(dot);
     }
+    syncIndicators(carouselEl, indicatorsEl);
   }
 
-  function syncIndicators(carouselEl, indicatorsEl) {
-    if (!indicatorsEl) return;
-    const buttons = qsa(indicatorsEl, 'button[data-bs-slide-to]');
-    if (!buttons.length) return;
+  // The slides move by themselves on desktops only. No button is needed to stop
+  // them (WCAG 2.2.2): the movement ends when a visitor picks a slide, and waits
+  // while the keyboard is inside.
+  function initAutoplay(carouselEl) {
+    if (!window.Carousel || !carouselEl.hasAttribute('data-bs-ride')) return;
+    const instance = window.Carousel.getOrCreateInstance(carouselEl);
+    const cycle = instance.cycle.bind(instance);
+    const lg = window
+      .getComputedStyle(document.documentElement)
+      .getPropertyValue('--bs-breakpoint-lg');
+    const desktop = window.matchMedia(`(min-width: ${lg})`);
+    let stopped = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let waits = false;
 
-    const activeIndex = getActiveIndex(carouselEl);
-    for (let i = 0; i < buttons.length; i++) {
-      if (i === activeIndex) {
-        buttons[i].classList.add('active');
-        buttons[i].setAttribute('aria-current', 'true');
-      } else {
-        buttons[i].classList.remove('active');
-        buttons[i].removeAttribute('aria-current');
-      }
-    }
-  }
+    // Bootstrap starts again by itself: after a click, after a swipe, and when
+    // the pointer leaves.
+    instance.cycle = () => {
+      if (desktop.matches && !stopped && !waits) cycle();
+    };
 
-  function initPauseToggle(carouselEl) {
-    const toggle = carouselEl.querySelector('[data-hero-toggle="pause"]');
-    if (!toggle) return;
-
-    let paused = toggle.getAttribute('data-paused') === 'true';
-
-    // With `ride`, Bootstrap starts again by itself: when the pointer leaves,
-    // after a swipe and after a click on an arrow.
-    function run(on) {
-      if (!window.Carousel) return;
-      const instance = window.Carousel.getOrCreateInstance(carouselEl);
-      instance._config.ride = on ? 'carousel' : false;
-      if (on) instance.cycle();
-      else instance.pause();
+    function update() {
+      instance.pause();
+      instance.cycle();
     }
 
-    function setPaused(value) {
-      paused = value;
-      toggle.setAttribute('data-paused', paused ? 'true' : 'false');
-      toggle.setAttribute(
-        'aria-label',
-        paused ? Drupal.t('Play') : Drupal.t('Pause'),
-      );
-      run(!paused);
-    }
+    carouselEl.addEventListener('click', (event) => {
+      if (!event.target.closest('[data-bs-slide], [data-bs-slide-to]')) return;
+      stopped = true;
+      update();
+    });
 
-    toggle.addEventListener('click', () => setPaused(!paused));
-
-    // The slides wait while somebody uses them with the keyboard.
     carouselEl.addEventListener('focusin', (event) => {
-      if (event.target.matches(':focus-visible')) run(false);
+      waits = event.target.matches(':focus-visible');
+      if (waits) update();
     });
     carouselEl.addEventListener('focusout', (event) => {
-      if (!paused && !carouselEl.contains(event.relatedTarget)) run(true);
+      if (!waits || carouselEl.contains(event.relatedTarget)) return;
+      waits = false;
+      update();
     });
 
-    // Nothing moves by itself for people who asked their system for that.
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setPaused(true);
-    }
+    desktop.addEventListener('change', update);
+    update();
   }
 
   // The preview iframe's host element carries `data-canvas-preview`.
@@ -235,7 +235,7 @@
     // Bootstrap only starts the sliders it finds when the page loads.
     if (window.Carousel) window.Carousel.getOrCreateInstance(carouselEl);
 
-    initPauseToggle(carouselEl);
+    initAutoplay(carouselEl);
   }
 
   const SLIDERS = '.hero-slider .carousel, .carousel.hero-slider';
