@@ -891,6 +891,7 @@ footer.footer {
   position: relative;
   padding: 0.625rem 0.9375rem;
   padding-inline-start: 2.5625rem;
+  text-align: start;
   color: var(--bs-body-color);
   border: 1px solid var(--bs-danger-border-subtle);
   border-radius: 0.125rem;
@@ -918,9 +919,9 @@ footer.footer {
   font-weight: $font-weight-normal;
 }
 
-// A select keeps its arrow next to the icon of its state.
-.form-select.is-valid,
-.form-select.is-invalid {
+// A select keeps its arrow next to the icon of its state. A list of choices has none.
+.form-select.is-valid:not([multiple], [size]),
+.form-select.is-invalid:not([multiple], [size]) {
   background-image:
     var(--bs-form-select-bg-img), var(--bs-form-select-bg-icon, none);
 }

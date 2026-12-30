@@ -864,6 +864,7 @@ footer.footer hr {
   position: relative;
   padding: 0.625rem 0.9375rem;
   padding-inline-start: 2.5625rem;
+  text-align: start;
   color: var(--bs-body-color);
   border: 1px solid var(--bs-danger-border-subtle);
   border-radius: 0.125rem;
@@ -893,8 +894,8 @@ footer.footer hr {
   font-weight: 400;
 }
 
-.form-select.is-valid,
-.form-select.is-invalid {
+.form-select.is-valid:not([multiple], [size]),
+.form-select.is-invalid:not([multiple], [size]) {
   background-image: var(--bs-form-select-bg-img), var(--bs-form-select-bg-icon, none);
 }
 

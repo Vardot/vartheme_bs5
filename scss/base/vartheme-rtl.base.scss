@@ -31,6 +31,16 @@
 /* The country code, its list and the number of a phone field read left to right. */
 [dir="rtl"] .iti {
   direction: ltr;
+
+  .form-control {
+    text-align: left;
+    direction: ltr;
+  }
+
+  /* The icon of a wrong number stands at its end, not behind the flag. */
+  .form-control:is(.is-invalid, .error) {
+    background-position: right $input-height-inner-quarter center;
+  }
 }
 
 /* The icon of an external, mail or phone link keeps its space to the text. */
