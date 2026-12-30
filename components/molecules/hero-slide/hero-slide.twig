@@ -101,7 +101,6 @@
 
   {% set title_tag_resolved = title_tag %}
   {% set title_size_resolved = title_size %}
-  {% set content_size_resolved = 'fs-6' %}
   {% set overlay_bg_resolved = overlay_bg %}
   {% set overlay_opacity_resolved = overlay_opacity %}
   {% set object_pos = 'center' %}
@@ -257,7 +256,7 @@
   }) %}
 
   {% set text_attributes = create_attribute({
-    class: ['hero-slider__text', 'mb-4', content_size_resolved],
+    class: ['hero-slider__text', 'mb-4'],
   }) %}
 
   {% set cta_wrap_attributes = create_attribute({
