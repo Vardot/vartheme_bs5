@@ -160,6 +160,7 @@
         {{ include('vartheme_bs5:button', {
           href: button_href_value,
           label: button_label_value,
+          label_context: heading_text|default(''),
           variant: button_variant_class,
           outline: button_outline,
           size: 'btn-sm',
