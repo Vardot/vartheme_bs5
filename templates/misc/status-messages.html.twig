@@ -23,14 +23,14 @@
 		 # and the next message type's wrapper renders as a nested .alert. #}
 		{% embed 'vartheme_bs5:alert' with {
       variant: types[type]|default(''),
-      attributes: create_attribute(),
+      attributes: create_attribute({ class: ['my-3'] }),
     } %}
 			{% block content %}
 				{% if status_headings[type] %}
 					<h2 class="visually-hidden">{{ status_headings[type] }}</h2>
 				{% endif %}
 				{% if messages|length > 1 %}
-					<ul>
+					<ul class="mb-0">
 						{% for message in messages %}
 							<li>{{ message }}</li>
 						{% endfor %}

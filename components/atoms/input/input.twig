@@ -40,7 +40,8 @@
 {# Logic: class arrays. #}
 {% set bs_form_control = bs_form_control ? ['form-control'] : [] %}
 {% set bs_size = bs_size ? [bs_size] : [] %}
-{% set classes = []|merge(bs_form_control)|merge(bs_size|merge(input_utility_classes)) %}
+{% set is_invalid = attributes['aria-invalid']|default('') == 'true' %}
+{% set classes = []|merge(bs_form_control)|merge(bs_size|merge(input_utility_classes))|merge(is_invalid ? ['is-invalid'] : []) %}
 
 {# Logic: attribute manipulations. #}
 {# Change the type for the HTML <input> element. #}

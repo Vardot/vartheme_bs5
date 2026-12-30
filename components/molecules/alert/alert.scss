@@ -16,6 +16,9 @@ $alert-padding-x: 0.9375rem;
     --bs-btn-close-opacity: 1;
     -webkit-mask-image: var(--bs-btn-close-bg) !important;
     mask-image: var(--bs-btn-close-bg) !important;
+    mask-position: center;
+    mask-size: 0.75rem;
+    mask-repeat: no-repeat;
     width: 0.75rem !important;
     height: 0.75rem !important;
     padding: 0.225rem !important;
@@ -23,33 +26,25 @@ $alert-padding-x: 0.9375rem;
   }
 }
 
-// Custom color for each alert dismissible alert colors.
-// with default, shade, or tint colors over alert theme colors.
+// The text of every alert has the color of the page, and so has its close button.
 @each $color, $value in $theme-colors {
   .alert-#{$color} {
-    &.alert-dismissible {
+    --bs-alert-color: var(--bs-body-color);
+    --bs-alert-link-color: var(--bs-body-color);
+  }
+}
 
-      @if $color == "light" { 
-        .btn-close {
-          background: shade-color($value, $btn-active-bg-shade-amount);
-        }
-      } @else if $color == "dark" {
-        .btn-close {
-          background: tint-color($value, $btn-active-bg-tint-amount);
-        }
-      } @else if $color == "warning" {
-        .btn-close {
-          background: if($color == $color-contrast-light, shade-color($value, $btn-active-bg-shade-amount), tint-color($value, $btn-active-bg-tint-amount));
-        }
-      } @else if $color == "danger" {
-        .btn-close {
-          background: shade-color($value, $btn-active-bg-shade-amount);
-        }
-      } @else {
-        .btn-close {
-          background: $value;
-        }
-      }
-    }
+.alert.alert-dismissible .btn-close {
+  background: var(--bs-alert-color);
+}
+
+// The links and the last paragraph of a message come without classes.
+.alert {
+  a:not(.btn) {
+    color: var(--bs-alert-link-color);
+  }
+
+  > p:last-of-type {
+    margin-bottom: 0;
   }
 }

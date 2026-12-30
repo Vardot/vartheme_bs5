@@ -23,10 +23,11 @@
 {# Variables: scalar props with schema defaults. #}
 
 {# Logic: merge select classes as arrays. #}
+{% set is_invalid = attributes['aria-invalid']|default('') == 'true' %}
 {%
   set classes = [
   'form-control',
-]
+]|merge(is_invalid ? ['is-invalid'] : [])
 %}
 
 {# Print the HTML. #}

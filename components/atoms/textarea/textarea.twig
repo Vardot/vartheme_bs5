@@ -74,11 +74,12 @@
   {% set attributes = attributes.setAttribute('tabindex', '-1') %}
 {% endif %}
 
+{% set is_invalid = attributes['aria-invalid']|default('') == 'true' %}
 {%
   set textarea_classes = [
     'form-control',
     'form-textarea',
-  ]|merge(resizable_classes)|merge(textarea_utility_classes)
+  ]|merge(resizable_classes)|merge(textarea_utility_classes)|merge(is_invalid ? ['is-invalid'] : [])
 %}
 {% set attributes = attributes.addClass(textarea_classes) %}
 

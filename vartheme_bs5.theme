@@ -6,6 +6,8 @@
  */
 
 use Drupal\Core\Language\LanguageInterface;
+use Drupal\Core\Render\Element;
+use Drupal\Core\Site\Settings;
 
 /**
  * Implements hook_theme().
@@ -108,6 +110,29 @@ function vartheme_bs5_process_menu_level(&$menu_items, $menu_level = 1) {
 }
 
 /**
+ * Implements hook_preprocess_HOOK() for canvas_page_variant.
+ */
+function vartheme_bs5_preprocess_canvas_page_variant(&$variables) {
+  // Drupal Canvas prints the messages above the page, before the header. They
+  // go to the start of the content, where a page without Canvas has them.
+  $messages = $variables['content']['messages'] ?? NULL;
+  $tree = $variables['content']['content'] ?? NULL;
+  if (!$messages || !is_array($tree)) {
+    return;
+  }
+  foreach (Element::children($tree) as $root) {
+    foreach (Element::children($tree[$root]) as $uuid) {
+      $page = $tree[$root][$uuid]['#component'] ?? [];
+      if (($page['#theme'] ?? '') === 'page' && isset($page['content'])) {
+        $variables['content']['content'][$root][$uuid]['#component']['content'] = ['messages' => $messages] + $page['content'];
+        unset($variables['content']['messages']);
+        return;
+      }
+    }
+  }
+}
+
+/**
  * Implements hook_preprocess_page().
  */
 function vartheme_bs5_preprocess_page(&$variables) {
@@ -133,6 +158,17 @@ function vartheme_bs5_preprocess_page(&$variables) {
       && $theme_settings_for_contained_region !== '') {
       $variables[$contained_region] = $theme_settings_for_contained_region;
     }
+  }
+
+  // Messages are as wide as the content.
+  $messages = $variables['page']['content']['messages'] ?? [];
+  if (($messages['#type'] ?? '') === 'status_messages' && empty($variables['container_content'])) {
+    $variables['page']['content']['messages'] = [
+      '#type' => 'container',
+      '#weight' => -1000,
+      '#attributes' => ['class' => ['container']],
+      'messages' => $messages,
+    ];
   }
 
   // Pages that are not built in Drupal Canvas have no title of their own. The
@@ -192,6 +228,17 @@ function vartheme_bs5_preprocess_html(&$variables) {
  */
 function vartheme_bs5_form_alter(&$form, $form_state, $form_id) {
 
+  // The errors stand at their fields. Varbase Components leaves out the
+  // message that lists all of them above the page.
+  $form['#disable_inline_form_errors_summary'] = TRUE;
+  $form['#attached']['library'][] = 'vartheme_bs5/form-result';
+
+  // Drupal checks the form, as it does by default since Drupal 12. The browser
+  // would stop at the first wrong field, with a message in its own look.
+  if (Settings::get('enable_html5_validation') !== TRUE) {
+    $form['#attributes']['novalidate'] = TRUE;
+  }
+
   // Have a default style for moderation entity form.
   if ($form_id == 'content_moderation_entity_moderation_form') {
     $form['#attributes']['class'][] = 'card card-body bg-light mb-3';
@@ -234,6 +281,37 @@ function vartheme_bs5_form_alter(&$form, $form_state, $form_id) {
     if (isset($form['industry']['#options']['All'])) {
       $form['industry']['#options']['All'] = t('Select industry');
     }
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for input elements.
+ */
+function vartheme_bs5_preprocess_input(&$variables) {
+  _vartheme_bs5_describe_error($variables);
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for select elements.
+ */
+function vartheme_bs5_preprocess_select(&$variables) {
+  _vartheme_bs5_describe_error($variables);
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for textarea elements.
+ */
+function vartheme_bs5_preprocess_textarea(&$variables) {
+  _vartheme_bs5_describe_error($variables);
+}
+
+/**
+ * Names the message of a wrong field, so a screen reader reads it.
+ */
+function _vartheme_bs5_describe_error(array &$variables) {
+  $element = $variables['element'];
+  if (!empty($element['#errors']) && empty($element['#error_no_message']) && in_array('form_element', $element['#theme_wrappers'] ?? [], TRUE)) {
+    $variables['attributes']['aria-describedby'] = trim(($variables['attributes']['aria-describedby'] ?? '') . ' ' . $element['#id'] . '--error-message');
   }
 }
 

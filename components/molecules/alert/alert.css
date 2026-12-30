@@ -117,44 +117,69 @@
   margin: 1.22rem !important;
   padding: 0.225rem !important;
   mask-image: var(--bs-btn-close-bg) !important;
+  mask-position: center;
+  mask-size: 0.75rem;
+  mask-repeat: no-repeat;
 }
 
-.alert-primary.alert-dismissible .btn-close {
-  background: #0d6efd;
+.alert-primary {
+  --bs-alert-color: var(--bs-body-color);
+  --bs-alert-link-color: var(--bs-body-color);
 }
 
-.alert-secondary.alert-dismissible .btn-close {
-  background: #ebe8e5;
+.alert-secondary {
+  --bs-alert-color: var(--bs-body-color);
+  --bs-alert-link-color: var(--bs-body-color);
 }
 
-.alert-success.alert-dismissible .btn-close {
-  background: #198754;
+.alert-success {
+  --bs-alert-color: var(--bs-body-color);
+  --bs-alert-link-color: var(--bs-body-color);
 }
 
-.alert-info.alert-dismissible .btn-close {
-  background: #0dcaf0;
+.alert-info {
+  --bs-alert-color: var(--bs-body-color);
+  --bs-alert-link-color: var(--bs-body-color);
 }
 
-.alert-warning.alert-dismissible .btn-close {
-  background: rgb(100%, 80.5490196078%, 22.1960784314%);
+.alert-warning {
+  --bs-alert-color: var(--bs-body-color);
+  --bs-alert-link-color: var(--bs-body-color);
 }
 
-.alert-danger.alert-dismissible .btn-close {
-  background: rgb(69.0196078431%, 16.6274509804%, 21.6470588235%);
+.alert-danger {
+  --bs-alert-color: var(--bs-body-color);
+  --bs-alert-link-color: var(--bs-body-color);
 }
 
-.alert-light.alert-dismissible .btn-close {
-  background: rgb(77.8039215686%, 78.1176470588%, 78.431372549%);
+.alert-light {
+  --bs-alert-color: var(--bs-body-color);
+  --bs-alert-link-color: var(--bs-body-color);
 }
 
-.alert-dark.alert-dismissible .btn-close {
-  background: rgb(20%, 29.0980392157%, 37.568627451%);
+.alert-dark {
+  --bs-alert-color: var(--bs-body-color);
+  --bs-alert-link-color: var(--bs-body-color);
 }
 
-.alert-tertiary.alert-dismissible .btn-close {
-  background: #f5f9fe;
+.alert-tertiary {
+  --bs-alert-color: var(--bs-body-color);
+  --bs-alert-link-color: var(--bs-body-color);
 }
 
-.alert-accent.alert-dismissible .btn-close {
-  background: #e4dcff;
+.alert-accent {
+  --bs-alert-color: var(--bs-body-color);
+  --bs-alert-link-color: var(--bs-body-color);
+}
+
+.alert.alert-dismissible .btn-close {
+  background: var(--bs-alert-color);
+}
+
+.alert a:not(.btn) {
+  color: var(--bs-alert-link-color);
+}
+
+.alert > p:last-of-type {
+  margin-bottom: 0;
 }

@@ -1,0 +1,35 @@
+{#
+/**
+ * @file
+ * Theme override of a datetime form wrapper: its error looks like the one of a
+ * field.
+ *
+ * Available variables:
+ * - content: The fields for the date and the time.
+ * - title: The title of the form element.
+ * - title_attributes: HTML attributes for the title wrapper.
+ * - description: Description text for the form element.
+ * - description_attributes: HTML attributes for the description.
+ * - errors: (optional) Any errors for this form element, may not be set.
+ * - required: An indicator for whether the associated form element is required.
+ *
+ * @see \Drupal\Core\Datetime\DatePreprocess::preprocessDatetimeWrapper()
+ */
+#}
+{% set title_classes = required ? ['js-form-required', 'form-required'] : [] %}
+<div class="form-datetime">
+  {% if title %}
+    <h4{{ title_attributes.addClass(title_classes) }}>{{ title }}</h4>
+  {% endif %}
+  {{ content }}
+  {% if errors %}
+    <div class="invalid-feedback d-block mb-3">
+      {{ errors }}
+    </div>
+  {% endif %}
+  {% if description %}
+    <div{{ description_attributes }}>
+      {{ description }}
+    </div>
+  {% endif %}
+</div>

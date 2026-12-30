@@ -18,6 +18,8 @@ libraries:
 libraries-extend:
   better_exposed_filters/auto_submit:
     - vartheme_bs5/better-exposed-filters-auto-submit
+  core/drupal.message:
+    - vartheme_bs5/message
 
 ckeditor_stylesheets: false
 ckeditor5-stylesheets:

@@ -28,7 +28,8 @@
 
 {# Logic: class arrays. #}
 {% set bs_form_control = (bs_form_control ?? false) ? ['form-control'] : [] %}
-{% set classes = []|merge(bs_form_control)|merge(input_radio_utility_classes)|merge(size ? [size] : []) %}
+{% set is_invalid = attributes['aria-invalid']|default('') == 'true' %}
+{% set classes = []|merge(bs_form_control)|merge(input_radio_utility_classes)|merge(size ? [size] : [])|merge(is_invalid ? ['is-invalid'] : []) %}
 
 {# Logic: a form element of Drupal brings its own attributes, a component include does not. #}
 {% set attributes = attributes.addClass(classes).setAttribute('type', 'radio') %}

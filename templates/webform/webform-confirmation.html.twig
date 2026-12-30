@@ -1,0 +1,41 @@
+{#
+/**
+ * @file
+ * Theme override of a webform confirmation: the message is a success alert.
+ *
+ * Available variables:
+ * - attributes: HTML attributes for the wrapper.
+ * - progress: Progress bar.
+ * - message: Confirmation message.
+ * - back: Whether the link to the form is shown.
+ * - back_url: URL to the previous webform submission.
+ * - back_label: Text of the link.
+ * - back_attributes: HTML attributes for the link.
+ *
+ * @see template_preprocess_webform_confirmation()
+ */
+#}
+{{ attach_library('webform/webform.confirmation') }}
+{{ attach_library('vartheme_bs5/form-result') }}
+
+{{ progress }}
+
+<div{{ attributes.addClass('webform-confirmation') }}>
+  {% if message %}
+    {% embed 'vartheme_bs5:alert' with {
+      variant: 'success',
+      dismissible: false,
+      attributes: create_attribute({ class: ['webform-confirmation__message'] }),
+    } %}
+      {% block content %}
+        {{ message }}
+      {% endblock %}
+    {% endembed %}
+  {% endif %}
+
+  {% if back %}
+    <div class="webform-confirmation__back">
+      <a href="{{ back_url }}" rel="prev"{{ back_attributes }}>{{ back_label }}</a>
+    </div>
+  {% endif %}
+</div>
