@@ -6,8 +6,8 @@
   --bs-accordion-border-width: 0;
   --bs-accordion-border-radius: 0.25rem;
   --bs-accordion-inner-border-radius: 0.25rem;
-  --bs-accordion-btn-padding-x: 1.25rem;
-  --bs-accordion-btn-padding-y: 1rem;
+  --bs-accordion-btn-padding-x: 2rem;
+  --bs-accordion-btn-padding-y: 1.5rem;
   --bs-accordion-btn-color: var(--bs-body-color);
   --bs-accordion-btn-bg: transparent;
   --bs-accordion-btn-icon: url("data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27 fill=%27none%27 stroke=%27%23001d38%27 stroke-width=%271.5%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3e%3cpath d=%27m4.5 6 3.5 3.5 3.5-3.5%27/%3e%3c/svg%3e");
