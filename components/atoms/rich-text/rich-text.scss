@@ -1,0 +1,24 @@
+@import "../../defaults"; // Global component defaults.
+
+// Long text: its headings are one step smaller than those of the page.
+[data-component-id$=':rich-text'] {
+  h2 {
+    @include font-size($h3-font-size);
+  }
+
+  h3 {
+    @include font-size($h4-font-size);
+  }
+
+  h4 {
+    @include font-size($h5-font-size);
+  }
+
+  h2:not(:first-child) {
+    margin-top: $spacer * 3.75;
+  }
+
+  :is(h3, h4):not(:first-child) {
+    margin-top: $spacer * 2;
+  }
+}

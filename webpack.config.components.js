@@ -51,6 +51,8 @@ module.exports = {
     'pages/page/page': ['./components/pages/page/page.scss'],
     'atoms/button/button': ['./components/atoms/button/button.scss'],
     'atoms/badge/badge': ['./components/atoms/badge/badge.scss'],
+    'atoms/taxonomy/taxonomy': ['./components/atoms/taxonomy/taxonomy.scss'],
+    'atoms/rich-text/rich-text': ['./components/atoms/rich-text/rich-text.scss'],
     'atoms/divider-vertical/divider-vertical': ['./components/atoms/divider-vertical/divider-vertical.scss'],
     'organisms/nav-menu/nav-menu': ['./components/organisms/nav-menu/nav-menu.scss'],
     'organisms/user/user': ['./components/organisms/user/user.scss'],

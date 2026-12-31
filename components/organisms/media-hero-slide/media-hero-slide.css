@@ -121,7 +121,7 @@
 }
 
 .varbase-heroslider-media .node--type-varbase-heroslider-media .hero-slide-content {
-  padding: calc(1.5rem + 3vw);
+  padding: calc(2.0833333333rem + 2.2222222222vw);
 }
 
 @media (min-width: 1200px) {
@@ -135,7 +135,7 @@
   margin: 0;
   padding: 0;
   color: #fff;
-  font-size: calc(1.455rem + 2.46vw);
+  font-size: calc(1.9333333333rem + 1.8222222222vw);
 }
 
 @media (min-width: 1200px) {
@@ -148,7 +148,7 @@
 @media screen and (min-width: 576px) {
   .varbase-heroslider-media .node--type-varbase-heroslider-media .hero-slide-content .field--name-node-title h2,
   .varbase-heroslider-media .node--type-varbase-heroslider-media .hero-slide-content .field--name-node-title h3 {
-    font-size: calc(1.455rem + 2.46vw);
+    font-size: calc(1.9333333333rem + 1.8222222222vw);
   }
 }
 
@@ -162,7 +162,7 @@
 @media screen and (min-width: 768px) {
   .varbase-heroslider-media .node--type-varbase-heroslider-media .hero-slide-content .field--name-node-title h2,
   .varbase-heroslider-media .node--type-varbase-heroslider-media .hero-slide-content .field--name-node-title h3 {
-    font-size: calc(1.48125rem + 2.775vw);
+    font-size: calc(2.0208333333rem + 2.0555555556vw);
   }
 }
 
@@ -176,7 +176,7 @@
 @media screen and (min-width: 992px) {
   .varbase-heroslider-media .node--type-varbase-heroslider-media .hero-slide-content .field--name-node-title h2,
   .varbase-heroslider-media .node--type-varbase-heroslider-media .hero-slide-content .field--name-node-title h3 {
-    font-size: calc(1.48125rem + 2.775vw);
+    font-size: calc(2.0208333333rem + 2.0555555556vw);
   }
 }
 
@@ -190,7 +190,7 @@
 @media screen and (min-width: 1200px) {
   .varbase-heroslider-media .node--type-varbase-heroslider-media .hero-slide-content .field--name-node-title h2,
   .varbase-heroslider-media .node--type-varbase-heroslider-media .hero-slide-content .field--name-node-title h3 {
-    font-size: calc(1.48125rem + 2.775vw);
+    font-size: calc(2.0208333333rem + 2.0555555556vw);
   }
 }
 
@@ -223,7 +223,7 @@
 
 @media screen and (max-width: 576px) {
   .varbase-heroslider-media .node--type-varbase-heroslider-media .hero-slide-content {
-    padding: calc(1.5rem + 3vw) calc(2.0625rem + 9.75vw);
+    padding: calc(2.0833333333rem + 2.2222222222vw) calc(3.9583333333rem + 7.2222222222vw);
   }
 }
 

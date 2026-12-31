@@ -17,6 +17,17 @@
   background-color: unset !important;
 }
 
+// Texts are smaller on phones.
+@include media-breakpoint-down(md) {
+  :root {
+    --bs-body-font-size: 1rem;
+  }
+
+  .fs-5 {
+    font-size: 0.875rem !important;
+  }
+}
+
 // Have a margin between field groups in forms.
 .form-group {
   @include margin-bottom(1rem);
@@ -136,9 +147,17 @@ a {
 
 .bg-white,
 .bg-light,
+.bg-body,
+.bg-body-secondary,
+.bg-secondary,
+.bg-tertiary,
+.bg-accent,
+.bg-primary-subtle,
+.bg-secondary-subtle,
+.bg-light-subtle,
 [data-bs-theme="light"] {
-  --bs-emphasis-color: var(--bs-black);
-  --bs-emphasis-color-rgb: #{to-rgb($black)};
+  --bs-emphasis-color: #{$body-emphasis-color};
+  --bs-emphasis-color-rgb: #{to-rgb($body-emphasis-color)};
 }
 
 // Secondary is a light color, so the text on its tint takes the body color.

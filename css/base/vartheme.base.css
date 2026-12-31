@@ -5,6 +5,16 @@ em.placeholder {
   background-color: unset !important;
 }
 
+@media (max-width: 767.98px) {
+  :root {
+    --bs-body-font-size: 1rem;
+  }
+
+  .fs-5 {
+    font-size: 0.875rem !important;
+  }
+}
+
 .form-group {
   margin-bottom: 1rem;
 }
@@ -101,9 +111,17 @@ a {
 
 .bg-white,
 .bg-light,
+.bg-body,
+.bg-body-secondary,
+.bg-secondary,
+.bg-tertiary,
+.bg-accent,
+.bg-primary-subtle,
+.bg-secondary-subtle,
+.bg-light-subtle,
 [data-bs-theme="light"] {
-  --bs-emphasis-color: var(--bs-black);
-  --bs-emphasis-color-rgb: 0, 0, 0;
+  --bs-emphasis-color: #212529;
+  --bs-emphasis-color-rgb: 33, 37, 41;
 }
 
 .list-group-item-secondary {

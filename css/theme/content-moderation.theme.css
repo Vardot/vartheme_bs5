@@ -10,7 +10,7 @@
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
-  margin-inline-end: calc(1.625rem + 4.5vw);
+  margin-inline-end: calc(2.5rem + 3.3333333333vw);
 }
 
 @media (min-width: 1200px) {
@@ -121,7 +121,7 @@
 
   #edit-moderation-state-wrapper .entity-moderation-form__item input#edit-submit,
   #content-moderation-entity-moderation-form .entity-moderation-form__item input#edit-submit {
-    margin: calc(1.295rem + 0.54vw) calc(1.325rem + 0.9vw) 0;
+    margin: calc(1.4rem + 0.4vw) calc(1.5rem + 0.6666666667vw) 0;
   }
 }
 
@@ -136,7 +136,7 @@
   [dir="rtl"] #edit-moderation-state-wrapper,
   [dir="rtl"] #content-moderation-entity-moderation-form {
     margin-right: 0;
-    margin-left: calc(1.625rem + 4.5vw);
+    margin-left: calc(2.5rem + 3.3333333333vw);
   }
 }
 

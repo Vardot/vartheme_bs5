@@ -3,7 +3,7 @@
 }
 
 #auth-box {
-  padding: calc(1.29375rem + 0.525vw) 0 0;
+  padding: calc(1.3958333333rem + 0.3888888889vw) 0 0;
 }
 
 @media (min-width: 1200px) {
@@ -27,7 +27,7 @@
 }
 
 #auth-box #bottom-part {
-  padding: calc(1.325rem + 0.9vw) 0 0;
+  padding: calc(1.5rem + 0.6666666667vw) 0 0;
   font-size: 0.75rem;
 }
 
@@ -46,7 +46,7 @@
 }
 
 .separator {
-  margin: calc(1.325rem + 0.9vw) 0;
+  margin: calc(1.5rem + 0.6666666667vw) 0;
 }
 
 @media (min-width: 1200px) {
@@ -70,7 +70,7 @@
 }
 
 .separator .separator-text {
-  margin: 0 calc(1.425rem + 2.1vw);
+  margin: 0 calc(1.8333333333rem + 1.5555555556vw);
 }
 
 @media (min-width: 1200px) {

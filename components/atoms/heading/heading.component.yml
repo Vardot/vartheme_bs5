@@ -36,6 +36,7 @@ props:
         - display-4
         - display-5
         - display-6
+        - display-numbers
       'meta:enum':
         h1: "Heading size: H1"
         h2: "Heading size: H2"
@@ -49,6 +50,7 @@ props:
         display-4: "Display 4"
         display-5: "Display 5"
         display-6: "Display 6"
+        display-numbers: "Numbers"
     text_color:
       type: string
       title: Text color

@@ -1,0 +1,27 @@
+@import "../../defaults"; // Global component defaults.
+
+.taxonomy {
+  --bs-badge-padding-y: 0.3125rem;
+
+  letter-spacing: 0.08em;
+
+  // Arabic letters are joined: no space between them.
+  [dir="rtl"] & {
+    letter-spacing: normal;
+  }
+}
+
+@mixin taxonomy-sm {
+  --bs-badge-padding-y: 0.25rem;
+  --bs-badge-font-size: 0.625rem;
+}
+
+.taxonomy-sm {
+  @include taxonomy-sm;
+}
+
+@include media-breakpoint-down(md) {
+  .taxonomy {
+    @include taxonomy-sm;
+  }
+}

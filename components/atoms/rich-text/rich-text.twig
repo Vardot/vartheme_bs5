@@ -96,7 +96,7 @@
 {% endif %}
 
 {# Print the HTML. #}
-<div>
+<div{{ attributes }}>
   {% if render_raw %}
     {{ output|raw }}
   {% else %}
