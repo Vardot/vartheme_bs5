@@ -91,8 +91,8 @@ On phones the content is always at the bottom.
 
 - The background image layer is only rendered when a `media` source is resolved; it is decorative (`aria-hidden="true"`) and rendered through `vartheme_bs5:image` with `object-fit-cover` and eager loading.
 - The media source is normalized from a string or iterable value (`url`, `uri`, or `value`).
-- `height: large` applies `py-5 py-lg-6`; `ribbon` applies `py-4 py-lg-5`.
+- `height: ribbon` is a tall band on phones and at least 25rem high from `md` up. `large` leaves more space above and below the text.
 - The section carries `text-bg-dark` by default, so light content sits well over the overlay.
-- `overlay_bg: gradient` keeps white text readable (4.5:1) on any picture. From `lg` up the text stays in the dark half; below it, and with `hero-center`, the whole picture is dark. In right-to-left languages the dark part is on the right.
+- `overlay_bg: gradient` is dark under the text and clear at the other side: from `lg` up at the start side, below it at the bottom. Choose a picture that is not bright behind the end of the text. In right-to-left languages the dark part is on the right.
 - `container_type: none` removes the inner container class while keeping the content wrapper.
 - The boolean prop `bg_edge2edge` arrives as a real boolean from SDC; only a presence fallback is applied in the template.

@@ -60,8 +60,10 @@
  #}
 {% set is_gradient = overlay_bg_class == 'gradient' %}
 {% set overlay_classes = is_gradient ? ['media-banner__overlay'] : [overlay_bg_class, overlay_opacity_class] %}
+{% set has_side_gradient = is_gradient and not center_mode %}
 
-{% set banner_spacing_classes = banner_height == 'large' ? ['py-5', 'py-lg-6'] : ['py-4', 'py-lg-5'] %}
+{# Logic: beside a gradient the text takes seven of the twelve columns. #}
+{% set content_width_classes = has_side_gradient and content_width_class == 'w-100' ? ['col-12', 'col-lg-7'] : [content_width_class] %}
 
 {# Logic: normalize the media source from a string or iterable value. #}
 {% set media_src = '' %}
@@ -90,13 +92,14 @@
   'overflow-hidden',
   'px-0',
   'text-bg-dark',
-  is_gradient and not center_mode ? 'media-banner--gradient' : '',
+  has_side_gradient ? 'media-banner--gradient' : '',
+  banner_height == 'large' ? 'media-banner--large' : '',
   vertical_align_class,
   is_bg_edge2edge ? 'bg-edge2edge' : '',
   padding_start != 'none' ? padding_start : '',
   padding_end != 'none' ? padding_end : '',
   radius_class,
-]|merge(banner_spacing_classes)) %}
+]) %}
 
 {% set media_layer_attributes = create_attribute().addClass([
   'position-absolute',
@@ -129,8 +132,7 @@
 
 {% set content_width_attributes = create_attribute().addClass([
   'media-banner__content',
-  content_width_class,
-]) %}
+]|merge(content_width_classes)) %}
 
 {# Print the HTML. #}
 <section{{ attributes }}>

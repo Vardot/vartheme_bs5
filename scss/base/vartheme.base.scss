@@ -1138,6 +1138,40 @@ footer.footer {
   }
 }
 
+// The title and the closing button of a section.
+.sdc-section__header {
+  margin-bottom: $spacer * 2;
+}
+
+.sdc-section__footer {
+  margin-top: $spacer * 2;
+}
+
+// The title and the picture of a card show that it is a link.
+:is([data-component-id$=':card-impressed'], [data-component-id$=':card-featured']):has(> .stretched-link) {
+  img {
+    transition: transform 0.3s ease-out;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  &:hover {
+    :is(h1, h2, h3, h4, h5, h6) {
+      color: var(--bs-primary);
+    }
+
+    img {
+      transform: scale(1.08);
+    }
+  }
+}
+
+[data-component-id$=':card-featured']:has(> .stretched-link) .card-body > :is(h2, h3, h4, h5, h6):not(:last-child) {
+  margin-bottom: $spacer;
+}
+
 // The cards on a tag page do not touch each other.
 .view-taxonomy-term .views-row + .views-row {
   margin-block-start: $spacer * 1.5;

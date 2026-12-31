@@ -1114,6 +1114,36 @@ footer.footer hr {
   flex: 0 0 100%;
 }
 
+.sdc-section__header {
+  margin-bottom: 2rem;
+}
+
+.sdc-section__footer {
+  margin-top: 2rem;
+}
+
+:is([data-component-id$=":card-impressed"], [data-component-id$=":card-featured"]):has(> .stretched-link) img {
+  transition: transform 0.3s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is([data-component-id$=":card-impressed"], [data-component-id$=":card-featured"]):has(> .stretched-link) img {
+    transition: none;
+  }
+}
+
+:is([data-component-id$=":card-impressed"], [data-component-id$=":card-featured"]):has(> .stretched-link):hover :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--bs-primary);
+}
+
+:is([data-component-id$=":card-impressed"], [data-component-id$=":card-featured"]):has(> .stretched-link):hover img {
+  transform: scale(1.08);
+}
+
+[data-component-id$=":card-featured"]:has(> .stretched-link) .card-body > :is(h2, h3, h4, h5, h6):not(:last-child) {
+  margin-bottom: 1rem;
+}
+
 .view-taxonomy-term .views-row + .views-row {
   margin-block-start: 1.5rem;
 }
