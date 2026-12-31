@@ -1,7 +1,7 @@
 .alert {
   --bs-alert-bg: transparent;
-  --bs-alert-padding-x: 0.9375rem;
-  --bs-alert-padding-y: 0.9375rem;
+  --bs-alert-padding-x: 1rem;
+  --bs-alert-padding-y: 1rem;
   --bs-alert-margin-bottom: 1rem;
   --bs-alert-color: inherit;
   --bs-alert-border-color: transparent;
@@ -35,7 +35,7 @@
   position: absolute;
   z-index: 2;
   top: 0;
-  padding: 1.171875rem 0.9375rem;
+  padding: 1.25rem 1rem;
   inset-inline-end: 0;
 }
 
@@ -109,22 +109,24 @@
   --bs-alert-link-color: var(--bs-accent-text-emphasis);
 }
 
-.alert-dismissible .btn-close {
-  --bs-btn-close-opacity: 1;
+.alert {
+  font-size: 1rem;
+}
 
-  width: 0.75rem !important;
-  height: 0.75rem !important;
-  margin: 1.22rem !important;
-  padding: 0.225rem !important;
+.alert-dismissible .btn-close {
+  width: 1rem !important;
+  height: 1rem !important;
+  margin: 1rem 0.75rem !important;
+  padding: 0.25rem !important;
   background: none !important;
 }
 
 .alert-dismissible .btn-close::before {
   position: absolute;
   content: "";
-  background-color: var(--bs-alert-color);
+  background-color: var(--bs-dark);
   inset: 0;
-  mask: var(--bs-btn-close-bg) center/0.75rem no-repeat;
+  mask: var(--bs-btn-close-bg) center/0.5833rem no-repeat;
 }
 
 .alert-primary {

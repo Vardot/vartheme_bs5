@@ -34,6 +34,8 @@
 
   &:hover,
   &:focus {
+    --webshare-icon-color: var(--bs-dark);
+
     text-decoration: none;
     background: var(--webshare-button-bg-hover);
   }
@@ -46,17 +48,14 @@
 .webshare {
   // ── Sizing tokens (all derived from Bootstrap's $spacer = 1rem) ──
   --webshare-button-size: #{$spacer * 2.5};   // 40 px
-  --webshare-icon-size: #{$spacer * 1.5};     // 24 px — Figma node 9740:3621 social-btns/02 frame
+  --webshare-icon-size: #{$spacer};           // 16 px
   --webshare-gap: #{$spacer * 0.5};           // 8 px
   --webshare-heading-gap: #{$spacer};         // 16 px
 
   // ── Colour + surface tokens (Bootstrap CSS variables) ───────────
-  // Figma "brand/secondary" (#ebe8e5) has no exact Bootstrap default;
-  // map it to --bs-secondary-bg so themes that re-skin secondary
-  // surfaces propagate automatically.
-  --webshare-button-bg: var(--bs-secondary-bg);
-  --webshare-button-bg-hover: var(--bs-primary-bg-subtle);
-  --webshare-button-bg-active: var(--bs-primary-border-subtle);
+  --webshare-button-bg: var(--bs-secondary);
+  --webshare-button-bg-hover: #{$stone-600};
+  --webshare-button-bg-active: #{$stone-600};
   --webshare-button-color: var(--bs-body-color);
   --webshare-button-radius: #{$border-radius-sm};
   --webshare-button-shadow: none;
@@ -64,7 +63,7 @@
   // ── Heading typography (Bootstrap font variables) ───────────────
   --webshare-heading-color: var(--bs-body-color);
   --webshare-heading-font: var(--bs-body-font-family);
-  --webshare-heading-font-size: 1.125rem; // 18 px — Figma spec
+  --webshare-heading-font-size: 1rem;
   --webshare-heading-font-weight: #{$font-weight-bold};
   --webshare-heading-line-height: #{$line-height-base};
 

@@ -2,70 +2,75 @@
 @import "../../defaults";   // Global component defaults.
 
 // Override default bootstrap accordion variables.
-$accordion-padding-y: 0.9375rem;
-$accordion-padding-x: 0.9375rem;
-$accordion-border-width: 1px;
-$accordion-border-color: var(--bs-border-color);
-$accordion-border-radius: 0.125rem;
-$accordion-inner-border-radius: subtract($accordion-border-radius, $accordion-border-width) !default;
-
-// Design: $secondary-bg-subtle ($linen) bg, dark text, $secondary ($sand) hover bg, primary hover text.
+$accordion-padding-y: 1.5rem;
+$accordion-padding-x: 2rem;
+$accordion-color: var(--bs-body-color);
 $accordion-bg: var(--bs-secondary-bg-subtle);
+$accordion-border-width: 0;
+$accordion-border-radius: $border-radius-sm;
+$accordion-inner-border-radius: $border-radius-sm;
 
-$accordion-body-padding-y: $accordion-padding-y;
+$accordion-body-padding-y: 1rem;
 $accordion-body-padding-x: $accordion-padding-x;
 
-$accordion-button-padding-y: $accordion-padding-y;
-$accordion-button-padding-x: $accordion-padding-x;
-$accordion-button-active-bg: var(--bs-secondary-bg-subtle);
-$accordion-button-active-color: var(--bs-dark);
-
-$accordion-button-focus-border-color: var(--bs-border-color);
+$accordion-button-color: var(--bs-body-color);
+$accordion-button-bg: transparent;
+$accordion-button-active-color: var(--bs-body-color);
+$accordion-button-active-bg: transparent;
 $accordion-button-focus-box-shadow: none;
 
-$accordion-icon-width: 0.9375rem;
+$accordion-icon-width: 1rem;
+$accordion-icon-color: $navy-600;
+$accordion-button-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='#{$accordion-icon-color}' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><path d='m4.5 6 3.5 3.5 3.5-3.5'/></svg>");
+$accordion-button-active-icon: $accordion-button-icon;
 
 @import "../../../node_modules/bootstrap/scss/accordion";
 
-// Design overrides: secondary-subtle background, dark default text, secondary hover bg, primary hover text.
 .accordion {
-  .accordion-item {
-    margin-block-start: 1.25rem;
+  @include media-breakpoint-down(md) {
+    --bs-accordion-btn-padding-x: 1rem;
+    --bs-accordion-body-padding-x: 1rem;
+  }
 
-    &:first-of-type {
-      margin-block-start: 0;
+  // Every item is a box of its own.
+  .accordion-item {
+    border-radius: var(--bs-accordion-border-radius);
+    transition: $transition-base;
+    transition-property: background-color;
+
+    + .accordion-item {
+      margin-block-start: 1.25rem;
     }
 
-    &:not(:first-of-type) {
-      border-block-start: $accordion-border-width solid $accordion-border-color;
+    &:has(> .accordion-header > .accordion-button:is(:hover, :focus-visible)) {
+      --bs-accordion-bg: var(--bs-secondary);
     }
   }
 
   .accordion-button {
-    font-weight: 700;
-    background-color: var(--bs-secondary-bg-subtle);
-    color: var(--bs-dark);
-    box-shadow: none;
+    font-size: 1.25rem;
+    line-height: 1.35;
     text-align: start;
-
-    &,
-    &.collapsed,
-    &:not(.collapsed) {
-      background-color: var(--bs-secondary-bg-subtle);
-      color: var(--bs-dark);
-      box-shadow: none;
-    }
 
     &::after {
       margin-inline-start: auto;
     }
 
     &:hover,
-    &:focus,
-    &:active {
-      background-color: var(--bs-secondary);
+    &:focus-visible {
       color: var(--bs-primary);
-      box-shadow: none;
+    }
+
+    @include media-breakpoint-down(md) {
+      font-size: 1rem;
+    }
+  }
+
+  .accordion-body {
+    padding-block-end: 1.5rem;
+
+    @include media-breakpoint-down(md) {
+      font-size: 1rem;
     }
   }
 }

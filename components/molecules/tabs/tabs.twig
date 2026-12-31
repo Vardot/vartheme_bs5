@@ -91,7 +91,7 @@
   |merge(active_bg != 'default' ? ['tabs--active-bg-' ~ active_bg] : [])
   |merge(border_color != 'default' ? ['tabs--' ~ border_color] : [])
 %}
-{% set nav_classes = ['nav', 'nav-' ~ shape] %}
+{% set nav_classes = ['nav', 'nav-' ~ shape, 'gap-3'] %}
 {% set content_classes = ['tab-content']|merge(has_items ? ['mt-3'] : []) %}
 
 {# Logic: attributes. #}

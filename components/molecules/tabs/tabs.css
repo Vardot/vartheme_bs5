@@ -45,11 +45,16 @@
 }
 
 .tabs > .nav {
+  --bs-nav-link-padding-y: 0.75rem;
+  --bs-nav-link-padding-x: 1.5rem;
+  --bs-nav-link-font-size: 1rem;
+  --bs-nav-link-font-weight: 700;
   --bs-nav-link-color: var(--tabs-name-color, var(--bs-link-color));
-  --bs-nav-link-hover-color: var(--tabs-name-color, var(--bs-link-hover-color));
+  --bs-nav-link-hover-color: var(--tabs-name-color, var(--bs-link-color));
   --bs-nav-link-disabled-color: var(--tabs-name-color, var(--bs-body-color));
   --bs-nav-tabs-border-color: var(--tabs-border-color, var(--bs-border-color));
-  --bs-nav-tabs-link-hover-border-color: var(--bs-secondary-bg) var(--bs-secondary-bg) var(--bs-nav-tabs-border-color);
+  --bs-nav-tabs-border-radius: 0.25rem;
+  --bs-nav-tabs-link-hover-border-color: var(--bs-nav-tabs-border-color) var(--bs-nav-tabs-border-color) var(--bs-nav-link-color);
   --bs-nav-tabs-link-active-bg: var(--tabs-active-bg, var(--bs-body-bg));
   --bs-nav-tabs-link-active-color: var(--tabs-active-color, var(--bs-body-color));
   --bs-nav-tabs-link-active-border-color: var(--bs-nav-tabs-border-color) var(--bs-nav-tabs-border-color) var(--bs-nav-tabs-link-active-bg);
@@ -57,8 +62,20 @@
   --bs-nav-pills-link-active-color: var(--tabs-active-color, var(--tabs-pill-color, #fff));
 }
 
-.tabs > .nav > .nav-item > .disabled {
-  opacity: 0.65;
+.tabs > .nav > .nav-item > .nav-link {
+  line-height: 1.35;
+}
+
+.tabs > .nav > .nav-item > .nav-link.disabled {
+  opacity: 0.5;
+}
+
+.tabs > .nav-tabs > .nav-item > .nav-link:not(.active) {
+  border-color: var(--bs-nav-tabs-link-hover-border-color);
+}
+
+.tabs > .nav-tabs > .nav-item > .nav-link:not(.active).disabled {
+  border-color: var(--bs-nav-tabs-border-color);
 }
 
 .tabs > .tab-content:not(:has(> .active)) > .tab-pane:first-child {

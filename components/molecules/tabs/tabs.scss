@@ -75,11 +75,16 @@ $tabs-colors: map-merge(
   --tabs-border-color: initial;
 
   > .nav {
+    --bs-nav-link-padding-y: 0.75rem;
+    --bs-nav-link-padding-x: 1.5rem;
+    --bs-nav-link-font-size: 1rem;
+    --bs-nav-link-font-weight: #{$font-weight-bold};
     --bs-nav-link-color: var(--tabs-name-color, var(--bs-link-color));
-    --bs-nav-link-hover-color: var(--tabs-name-color, var(--bs-link-hover-color));
+    --bs-nav-link-hover-color: var(--tabs-name-color, var(--bs-link-color));
     --bs-nav-link-disabled-color: var(--tabs-name-color, var(--bs-body-color));
     --bs-nav-tabs-border-color: var(--tabs-border-color, var(--bs-border-color));
-    --bs-nav-tabs-link-hover-border-color: var(--bs-secondary-bg) var(--bs-secondary-bg) var(--bs-nav-tabs-border-color);
+    --bs-nav-tabs-border-radius: #{$border-radius-sm};
+    --bs-nav-tabs-link-hover-border-color: var(--bs-nav-tabs-border-color) var(--bs-nav-tabs-border-color) var(--bs-nav-link-color);
     --bs-nav-tabs-link-active-bg: var(--tabs-active-bg, var(--bs-body-bg));
     // Body text, because the emphasis color turns white on a dark section.
     --bs-nav-tabs-link-active-color: var(--tabs-active-color, var(--bs-body-color));
@@ -88,8 +93,21 @@ $tabs-colors: map-merge(
     --bs-nav-pills-link-active-color: var(--tabs-active-color, var(--tabs-pill-color, #{color-contrast($primary)}));
   }
 
-  > .nav > .nav-item > .disabled {
-    opacity: $btn-disabled-opacity;
+  > .nav > .nav-item > .nav-link {
+    line-height: 1.35;
+
+    &.disabled {
+      opacity: 0.5;
+    }
+  }
+
+  // Every closed tab has a line below it, in the color of its name.
+  > .nav-tabs > .nav-item > .nav-link:not(.active) {
+    border-color: var(--bs-nav-tabs-link-hover-border-color);
+
+    &.disabled {
+      border-color: var(--bs-nav-tabs-border-color);
+    }
   }
 
   // The first pane is open until tabs.js runs.

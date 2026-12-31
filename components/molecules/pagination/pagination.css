@@ -1,22 +1,22 @@
 .pagination {
-  --bs-pagination-padding-x: 0.75rem;
-  --bs-pagination-padding-y: 0.375rem;
-  --bs-pagination-font-size: 1.25rem;
-  --bs-pagination-color: var(--bs-link-color);
+  --bs-pagination-padding-x: 0.25rem;
+  --bs-pagination-padding-y: 0;
+  --bs-pagination-font-size: 0.875rem;
+  --bs-pagination-color: var(--bs-body-color);
   --bs-pagination-bg: transparent;
   --bs-pagination-border-width: 0;
   --bs-pagination-border-color: var(--bs-border-color);
-  --bs-pagination-border-radius: 0;
-  --bs-pagination-hover-color: var(--bs-link-hover-color);
+  --bs-pagination-border-radius: 0.25rem;
+  --bs-pagination-hover-color: var(--bs-primary);
   --bs-pagination-hover-bg: transparent;
   --bs-pagination-hover-border-color: var(--bs-border-color);
-  --bs-pagination-focus-color: var(--bs-dark-text-emphasis);
+  --bs-pagination-focus-color: var(--bs-primary);
   --bs-pagination-focus-bg: transparent;
   --bs-pagination-focus-box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
-  --bs-pagination-active-color: var(--bs-dark-text-emphasis);
-  --bs-pagination-active-bg: transparent;
+  --bs-pagination-active-color: var(--bs-tertiary);
+  --bs-pagination-active-bg: var(--bs-primary);
   --bs-pagination-active-border-color: #0d6efd;
-  --bs-pagination-disabled-color: var(--bs-secondary-color);
+  --bs-pagination-disabled-color: var(--bs-body-color);
   --bs-pagination-disabled-bg: transparent;
   --bs-pagination-disabled-border-color: var(--bs-border-color);
 
@@ -79,7 +79,7 @@
 }
 
 .page-item:not(:first-child) .page-link {
-  margin-inline-start: calc(-1 * var(--bs-border-width));
+  margin-inline-start: 0.25rem;
 }
 
 .page-item .page-link {
@@ -87,54 +87,49 @@
 }
 
 .pagination-lg {
-  --bs-pagination-padding-x: 1.5rem;
-  --bs-pagination-padding-y: 0.75rem;
+  --bs-pagination-padding-x: 0.75rem;
+  --bs-pagination-padding-y: 0.5rem;
   --bs-pagination-font-size: 1.125rem;
-  --bs-pagination-border-radius: var(--bs-border-radius-lg);
+  --bs-pagination-border-radius: 0.25rem;
 }
 
 .pagination-sm {
-  --bs-pagination-padding-x: 0.5rem;
-  --bs-pagination-padding-y: 0.25rem;
+  --bs-pagination-padding-x: 0.25rem;
+  --bs-pagination-padding-y: 0;
   --bs-pagination-font-size: 0.875rem;
-  --bs-pagination-border-radius: var(--bs-border-radius-sm);
+  --bs-pagination-border-radius: 0.25rem;
 }
 
-.pagination {
-  font-size: 1.25rem;
-  font-weight: 700;
+.page-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.75rem;
+  height: 1.75rem;
+  font-weight: 500;
+  line-height: 1.35;
 }
 
-.pagination .pager__item--previous a,
-.pagination .pager__item--next a {
-  color: var(--bs-dark);
-}
-
-.pagination .pager__item--previous a:hover,
-.pagination .pager__item--next a:hover {
-  color: var(--bs-link-hover-color);
-}
-
-.pagination .pager__item--ellipsis a,
-.pagination .pager__item--ellipsis .page-link {
-  color: var(--bs-link-color);
-}
-
-.pagination .pager__item--ellipsis a:hover,
-.pagination .pager__item--ellipsis .page-link:hover {
-  color: var(--bs-link-hover-color);
-}
-
-[data-bs-theme="dark"] .pagination .pager__item--previous a,
-[data-bs-theme="dark"] .pagination .pager__item--next a {
-  color: var(--bs-light);
+.page-link .bi {
+  text-align: center;
+  font-family: bootstrap-icons;
+  font-size: 0.625rem;
+  font-weight: 400;
+  line-height: 1;
+  -webkit-text-stroke: 0.065em;
 }
 
 .pagination-sm .page-link {
-  font-size: 0.875rem;
+  font-size: 0.75rem;
 }
 
 .pagination-lg .page-link {
-  padding: 1.125rem;
-  font-size: 1.25rem;
+  min-width: 2.75rem;
+  height: 2.75rem;
+}
+
+.pager__item--previous .page-link:hover,
+.pager__item--next .page-link:hover {
+  color: var(--bs-white);
+  background-color: var(--bs-dark);
 }

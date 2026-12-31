@@ -33,8 +33,8 @@
 
 {# Logic: color style mapped to text and border utilities. #}
 {% set type_classes = type == 'light'
-  ? ['text-white', 'border-light']
-  : ['text-dark', 'border-secondary'] %}
+  ? ['text-white', 'border-secondary']
+  : ['text-body', 'border-primary'] %}
 
 {% set blockquote_classes = [
   'blockquote',
@@ -44,13 +44,12 @@
   'w-100',
   'border-start',
   'border-2',
-  'ps-4',
-  'gap-2',
+  'gap-3',
 ]|merge(type_classes) %}
 
-{% set p_classes = ['mb-0', 'fst-italic', 'fw-bold', 'fs-4'] %}
+{% set p_classes = ['mb-0', 'font-monospace', 'fst-italic', 'fw-medium'] %}
 {% set footer_classes = ['mb-0'] %}
-{% set cite_classes = ['d-block', 'fst-normal', 'fw-normal', 'fs-6', 'mb-0'] %}
+{% set cite_classes = ['d-block', 'fst-normal', 'fw-normal', 'fs-5', 'mb-0'] %}
 
 {# Logic: per-region attributes objects for the structural wrappers. #}
 {% set attributes = attributes.addClass(blockquote_classes) %}

@@ -3,23 +3,23 @@
   --bs-accordion-bg: var(--bs-secondary-bg-subtle);
   --bs-accordion-transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out, border-radius 0.15s ease;
   --bs-accordion-border-color: var(--bs-border-color);
-  --bs-accordion-border-width: 1px;
-  --bs-accordion-border-radius: 0.125rem;
-  --bs-accordion-inner-border-radius: calc(var(--bs-border-radius) - (var(--bs-border-width)));
-  --bs-accordion-btn-padding-x: 0.9375rem;
-  --bs-accordion-btn-padding-y: 0.9375rem;
+  --bs-accordion-border-width: 0;
+  --bs-accordion-border-radius: 0.25rem;
+  --bs-accordion-inner-border-radius: 0.25rem;
+  --bs-accordion-btn-padding-x: 1.25rem;
+  --bs-accordion-btn-padding-y: 1rem;
   --bs-accordion-btn-color: var(--bs-body-color);
-  --bs-accordion-btn-bg: var(--bs-accordion-bg);
-  --bs-accordion-btn-icon: url("data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27 fill=%27none%27 stroke=%27%23212529%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3e%3cpath d=%27m2 5 6 6 6-6%27/%3e%3c/svg%3e");
-  --bs-accordion-btn-icon-width: 0.9375rem;
+  --bs-accordion-btn-bg: transparent;
+  --bs-accordion-btn-icon: url("data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27 fill=%27none%27 stroke=%27%23001d38%27 stroke-width=%271.5%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3e%3cpath d=%27m4.5 6 3.5 3.5 3.5-3.5%27/%3e%3c/svg%3e");
+  --bs-accordion-btn-icon-width: 1rem;
   --bs-accordion-btn-icon-transform: rotate(-180deg);
   --bs-accordion-btn-icon-transition: transform 0.2s ease-in-out;
-  --bs-accordion-btn-active-icon: url("data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27 fill=%27none%27 stroke=%27%23001d38%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3e%3cpath d=%27m2 5 6 6 6-6%27/%3e%3c/svg%3e");
+  --bs-accordion-btn-active-icon: url("data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27 fill=%27none%27 stroke=%27%23001d38%27 stroke-width=%271.5%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3e%3cpath d=%27m4.5 6 3.5 3.5 3.5-3.5%27/%3e%3c/svg%3e");
   --bs-accordion-btn-focus-box-shadow: none;
-  --bs-accordion-body-padding-x: 0.9375rem;
-  --bs-accordion-body-padding-y: 0.9375rem;
-  --bs-accordion-active-color: var(--bs-dark);
-  --bs-accordion-active-bg: var(--bs-secondary-bg-subtle);
+  --bs-accordion-body-padding-x: 2rem;
+  --bs-accordion-body-padding-y: 1rem;
+  --bs-accordion-active-color: var(--bs-body-color);
+  --bs-accordion-active-bg: transparent;
 }
 
 .accordion-button {
@@ -151,32 +151,31 @@
   --bs-accordion-btn-active-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='rgb%2843.0588235294%, 65.8823529412%, 99.5294117647%%29'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708'/%3e%3c/svg%3e");
 }
 
+@media (max-width: 767.98px) {
+  .accordion {
+    --bs-accordion-btn-padding-x: 1rem;
+    --bs-accordion-body-padding-x: 1rem;
+  }
+}
+
 .accordion .accordion-item {
+  transition: all 0.2s ease-in-out;
+  transition-property: background-color;
+  border-radius: var(--bs-accordion-border-radius);
+}
+
+.accordion .accordion-item + .accordion-item {
   margin-block-start: 1.25rem;
 }
 
-.accordion .accordion-item:first-of-type {
-  margin-block-start: 0;
-}
-
-.accordion .accordion-item:not(:first-of-type) {
-  border-block-start: 1px solid var(--bs-border-color);
+.accordion .accordion-item:has(> .accordion-header > .accordion-button:is(:hover, :focus-visible)) {
+  --bs-accordion-bg: var(--bs-secondary);
 }
 
 .accordion .accordion-button {
   text-align: start;
-  color: var(--bs-dark);
-  background-color: var(--bs-secondary-bg-subtle);
-  box-shadow: none;
-  font-weight: 700;
-}
-
-.accordion .accordion-button,
-.accordion .accordion-button.collapsed,
-.accordion .accordion-button:not(.collapsed) {
-  color: var(--bs-dark);
-  background-color: var(--bs-secondary-bg-subtle);
-  box-shadow: none;
+  font-size: 1.25rem;
+  line-height: 1.35;
 }
 
 .accordion .accordion-button::after {
@@ -184,11 +183,24 @@
 }
 
 .accordion .accordion-button:hover,
-.accordion .accordion-button:focus,
-.accordion .accordion-button:active {
+.accordion .accordion-button:focus-visible {
   color: var(--bs-primary);
-  background-color: var(--bs-secondary);
-  box-shadow: none;
+}
+
+@media (max-width: 767.98px) {
+  .accordion .accordion-button {
+    font-size: 1rem;
+  }
+}
+
+.accordion .accordion-body {
+  padding-block-end: 1.5rem;
+}
+
+@media (max-width: 767.98px) {
+  .accordion .accordion-body {
+    font-size: 1rem;
+  }
 }
 
 .accordion-body--canvas {

@@ -130,16 +130,48 @@ h6:where(:lang(en)),
 }
 
 // A quote written in the editor looks like the Blockquote component.
+.blockquote,
 blockquote:not([class]) {
-  padding-inline-start: $spacer * 1.5;
-  border-inline-start: 2px solid var(--bs-secondary);
-  font-size: 1.25em;
+  padding-inline-start: $spacer * 2;
+}
+
+blockquote:not([class]) {
+  @include font-size($blockquote-font-size);
+
+  border-inline-start: ($spacer * 0.125) solid var(--bs-primary);
+  font-family: $font-family-monospace;
   font-weight: 500;
   font-style: italic;
 
   > :last-child {
     margin-bottom: 0;
   }
+}
+
+// Tables: smaller text, and a background for the header.
+.table {
+  font-size: 1rem;
+
+  > thead {
+    --bs-table-bg: var(--bs-secondary-bg-subtle);
+  }
+}
+
+@each $variant, $value in $table-variants {
+  .table-#{$variant} > thead {
+    --bs-table-bg: inherit;
+  }
+}
+
+// The size "Numbers" of a heading.
+.display-numbers {
+  font-family: $font-family-monospace;
+  font-weight: 500;
+}
+
+// The dots of a list.
+ul > li::marker {
+  color: var(--bs-primary);
 }
 
 // Change Underline offset for inline links.

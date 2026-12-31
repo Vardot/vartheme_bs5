@@ -1,72 +1,69 @@
-
 @import "../../defaults";   // Global component defaults.
 
 // Override default bootstrap pagination variables.
-$pagination-font-size: 1.25rem;
+$pagination-padding-y: 0;
+$pagination-padding-x: 0.25rem;
+$pagination-font-size: $font-size-sm;
+$pagination-color: var(--bs-body-color);
 $pagination-bg: transparent;
-$pagination-focus-bg: transparent;
-$pagination-disabled-bg: transparent;
-$pagination-hover-bg: transparent;
-$pagination-active-bg: transparent;
-$pagination-border-radius: 0;
 $pagination-border-width: 0;
+$pagination-border-radius: $border-radius-sm;
+$pagination-margin-start: 0.25rem;
 
-$pagination-focus-color: var(--bs-dark-text-emphasis);
-$pagination-active-color: var(--bs-dark-text-emphasis);
+$pagination-hover-color: var(--bs-primary);
+$pagination-hover-bg: transparent;
+
+$pagination-focus-color: var(--bs-primary);
+$pagination-focus-bg: transparent;
+
+$pagination-active-color: var(--bs-tertiary);
+$pagination-active-bg: var(--bs-primary);
+
+$pagination-disabled-color: var(--bs-body-color);
+$pagination-disabled-bg: transparent;
+
+$pagination-padding-y-sm: 0;
+$pagination-padding-x-sm: 0.25rem;
+$pagination-border-radius-sm: $border-radius-sm;
+
+$pagination-padding-y-lg: 0.5rem;
+$pagination-padding-x-lg: 0.75rem;
+$pagination-border-radius-lg: $border-radius-sm;
 
 @import "../../../node_modules/bootstrap/scss/pagination";
 
-// Change default bootstrap pagination style.
-.pagination {
-  font-size: 1.25rem;
-  font-weight: 700;
+// Every page is a square of 1.75rem, or wider when its text is.
+.page-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.75rem;
+  height: 1.75rem;
+  font-weight: 500;
+  line-height: 1.35;
 
-  .pager__item--previous,
-  .pager__item--next {
-    a {
-      color: var(--bs-dark);
-
-      &:hover {
-        color: var(--bs-link-hover-color);
-      }
-    }
-  }
-
-  .pager__item--ellipsis {
-    a,
-    .page-link {
-      color: var(--bs-link-color);
-      &:hover {
-        color: var(--bs-link-hover-color);
-      }
-    }
-  }
-
-
-}
-
-@if $enable-dark-mode {
-  @include color-mode(dark) {
-    .pagination { 
-      .pager__item--previous,
-      .pager__item--next {
-        a {
-          color: var(--bs-light);
-        }
-      }
-    }
+  .bi {
+    @include chevron;
   }
 }
 
 .pagination-sm {
   .page-link {
-    font-size: 0.875rem;
+    font-size: 0.75rem;
   }
 }
 
 .pagination-lg {
   .page-link {
-    font-size: 1.25rem;
-    padding: 1.125rem;
+    min-width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+
+.pager__item--previous,
+.pager__item--next {
+  .page-link:hover {
+    color: var(--bs-white);
+    background-color: var(--bs-dark);
   }
 }

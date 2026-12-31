@@ -12,3 +12,13 @@
 .row > :has(> .divider-vertical) {
   align-self: stretch;
 }
+
+[data-component-id$=":date"] + .divider-vertical {
+  align-self: center;
+  height: 0.5625rem;
+  min-height: 0;
+}
+
+[data-component-id$=":date"] + .divider-vertical:last-child {
+  display: none;
+}
