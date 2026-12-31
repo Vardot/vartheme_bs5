@@ -113,22 +113,6 @@ body.user-logged-in {
   }
 }
 
-// Title case is an English style; other languages keep their own spelling.
-h1:where(:lang(en)),
-.h1:where(:lang(en)),
-h2:where(:lang(en)),
-.h2:where(:lang(en)),
-h3:where(:lang(en)),
-.h3:where(:lang(en)),
-h4:where(:lang(en)),
-.h4:where(:lang(en)),
-h5:where(:lang(en)),
-.h5:where(:lang(en)),
-h6:where(:lang(en)),
-.h6:where(:lang(en)) {
-  text-transform: capitalize;
-}
-
 // A quote written in the editor looks like the Blockquote component.
 .blockquote,
 blockquote:not([class]) {

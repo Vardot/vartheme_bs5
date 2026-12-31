@@ -81,21 +81,6 @@ body.user-logged-in .btn .hidden-anonymous {
   display: inline-block !important;
 }
 
-h1:where(:lang(en)),
-.h1:where(:lang(en)),
-h2:where(:lang(en)),
-.h2:where(:lang(en)),
-h3:where(:lang(en)),
-.h3:where(:lang(en)),
-h4:where(:lang(en)),
-.h4:where(:lang(en)),
-h5:where(:lang(en)),
-.h5:where(:lang(en)),
-h6:where(:lang(en)),
-.h6:where(:lang(en)) {
-  text-transform: capitalize;
-}
-
 .blockquote,
 blockquote:not([class]) {
   padding-inline-start: 2rem;
