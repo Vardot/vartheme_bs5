@@ -740,6 +740,7 @@ footer.footer {
       justify-content: center;
       width: 1.5rem;
       height: 1.5rem;
+      padding: 0 !important;
       color: var(--bs-primary);
       font-size: 0 !important;
       line-height: 0 !important;
@@ -1096,6 +1097,10 @@ footer.footer {
 .iti__selected-dial-code {
   order: 1;
   font-size: $input-font-size;
+}
+
+.iti__country-list .iti__dial-code {
+  color: var(--bs-secondary-color);
 }
 
 .iti__arrow {
