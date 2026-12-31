@@ -703,6 +703,7 @@ footer.footer .block-system-menu-blocksocial-media-menu li.nav-item > a {
   justify-content: center;
   width: 1.5rem;
   height: 1.5rem;
+  padding: 0 !important;
   text-decoration: none;
   letter-spacing: -9999px !important;
   color: var(--bs-primary);
@@ -1065,6 +1066,10 @@ footer.footer hr {
 .iti__selected-dial-code {
   order: 1;
   font-size: 0.875rem;
+}
+
+.iti__country-list .iti__dial-code {
+  color: var(--bs-secondary-color);
 }
 
 .iti__arrow {
