@@ -440,11 +440,24 @@ a {
 // (bg-primary + text-white via page_region YAML). Override --bs-primary-rgb here
 // so the section's `bg-primary` paints in the Vardot dark blue per Figma.
 footer.footer {
-  // Footer outer padding: 80px top, 60px bottom (Figma padding/footer).
-  padding-block: 3rem 0rem;
+  // The space between the page and its footer.
+  padding-block: 3rem 0;
 
+  // With the paddings of the sections: 5rem above and between the rows, 3.75rem
+  // below them.
+  .sdc-section__inner {
+    padding-block-start: 2rem;
+  }
+
+  section + section .sdc-section__inner {
+    padding-block: 2.5rem 2.25rem;
+  }
+
+  // On phones the logo stands above the menus, and the note above the links.
   @include media-breakpoint-down(md) {
-    padding-block: 2.5rem 2rem;
+    .row > :has(.footer-logo-wrapper, .copyright-text) {
+      order: -1;
+    }
   }
 
   // The main-menu template wraps in <nav class="navbar navbar-expand-lg">
@@ -475,9 +488,16 @@ footer.footer {
     }
   }
 
-  .footer-tagline {
-    font-size: 1.125rem;
-    line-height: 1.7;
+  .footer-tagline,
+  .copyright-text,
+  .block-system-menu-blockfooter .nav-link {
+    color: var(--bs-body-color);
+    font-size: 1rem;
+    line-height: 1.5;
+
+    @include media-breakpoint-down(md) {
+      font-size: 0.875rem;
+    }
   }
 
   .footer-tagline a {
@@ -493,7 +513,7 @@ footer.footer {
   // Invert the white logo image sitting inside the html-code block.
   .footer-logo-image {
     width: auto;
-    height: 1.875rem;
+    height: 2rem;
   }
 
   // Sitemap menu: stacked vertical list, right-aligned column (matches
@@ -566,22 +586,17 @@ footer.footer {
   .block-system-menu-blockfooter ul.nav {
     flex-direction: row;
     flex-wrap: wrap;
-    gap: 0.9375rem;
+    gap: 1rem;
   }
 
-  .block-system-menu-blockfooter .nav-item a.nav-link {
+  .block-system-menu-blockfooter .nav-link {
     padding: 0;
-    color: var(--bs-emphasis-color);
     font-weight: 400;
-    font-size: 0.875rem;
-    line-height: 1.4;
-    text-decoration: none;
-  }
 
-  .block-system-menu-blockfooter .nav-item a.nav-link:hover,
-  .block-system-menu-blockfooter .nav-item a.nav-link:focus,
-  .block-system-menu-blockfooter .nav-item a.nav-link:active {
-    text-decoration: underline;
+    &:hover,
+    &:focus-visible {
+      @include menu-link-line;
+    }
   }
 
   // Footer sitemap menu (`secondary`): two grouped columns
@@ -599,8 +614,13 @@ footer.footer {
     // Each root item is a column.
     > .block__content > ul.nav.level-1 > li.nav-item {
       display: flex;
+      flex: 0 1 16.3125rem;
       flex-direction: column;
       min-width: 0;
+
+      @include media-breakpoint-down(md) {
+        flex-basis: 100%;
+      }
     }
 
     // no dropdown affordance.
@@ -612,6 +632,10 @@ footer.footer {
       font-size: 1.25rem;
       line-height: 1.5;
       pointer-events: none; // heading, not interactive
+
+      @include media-breakpoint-down(md) {
+        font-size: 1.125rem;
+      }
 
       &::after {
         display: none; // drop dropdown chevron
@@ -640,7 +664,7 @@ footer.footer {
       padding: 0;
       color: var(--bs-body-color);
       font-weight: 400;
-      font-size: 1.125rem;
+      font-size: var(--bs-body-font-size);
       line-height: 1.5;
       white-space: nowrap;
       text-decoration: none;
@@ -653,8 +677,8 @@ footer.footer {
         bottom: 0;
         left: 0;
         width: 100%;
-        height: 0.05em;
-        background: currentcolor;
+        height: var(--bs-border-width);
+        background: var(--bs-primary);
         border-radius: $border-radius-pill;
         transform: scaleX(0);
         transform-origin: right;
@@ -664,7 +688,7 @@ footer.footer {
       &:hover,
       &:focus,
       &:active {
-        color: var(--bs-primary);
+        color: var(--bs-body-color);
         text-decoration: none;
         background: transparent;
       }
@@ -677,22 +701,23 @@ footer.footer {
     }
   }
 
-  // Social media menu - 30px rounded icon targets.
+  // Social media menu: icons in boxes of 1.5rem.
   .block-system-menu-blocksocial-media-menu {
+    margin-block-start: 2.5rem;
+
     .navbar-nav,
     ul.nav {
       flex-direction: row;
-      gap: 0.9375rem;
+      gap: 0.5rem;
     }
 
     li.nav-item > a {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 1.875rem;
-      height: 1.875rem;
-      // Darkened primary ($blue-600) for WCAG 2.1 AA on light footer sections.
-      color: shade-color($primary, 20%);
+      width: 1.5rem;
+      height: 1.5rem;
+      color: var(--bs-primary);
       font-size: 0 !important;
       line-height: 0 !important;
       letter-spacing: -9999px !important;
@@ -701,7 +726,6 @@ footer.footer {
       &::before {
         display: inline-block;
         margin: 0;
-        color: shade-color($primary, 20%);
         font-size: 1.125rem;
         letter-spacing: normal;
       }
@@ -718,18 +742,10 @@ footer.footer {
     }
   }
 
-  // Copyright line - small body font at bottom right.
-  .copyright-text {
-    color: var(--bs-emphasis-color);
-    font-size: 0.875rem;
-    line-height: 1.4;
-
-    // Powered-by Vardot wordmark sits inline with the text; height is set in
-    // em so it scales with the copyright font-size and stays on the same line.
-    .powered-by-vardot-logo {
-      width: auto;
-      height: 0.875em;
-    }
+  // The logo of the note is as high as its text.
+  .powered-by-vardot-logo {
+    width: auto;
+    height: 1em;
   }
 
   // Separator between top and bottom footer rows is rendered by a dedicated
