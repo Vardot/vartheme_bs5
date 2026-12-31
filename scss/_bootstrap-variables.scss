@@ -207,6 +207,32 @@ $carousel-control-next-icon-bg: url("data:image/svg+xml,<svg xmlns='http://www.w
 
 $carousel-transition-duration: .6s !default;
 
+// Override the default form variables.
+$input-padding-y: 0.6875rem;
+$input-padding-x: 0.75rem;
+$input-font-size: $font-size-sm;
+$input-focus-border-color: var(--bs-primary);
+$input-focus-box-shadow: none;
+$input-placeholder-color: $subtle-text;
+$input-disabled-bg: var(--bs-secondary-bg-subtle);
+
+$form-label-font-size: 1rem;
+$form-text-margin-top: 0.5rem;
+$form-text-font-size: 0.75rem;
+$form-text-color: $subtle-text;
+
+$form-check-input-width: 1rem;
+$form-check-min-height: 1.5rem;
+$form-check-padding-start: 1.75rem;
+$form-check-input-border-radius: $border-radius-sm;
+$form-check-input-focus-border: var(--bs-primary);
+$form-check-input-focus-box-shadow: none;
+
+$form-switch-focus-color: #0D6EFD;
+
+$form-select-bg-size: 1rem 0.75rem;
+$form-select-indicator-color: $navy-600;
+
 // The border of a valid and of an invalid field is light, their icon is strong.
 $form-valid-border-color: var(--bs-success-border-subtle);
 $form-invalid-border-color: var(--bs-danger-border-subtle);

@@ -58,11 +58,11 @@ html {
   }
 }
 
-// A focused field has a solid line and a soft ring in the color of its state.
+// The border of a focused field has the strong color of its state.
 @mixin focus-field($name) {
   border-color: var(--bs-#{$name});
   outline: 0;
-  box-shadow: 0 0 0 1px var(--bs-#{$name}), 0 0 0 ($spacer * 0.25) rgba(var(--bs-#{$name}-rgb), 0.25);
+  box-shadow: none;
 }
 
 :root .form-control:focus,
