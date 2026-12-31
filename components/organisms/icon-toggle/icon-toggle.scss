@@ -46,6 +46,7 @@
   --icon-toggle-bar-font-size: #{$spacer * 0.875};
   --icon-toggle-bar-icon-size: #{$spacer * 0.875};
   --icon-toggle-bar-icon-box: #{$spacer};
+  --icon-toggle-bar-submit-size: #{$spacer * 1.5};
   --icon-toggle-bar-subtle-color: #{$subtle-text};
   // Sharing the header's icon line below lg: the menu button's box (Bootstrap
   // sizes it at 1.5em of the toggler font size), the gap between the two icons,
@@ -172,6 +173,7 @@
   }
 
   .icon-toggle__panel-inner {
+    position: relative;
     flex-direction: row;
     align-items: center;
     gap: var(--icon-toggle-bar-gap);
@@ -222,7 +224,7 @@
 
     .form-control {
       height: auto;
-      min-height: 0;
+      min-height: $spacer * 1.5;
       padding: 0;
       font-size: var(--icon-toggle-bar-font-size);
       line-height: $line-height-base;
@@ -249,14 +251,23 @@
       }
     }
 
-    // Enter submits; the button is only removed visually.
+    // The button lies on the search icon, without a look of its own.
     .form-actions {
       position: absolute;
-      width: $border-width;
-      height: $border-width;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
+      inset-inline-start: calc(
+        var(--icon-toggle-bar-padding-inline) +
+          (var(--icon-toggle-bar-icon-box) - var(--icon-toggle-bar-submit-size)) *
+          0.5
+      );
+    }
+
+    .form-submit {
+      width: var(--icon-toggle-bar-submit-size);
+      height: var(--icon-toggle-bar-submit-size);
+      padding: 0;
+      border: 0;
+      background: none;
+      font-size: 0;
     }
   }
 }
