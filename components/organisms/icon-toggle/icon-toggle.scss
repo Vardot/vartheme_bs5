@@ -20,10 +20,10 @@
 
 .icon-toggle {
   --icon-toggle-button-size: #{$spacer * 2.5};
-  --icon-toggle-button-color: var(--bs-body-color);
+  --icon-toggle-button-color: var(--bs-dark);
   --icon-toggle-button-bg: transparent;
-  --icon-toggle-button-bg-hover: var(--bs-secondary-bg);
   --icon-toggle-button-radius: #{$border-radius-pill};
+  --icon-toggle-icon-size: #{$spacer * 1.125};
   --icon-toggle-transition: #{$transition-base};
   --icon-toggle-panel-bg: var(--bs-body-bg);
   --icon-toggle-panel-border: var(--bs-border-color);
@@ -44,8 +44,10 @@
   --icon-toggle-bar-gap: #{$spacer * 0.5};
   --icon-toggle-bar-page-padding: #{$spacer};
   --icon-toggle-bar-font-size: #{$spacer * 0.875};
-  --icon-toggle-bar-subtle-color: var(--bs-secondary-color);
-  // Sharing the header's icon line below lg: the hamburger's box (Bootstrap
+  --icon-toggle-bar-icon-size: #{$spacer * 0.875};
+  --icon-toggle-bar-icon-box: #{$spacer};
+  --icon-toggle-bar-subtle-color: #{$subtle-text};
+  // Sharing the header's icon line below lg: the menu button's box (Bootstrap
   // sizes it at 1.5em of the toggler font size), the gap between the two icons,
   // and half their size difference, to line the glyphs up on one centre.
   --icon-toggle-header-toggler-size: #{$navbar-toggler-font-size * 1.5};
@@ -73,15 +75,11 @@
     transition-property: background-color, color;
     cursor: pointer;
     appearance: none;
-
-    &:hover,
-    &:focus {
-      background: var(--icon-toggle-button-bg-hover);
-    }
   }
 
   &__icon {
     display: inline-flex;
+    font-size: var(--icon-toggle-icon-size);
     line-height: 1;
   }
 
@@ -148,6 +146,7 @@
           var(--icon-toggle-bar-unmeasured-available)
         ) - var(--icon-toggle-bar-brand-gap)
     );
+    margin: 0;
     padding: 0;
     border: 0;
     border-radius: 0;
@@ -183,33 +182,21 @@
   }
 
   .icon-toggle__panel-icon {
-    flex: 0 0 auto;
+    flex: 0 0 var(--icon-toggle-bar-icon-box);
     color: var(--icon-toggle-button-color);
+    font-size: var(--icon-toggle-bar-icon-size);
     line-height: 1;
+    text-align: center;
   }
 
+  // The cross of Bootstrap's `btn-close`, in a box as big as the trigger.
   .icon-toggle__close {
-    display: inline-flex;
     flex: 0 0 auto;
-    align-items: center;
-    justify-content: center;
     width: var(--icon-toggle-button-size);
     height: var(--icon-toggle-button-size);
-    margin: 0;
+    margin-inline-end: calc(var(--icon-toggle-header-icon-offset) * -1);
     padding: 0;
-    color: var(--icon-toggle-button-color);
-    border: 0;
-    border-radius: var(--icon-toggle-button-radius);
-    background: var(--icon-toggle-button-bg);
-    transition: var(--icon-toggle-transition);
-    transition-property: background-color, color;
-    cursor: pointer;
-    appearance: none;
-
-    &:hover,
-    &:focus {
-      background: var(--icon-toggle-button-bg-hover);
-    }
+    background-size: $spacer * 0.875;
   }
 
   // Flatten the block/form chrome the search block brings so the field sits on
@@ -225,7 +212,9 @@
       margin: 0;
     }
 
-    form {
+    form,
+    .form-item,
+    .js-form-item {
       display: flex;
       align-items: center;
       gap: var(--icon-toggle-bar-gap);
@@ -272,20 +261,14 @@
   }
 }
 
-// From lg up the theme dresses every header dropdown panel as a floating card
-// (`border-radius`, `box-shadow`, vertical padding). The bar is not a card: it
-// is a flat band across the header row, so it clears that chrome again. The
-// component's own `.icon-toggle--panel-bar .icon-toggle__panel` already asks
-// for this, but at (0,2,0) it is outweighed by the theme's
-// `.page > header[role="banner"] .dropdown-menu` at (0,3,1). Restate it here,
-// above both. Scoped to `up(lg)` on purpose: below lg the theme already flattens
-// the panel itself, and the bar's own padding is measured band geometry that
-// must not be zeroed.
+// In a header, the icons end at the edge of the row, not their larger boxes.
 @include media-breakpoint-up(lg) {
-  .page > header[role="banner"] .icon-toggle--panel-bar.is-bar-inline .icon-toggle__panel {
-    padding: 0;
-    border-radius: 0;
-    box-shadow: none;
+  .page > header[role="banner"] .icon-toggle {
+    margin-inline-end: calc(var(--icon-toggle-header-icon-offset) * -1);
+
+    &.icon-toggle--panel-bar .icon-toggle__panel {
+      inset-inline-end: var(--icon-toggle-header-icon-offset);
+    }
   }
 }
 
@@ -307,42 +290,16 @@
     background: var(--icon-toggle-panel-bg);
   }
 
-  // The theme reveals collapsed navbar dropdowns inline below lg. This panel is
-  // a real disclosure, so it keeps Bootstrap's show/hide and its own box.
-  .page > header[role="banner"] .icon-toggle .icon-toggle__panel {
-    position: absolute;
-    display: none;
-    margin: 0;
-
-    &.show {
-      display: block;
-    }
-  }
-
-  .page > header[role="banner"] .icon-toggle--panel-popover .icon-toggle__panel {
-    padding: var(--bs-dropdown-padding-y, #{$spacer * 0.5}) 0;
-    border: $border-width solid var(--icon-toggle-panel-border);
-    border-radius: var(--icon-toggle-panel-radius);
-    background: var(--icon-toggle-panel-bg);
-    box-shadow: var(--icon-toggle-panel-shadow);
-  }
-
-  // The bar spans the header band using viewport coordinates, so it needs the
-  // `fixed` positioning set above — which the `position: absolute` reset a few
-  // rules up outweighs on specificity. The theme also flattens header dropdown
-  // panels to `background-color: transparent` below lg, which outweighs the
-  // bar's own opaque background. Restate both here, above either.
-  .page > header[role="banner"] .icon-toggle--panel-bar.is-bar-inline .icon-toggle__panel {
-    position: fixed;
-    background: var(--icon-toggle-panel-bg);
-  }
-
   // Below lg the header stacks its columns and pins the hamburger to the
   // brand's line. Join it there instead of taking a row below the logo.
   .page > header[role="banner"] .icon-toggle {
+    --icon-toggle-bar-icon-size: var(--icon-toggle-icon-size);
+    --icon-toggle-bar-icon-box: var(--icon-toggle-header-toggler-size);
+
     position: absolute;
     inset-block-start: calc(
-      var(--bs-gutter-y, 0) - var(--icon-toggle-header-icon-offset)
+      var(--bs-gutter-y, 0) + #{$navbar-toggler-padding-y} -
+        var(--icon-toggle-header-icon-offset)
     );
     inset-inline-end: calc(
       var(--bs-gutter-x, 1.5rem) * 0.5 +

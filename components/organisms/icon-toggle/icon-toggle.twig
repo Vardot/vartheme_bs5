@@ -86,21 +86,13 @@
 {% set attributes = attributes.addClass(classes) %}
 <div{{ attributes }}>
   <button type="button" class="{{ button_classes|join(' ') }}" data-bs-toggle="dropdown"{% if panel == 'bar' %} data-bs-display="static"{% endif %} aria-expanded="false" aria-controls="{{ panel_id }}" data-icon-toggle-open-label="{{ open_label }}" aria-label="{{ label }}">
-    {{ include('vartheme_bs5:bootstrap-icon', {
-      icon: icon,
-      icon_size: 'fs-5',
-      attributes: create_attribute().addClass('icon-toggle__icon'),
-    }, with_context = false) }}
+    <i class="icon-toggle__icon bi bi-{{ icon }}" aria-hidden="true"></i>
   </button>
 
   <div class="{{ panel_classes|join(' ') }}" id="{{ panel_id }}">
     <div class="icon-toggle__panel-inner">
       {% if panel == 'bar' %}
-        {{ include('vartheme_bs5:bootstrap-icon', {
-          icon: icon,
-          icon_size: 'fs-6',
-          attributes: create_attribute().addClass('icon-toggle__panel-icon'),
-        }, with_context = false) }}
+        <i class="icon-toggle__panel-icon bi bi-{{ icon }}" aria-hidden="true"></i>
       {% endif %}
       {% if has_content %}
         {{ panel_content }}
@@ -108,13 +100,7 @@
         <p class="icon-toggle__placeholder text-muted mb-0">{{ 'Drop content here.'|t }}</p>
       {% endif %}
       {% if panel == 'bar' %}
-        <button type="button" class="icon-toggle__close" aria-controls="{{ panel_id }}" aria-label="{{ open_label }}">
-          {{ include('vartheme_bs5:bootstrap-icon', {
-            icon: 'x-lg',
-            icon_size: 'fs-6',
-            attributes: create_attribute().addClass('icon-toggle__close-icon'),
-          }, with_context = false) }}
-        </button>
+        <button type="button" class="icon-toggle__close btn-close" aria-controls="{{ panel_id }}" aria-label="{{ open_label }}"></button>
       {% endif %}
     </div>
   </div>
