@@ -202,6 +202,11 @@ a {
   --bs-btn-disabled-color: var(--bs-emphasis-color);
 }
 
+// The same with the brand kit of an older site, which has the primary color here.
+.bg-secondary-subtle .btn-outline-primary {
+  --bs-btn-color: var(--bs-emphasis-color);
+}
+
 // The link of a card stays readable (4.5:1) on the light sand color.
 .bg-secondary-subtle .btn-link {
   --bs-btn-color: #{shade-color($primary, 10%)};

@@ -203,6 +203,10 @@ a {
   --bs-btn-disabled-color: var(--bs-emphasis-color);
 }
 
+.bg-secondary-subtle .btn-outline-primary {
+  --bs-btn-color: var(--bs-emphasis-color);
+}
+
 .bg-secondary-subtle .btn-link {
   --bs-btn-color: rgb(4.5882352941%, 38.8235294118%, 89.2941176471%);
 }
