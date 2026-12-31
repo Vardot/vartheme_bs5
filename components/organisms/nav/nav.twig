@@ -7,6 +7,7 @@
  * - alignment: left | right | center | vertical.
  * - style: tabs | pills
  * - fill: fill | justify
+ * - always_open: true when the sub-lists are always visible.
  * - nav_utility_classes: An array of utility classes.
  */
 #}
@@ -70,7 +71,13 @@
         {% endif %}
         <li class="{{ nav_item_classes|join(' ') }}">
           {% if item.is_expanded and item.below %}
-            <a href="{{ item.url }}" class="{{ nav_link_classes|merge(['dropdown-toggle'])|join(' ') }}" data-bs-toggle="dropdown">{{ item.title }}</a>
+            {% if not always_open %}
+              <a href="{{ item.url }}" class="{{ nav_link_classes|merge(['dropdown-toggle'])|join(' ') }}" data-bs-toggle="dropdown" aria-expanded="false">{{ item.title }}</a>
+            {% elseif item.url|render is empty %}
+              <span class="{{ nav_link_classes|merge(['dropdown-toggle'])|join(' ') }}">{{ item.title }}</span>
+            {% else %}
+              {{ link(item.title, item.url, {class: nav_link_classes|merge(['dropdown-toggle'])}) }}
+            {% endif %}
             {% if item.below %}
             {% set second_level = 2 %}
               {{ include('vartheme_bs5:dropdown-menu', {

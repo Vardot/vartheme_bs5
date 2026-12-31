@@ -70,7 +70,7 @@
       {% endif %}
       <li class="{{ nav_item_classes|join(' ') }}">
         {% if item.is_expanded and item.below %}
-          <a href="{{ item.url }}" class="{{ nav_link_classes|merge(['dropdown-toggle'])|join(' ') }}" data-bs-toggle="dropdown">{{ item.title }}</a>
+          <a href="{{ item.url }}" class="{{ nav_link_classes|merge(['dropdown-toggle'])|join(' ') }}" data-bs-toggle="dropdown" aria-expanded="false">{{ item.title }}</a>
           {% if item.below %}
           {% set second_level = 2 %}
             {{ include('vartheme_bs5:dropdown-menu', {
