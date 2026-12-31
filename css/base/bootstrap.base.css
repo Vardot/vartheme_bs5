@@ -561,7 +561,13 @@ progress {
 
 .blockquote {
   margin-bottom: 1rem;
-  font-size: 1rem;
+  font-size: calc(1.2916666667rem + 0.1111111111vw);
+}
+
+@media (min-width: 1200px) {
+  .blockquote {
+    font-size: 1.375rem;
+  }
 }
 
 .blockquote > :last-child {
@@ -5718,26 +5724,26 @@ fieldset:disabled .btn {
 
 .modal {
   --bs-modal-zindex: 1055;
-  --bs-modal-width: 500px;
-  --bs-modal-padding: 1rem;
+  --bs-modal-width: 28.625rem;
+  --bs-modal-padding: 2rem;
   --bs-modal-margin: 0.5rem;
   --bs-modal-color: var(--bs-body-color);
   --bs-modal-bg: var(--bs-body-bg);
   --bs-modal-border-color: var(--bs-border-color-translucent);
-  --bs-modal-border-width: var(--bs-border-width);
-  --bs-modal-border-radius: var(--bs-border-radius-lg);
+  --bs-modal-border-width: 0;
+  --bs-modal-border-radius: 0.5rem;
   --bs-modal-box-shadow: var(--bs-box-shadow-sm);
-  --bs-modal-inner-border-radius: calc(var(--bs-border-radius-lg) - (var(--bs-border-width)));
-  --bs-modal-header-padding-x: 1rem;
-  --bs-modal-header-padding-y: 1rem;
-  --bs-modal-header-padding: 1rem 1rem;
+  --bs-modal-inner-border-radius: 0.5rem;
+  --bs-modal-header-padding-x: 2rem;
+  --bs-modal-header-padding-y: 2rem;
+  --bs-modal-header-padding: 2rem 2rem;
   --bs-modal-header-border-color: var(--bs-border-color);
-  --bs-modal-header-border-width: var(--bs-border-width);
-  --bs-modal-title-line-height: 1.5;
-  --bs-modal-footer-gap: 0.5rem;
+  --bs-modal-header-border-width: 0;
+  --bs-modal-title-line-height: 1.35;
+  --bs-modal-footer-gap: 1rem;
   --bs-modal-footer-bg:;
   --bs-modal-footer-border-color: var(--bs-border-color);
-  --bs-modal-footer-border-width: var(--bs-border-width);
+  --bs-modal-footer-border-width: 0;
 
   position: fixed;
   z-index: var(--bs-modal-zindex);
@@ -6676,15 +6682,15 @@ fieldset:disabled .btn {
   --bs-offcanvas-zindex: 1045;
   --bs-offcanvas-width: 400px;
   --bs-offcanvas-height: 30vh;
-  --bs-offcanvas-padding-x: 1rem;
-  --bs-offcanvas-padding-y: 1rem;
+  --bs-offcanvas-padding-x: 2rem;
+  --bs-offcanvas-padding-y: 2rem;
   --bs-offcanvas-color: var(--bs-body-color);
   --bs-offcanvas-bg: var(--bs-body-bg);
-  --bs-offcanvas-border-width: var(--bs-border-width);
+  --bs-offcanvas-border-width: 0;
   --bs-offcanvas-border-color: var(--bs-border-color-translucent);
   --bs-offcanvas-box-shadow: var(--bs-box-shadow-sm);
   --bs-offcanvas-transition: transform 0.3s ease-in-out;
-  --bs-offcanvas-title-line-height: 1.5;
+  --bs-offcanvas-title-line-height: 1.35;
 }
 
 @media (max-width: 575.98px) {

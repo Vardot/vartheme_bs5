@@ -3,30 +3,33 @@
 // Override default bootstrap alert variables.
 $alert-border-width: 0;
 $alert-border-radius: 0.125rem;
-$alert-padding-y: 0.9375rem;
-$alert-padding-x: 0.9375rem;
+$alert-padding-y: 1rem;
+$alert-padding-x: 1rem;
 
 @import "../../../node_modules/bootstrap/scss/alert";
 
 // Change default bootstrap alert style.
 
+.alert {
+  font-size: 1rem;
+}
+
 // Custom style for the alert dismissible close button. The cross is a layer of its
 // own, because a mask on the button would cut off its focus ring.
 .alert-dismissible {
   .btn-close {
-    --bs-btn-close-opacity: 1;
-    width: 0.75rem !important;
-    height: 0.75rem !important;
-    padding: 0.225rem !important;
-    margin: 1.22rem !important;
+    width: 1rem !important;
+    height: 1rem !important;
+    padding: 0.25rem !important;
+    margin: 1rem 0.75rem !important;
     background: none !important;
 
     &::before {
       position: absolute;
       inset: 0;
       content: '';
-      background-color: var(--bs-alert-color);
-      mask: var(--bs-btn-close-bg) center / 0.75rem no-repeat;
+      background-color: var(--bs-dark);
+      mask: var(--bs-btn-close-bg) center / 0.5833rem no-repeat;
     }
   }
 }

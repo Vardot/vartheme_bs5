@@ -1,17 +1,17 @@
 .webshare {
   --webshare-button-size: 2.5rem;
-  --webshare-icon-size: 1.5rem;
+  --webshare-icon-size: 1rem;
   --webshare-gap: 0.5rem;
   --webshare-heading-gap: 1rem;
-  --webshare-button-bg: var(--bs-secondary-bg);
-  --webshare-button-bg-hover: var(--bs-primary-bg-subtle);
-  --webshare-button-bg-active: var(--bs-primary-border-subtle);
+  --webshare-button-bg: var(--bs-secondary);
+  --webshare-button-bg-hover: #d7d2cb;
+  --webshare-button-bg-active: #d7d2cb;
   --webshare-button-color: var(--bs-body-color);
   --webshare-button-radius: 0.25rem;
   --webshare-button-shadow: none;
   --webshare-heading-color: var(--bs-body-color);
   --webshare-heading-font: var(--bs-body-font-family);
-  --webshare-heading-font-size: 1.125rem;
+  --webshare-heading-font-size: 1rem;
   --webshare-heading-font-weight: 700;
   --webshare-heading-line-height: 1.5;
   --webshare-transition: all 0.2s ease-in-out;
@@ -120,6 +120,8 @@
 .webshare__item > button:focus,
 .webshare__item > span:hover,
 .webshare__item > span:focus {
+  --webshare-icon-color: var(--bs-dark);
+
   text-decoration: none;
   background: var(--webshare-button-bg-hover);
 }
@@ -193,6 +195,8 @@
 
 .webshare__native-button:hover,
 .webshare__native-button:focus {
+  --webshare-icon-color: var(--bs-dark);
+
   text-decoration: none;
   background: var(--webshare-button-bg-hover);
 }

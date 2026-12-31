@@ -33,7 +33,7 @@ $font-size-sm: 0.875rem;
 $font-size-lg: 1.125rem;
 
 // Override the default quote font size.
-$blockquote-font-size: 1rem;
+$blockquote-font-size: 1.375rem;
 
 // Override the default headings font sizes.
 // On phones a heading keeps three quarters of its size.
@@ -182,6 +182,17 @@ $badge-border-radius: $border-radius-sm;
 // Override the color and decoration of links.
 $link-hover-color: $navy-600;
 $link-hover-decoration: none;
+
+// Override the default modal variables.
+$modal-inner-padding: 2rem;
+$modal-footer-margin-between: 1rem;
+$modal-title-line-height: 1.35;
+$modal-content-border-width: 0;
+$modal-content-border-radius: $border-radius;
+$modal-content-inner-border-radius: $border-radius;
+$modal-header-border-width: 0;
+$modal-footer-border-width: 0;
+$modal-md: 28.625rem;
 
 // Override the default card variables.
 $card-title-spacer-y: 0.94rem;

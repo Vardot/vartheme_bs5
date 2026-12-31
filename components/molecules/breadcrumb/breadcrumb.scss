@@ -1,51 +1,72 @@
-
 @import "../../defaults";   // Global component defaults.
 
 // Override default bootstrap breadcrumb variables.
-$breadcrumb-font-size: 1rem;
-$breadcrumb-padding-x: 0.0625rem;
+$breadcrumb-font-size: 0.75rem;
+$breadcrumb-item-padding-x: 0.5rem;
+$breadcrumb-divider-color: var(--bs-dark);
+$breadcrumb-active-color: inherit;
 
 @import "../../../node_modules/bootstrap/scss/breadcrumb";
 
-// Change default bootstrap breadcrumb style.
-
-// Change the color for text in the breadcrumb.
 .breadcrumb {
   // The gutter of the first section reaches over it, so its links need to be
   // on top to be clicked.
   position: relative;
   z-index: 3;
+  color: $subtle-text;
+  font-weight: $font-weight-bold;
+  line-height: 1.35;
 
-  .breadcrumb-item {
-    color: var(--bs-dark);
+  @include media-breakpoint-down(md) {
+    --bs-breadcrumb-font-size: 0.625rem;
   }
-}
 
-.breadcrumb-item + .breadcrumb-item::before {
-  color: var(--bs-dark);
-}
+  a {
+    color: inherit;
+    text-decoration: none;
 
-@if $enable-dark-mode {
-  @include color-mode(dark) {
-    .breadcrumb {
-      .breadcrumb-item {
-        color: var(--bs-light);
-      }
-    }
-
-    .breadcrumb-item + .breadcrumb-item::before {
-      color: var(--bs-light);
+    &:hover {
+      color: var(--bs-primary);
     }
   }
 }
 
-// Change the breadcrumb divider to use bootstrap-icons.
-.breadcrumb-item + .breadcrumb-item::before {
-  font-family: 'bootstrap-icons';
-  font-size: 1.1rem;
-  font-weight: 500;
+.breadcrumb-item {
+  display: flex;
+  align-items: center;
+}
+
+// The divider is an icon. It also stands after the last link, when the current
+// page is not in the breadcrumb.
+.breadcrumb-item + .breadcrumb-item::before,
+.breadcrumb-item:last-child:not(.active)::after {
+  box-sizing: content-box;
+  width: 1rem;
+  color: var(--bs-breadcrumb-divider-color);
   content: quote("\F285");
+
+  @include chevron;
+
+  [dir="rtl"] & {
+    content: quote("\F284");
+  }
+
+  @include media-breakpoint-down(md) {
+    width: 0.75rem;
+    font-size: 0.46875rem;
+  }
 }
-[dir="rtl"] .breadcrumb-item + .breadcrumb-item::before {
-  content: quote("\F284");
+
+.breadcrumb-item:last-child:not(.active)::after {
+  padding-inline-start: var(--bs-breadcrumb-item-padding-x);
+}
+
+:is([data-bs-theme="dark"], .bg-dark, .text-bg-dark) .breadcrumb {
+  --bs-breadcrumb-divider-color: var(--bs-secondary-bg-subtle);
+
+  color: $light-text;
+
+  a:hover {
+    color: var(--bs-white);
+  }
 }

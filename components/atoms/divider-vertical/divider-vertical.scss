@@ -43,3 +43,14 @@
 .row > :has(> .divider-vertical) {
   align-self: stretch;
 }
+
+// Beside a date it is a short line, and no line when nothing follows.
+[data-component-id$=':date'] + .divider-vertical {
+  align-self: center;
+  height: 0.5625rem;
+  min-height: 0;
+
+  &:last-child {
+    display: none;
+  }
+}
