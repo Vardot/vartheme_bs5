@@ -2224,12 +2224,13 @@ progress {
 
 .form-label {
   margin-bottom: 0.5rem;
+  font-size: 1rem;
 }
 
 .col-form-label {
   margin-bottom: 0;
-  padding-top: calc(0.375rem + var(--bs-border-width));
-  padding-bottom: calc(0.375rem + var(--bs-border-width));
+  padding-top: calc(0.6875rem + var(--bs-border-width));
+  padding-bottom: calc(0.6875rem + var(--bs-border-width));
   font-size: inherit;
   line-height: 1.5;
 }
@@ -2247,15 +2248,15 @@ progress {
 }
 
 .form-text {
-  margin-top: 0.25rem;
-  color: var(--bs-secondary-color);
-  font-size: 0.875em;
+  margin-top: 0.5rem;
+  color: rgba(0, 29, 56, 0.7);
+  font-size: 0.75rem;
 }
 
 .form-control {
   display: block;
   width: 100%;
-  padding: 0.375rem 0.75rem;
+  padding: 0.6875rem 0.75rem;
   transition:
     border-color 0.15s ease-in-out,
     box-shadow 0.15s ease-in-out;
@@ -2264,7 +2265,7 @@ progress {
   border-radius: var(--bs-border-radius);
   background-color: var(--bs-body-bg);
   background-clip: padding-box;
-  font-size: 1.125rem;
+  font-size: 0.875rem;
   font-weight: 400;
   line-height: 1.5;
   appearance: none;
@@ -2286,10 +2287,10 @@ progress {
 
 .form-control:focus {
   color: var(--bs-body-color);
-  border-color: rgb(52.5490196078%, 71.568627451%, 99.6078431373%);
+  border-color: var(--bs-primary);
   outline: 0;
   background-color: var(--bs-body-bg);
-  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+  box-shadow: none;
 }
 
 .form-control::-webkit-date-and-time-value {
@@ -2305,18 +2306,18 @@ progress {
 
 .form-control::placeholder {
   opacity: 1;
-  color: var(--bs-secondary-color);
+  color: rgba(0, 29, 56, 0.7);
 }
 
 .form-control:disabled {
   opacity: 1;
-  background-color: var(--bs-secondary-bg);
+  background-color: var(--bs-secondary-bg-subtle);
 }
 
 .form-control::file-selector-button {
-  margin: -0.375rem -0.75rem;
+  margin: -0.6875rem -0.75rem;
   margin-inline-end: 0.75rem;
-  padding: 0.375rem 0.75rem;
+  padding: 0.6875rem 0.75rem;
   transition:
     color 0.15s ease-in-out,
     background-color 0.15s ease-in-out,
@@ -2346,7 +2347,7 @@ progress {
   display: block;
   width: 100%;
   margin-bottom: 0;
-  padding: 0.375rem 0;
+  padding: 0.6875rem 0;
   color: var(--bs-body-color);
   border: solid transparent;
   border-width: var(--bs-border-width) 0;
@@ -2391,7 +2392,7 @@ progress {
 }
 
 textarea.form-control {
-  min-height: calc(1.5em + 0.75rem + calc(var(--bs-border-width) * 2));
+  min-height: calc(1.5em + 1.375rem + calc(var(--bs-border-width) * 2));
 }
 
 textarea.form-control-sm {
@@ -2404,8 +2405,8 @@ textarea.form-control-lg {
 
 .form-control-color {
   width: 3rem;
-  height: calc(1.5em + 0.75rem + calc(var(--bs-border-width) * 2));
-  padding: 0.375rem;
+  height: calc(1.5em + 1.375rem + calc(var(--bs-border-width) * 2));
+  padding: 0.6875rem;
 }
 
 .form-control-color:not(:disabled, [readonly]) {
@@ -2431,11 +2432,11 @@ textarea.form-control-lg {
 }
 
 .form-select {
-  --bs-form-select-bg-img: url("data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3e%3cpath fill=%27none%27 stroke=%27%23343a40%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27 stroke-width=%272%27 d=%27m2 5 6 6 6-6%27/%3e%3c/svg%3e");
+  --bs-form-select-bg-img: url("data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3e%3cpath fill=%27none%27 stroke=%27%23001d38%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27 stroke-width=%272%27 d=%27m2 5 6 6 6-6%27/%3e%3c/svg%3e");
 
   display: block;
   width: 100%;
-  padding: 0.375rem 2.25rem 0.375rem 0.75rem;
+  padding: 0.6875rem 2.25rem 0.6875rem 0.75rem;
   transition:
     border-color 0.15s ease-in-out,
     box-shadow 0.15s ease-in-out;
@@ -2446,15 +2447,15 @@ textarea.form-control-lg {
   background-image: var(--bs-form-select-bg-img), var(--bs-form-select-bg-icon, none);
   background-repeat: no-repeat;
   background-position: right 0.75rem center;
-  background-size: 16px 12px;
-  font-size: 1.125rem;
+  background-size: 1rem 0.75rem;
+  font-size: 0.875rem;
   font-weight: 400;
   line-height: 1.5;
   appearance: none;
 }
 
 :where([dir="rtl"]) .form-select {
-  padding: 0.375rem 0.75rem 0.375rem 2.25rem;
+  padding: 0.6875rem 0.75rem 0.6875rem 2.25rem;
   background-position: left 0.75rem center;
 }
 
@@ -2465,7 +2466,7 @@ textarea.form-control-lg {
 }
 
 .form-select:focus {
-  border-color: rgb(52.5490196078%, 71.568627451%, 99.6078431373%);
+  border-color: var(--bs-primary);
   outline: 0;
   box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
 }
@@ -2477,7 +2478,7 @@ textarea.form-control-lg {
 }
 
 .form-select:disabled {
-  background-color: var(--bs-secondary-bg);
+  background-color: var(--bs-secondary-bg-subtle);
 }
 
 .form-select:-moz-focusring {
@@ -2507,35 +2508,35 @@ textarea.form-control-lg {
 
 .form-check {
   display: block;
-  min-height: 1.6875rem;
+  min-height: 1.5rem;
   margin-bottom: 0.125rem;
-  padding-inline-start: 1.5em;
+  padding-inline-start: 1.75rem;
 }
 
 .form-check .form-check-input {
   float: inline-start;
-  margin-inline-start: -1.5em;
+  margin-inline-start: -1.75rem;
 }
 
 .form-check-reverse {
   padding-inline-start: 0;
-  padding-inline-end: 1.5em;
+  padding-inline-end: 1.75rem;
   text-align: end;
 }
 
 .form-check-reverse .form-check-input {
   float: inline-end;
   margin-inline-start: 0;
-  margin-inline-end: -1.5em;
+  margin-inline-end: -1.75rem;
 }
 
 .form-check-input {
   --bs-form-check-bg: var(--bs-body-bg);
 
   flex-shrink: 0;
-  width: 1em;
-  height: 1em;
-  margin-top: 0.25em;
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.25rem;
   vertical-align: top;
   border: var(--bs-border-width) solid var(--bs-border-color);
   background-color: var(--bs-form-check-bg);
@@ -2548,7 +2549,7 @@ textarea.form-control-lg {
 }
 
 .form-check-input[type="checkbox"] {
-  border-radius: 0.25em;
+  border-radius: 0.25rem;
 }
 
 .form-check-input[type="radio"] {
@@ -2560,9 +2561,9 @@ textarea.form-control-lg {
 }
 
 .form-check-input:focus {
-  border-color: rgb(52.5490196078%, 71.568627451%, 99.6078431373%);
+  border-color: var(--bs-primary);
   outline: 0;
-  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+  box-shadow: none;
 }
 
 .form-check-input:checked {
@@ -2623,7 +2624,7 @@ textarea.form-control-lg {
 }
 
 .form-switch .form-check-input:focus {
-  --bs-form-switch-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='rgb%2852.5490196078%, 71.568627451%, 99.6078431373%%29'/%3e%3c/svg%3e");
+  --bs-form-switch-bg: url("data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%27-4 -4 8 8%27%3e%3ccircle r=%273%27 fill=%27%230D6EFD%27/%3e%3c/svg%3e");
 }
 
 .form-switch .form-check-input:checked {
@@ -2683,13 +2684,13 @@ textarea.form-control-lg {
 .form-range:focus::-webkit-slider-thumb {
   box-shadow:
     0 0 0 1px #fff,
-    0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+    none;
 }
 
 .form-range:focus::-moz-range-thumb {
   box-shadow:
     0 0 0 1px #fff,
-    0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+    none;
 }
 
 .form-range::-moz-focus-outer {
@@ -2892,7 +2893,7 @@ textarea.form-control-lg {
 }
 
 .form-floating > textarea:disabled ~ label::after {
-  background-color: var(--bs-secondary-bg);
+  background-color: var(--bs-secondary-bg-subtle);
 }
 
 .form-floating > .form-control-plaintext ~ label {
@@ -2939,14 +2940,14 @@ textarea.form-control-lg {
 .input-group-text {
   display: flex;
   align-items: center;
-  padding: 0.375rem 0.75rem;
+  padding: 0.6875rem 0.75rem;
   text-align: center;
   white-space: nowrap;
   color: var(--bs-body-color);
   border: var(--bs-border-width) solid var(--bs-border-color);
   border-radius: var(--bs-border-radius);
   background-color: var(--bs-light);
-  font-size: 1.125rem;
+  font-size: 0.875rem;
   font-weight: 400;
   line-height: 1.5;
 }
@@ -3005,9 +3006,9 @@ textarea.form-control-lg {
 .valid-feedback {
   display: none;
   width: 100%;
-  margin-top: 0.25rem;
+  margin-top: 0.5rem;
   color: var(--bs-form-valid-color);
-  font-size: 0.875em;
+  font-size: 0.75rem;
 }
 
 .valid-tooltip {
@@ -3033,17 +3034,17 @@ textarea.form-control-lg {
 
 .was-validated .form-control:valid,
 .form-control.is-valid {
-  padding-inline-end: calc(1.5em + 0.75rem);
+  padding-inline-end: calc(1.5em + 1.375rem);
   border-color: var(--bs-form-valid-border-color);
   background-image: url("data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 8 8%27%3e%3cpath fill=%27%23198754%27 d=%27M2.3 6.73.6 4.53c-.4-1.04.46-1.4 1.1-.8l1.1 1.4 3.4-3.8c.6-.63 1.6-.27 1.2.7l-4 4.6c-.43.5-.8.4-1.1.1%27/%3e%3c/svg%3e");
   background-repeat: no-repeat;
-  background-position: right calc(0.375em + 0.1875rem) center;
-  background-size: calc(0.75em + 0.375rem) calc(0.75em + 0.375rem);
+  background-position: right calc(0.375em + 0.34375rem) center;
+  background-size: calc(0.75em + 0.6875rem) calc(0.75em + 0.6875rem);
 }
 
 :where([dir="rtl"]) .was-validated .form-control:valid,
 :where([dir="rtl"]) .form-control.is-valid {
-  background-position: left calc(0.375em + 0.1875rem) center;
+  background-position: left calc(0.375em + 0.34375rem) center;
 }
 
 .was-validated .form-control:valid:focus,
@@ -3054,13 +3055,13 @@ textarea.form-control-lg {
 
 .was-validated textarea.form-control:valid,
 textarea.form-control.is-valid {
-  padding-inline-end: calc(1.5em + 0.75rem);
-  background-position: top calc(0.375em + 0.1875rem) right calc(0.375em + 0.1875rem);
+  padding-inline-end: calc(1.5em + 1.375rem);
+  background-position: top calc(0.375em + 0.34375rem) right calc(0.375em + 0.34375rem);
 }
 
 :where([dir="rtl"]) .was-validated textarea.form-control:valid,
 :where([dir="rtl"]) textarea.form-control.is-valid {
-  background-position: top calc(0.375em + 0.1875rem) left calc(0.375em + 0.1875rem);
+  background-position: top calc(0.375em + 0.34375rem) left calc(0.375em + 0.34375rem);
 }
 
 .was-validated .form-select:valid,
@@ -3079,8 +3080,8 @@ textarea.form-control.is-valid {
     right 0.75rem center,
     center right 2.25rem;
   background-size:
-    16px 12px,
-    calc(0.75em + 0.375rem) calc(0.75em + 0.375rem);
+    1rem 0.75rem,
+    calc(0.75em + 0.6875rem) calc(0.75em + 0.6875rem);
 }
 
 :where([dir="rtl"]) .was-validated .form-select:valid:not([multiple], [size]),
@@ -3100,7 +3101,7 @@ textarea.form-control.is-valid {
 
 .was-validated .form-control-color:valid,
 .form-control-color.is-valid {
-  width: calc(3rem + calc(1.5em + 0.75rem));
+  width: calc(3rem + calc(1.5em + 1.375rem));
 }
 
 .was-validated .form-check-input:valid,
@@ -3139,9 +3140,9 @@ textarea.form-control.is-valid {
 .invalid-feedback {
   display: none;
   width: 100%;
-  margin-top: 0.25rem;
+  margin-top: 0.5rem;
   color: var(--bs-form-invalid-color);
-  font-size: 0.875em;
+  font-size: 0.75rem;
 }
 
 .invalid-tooltip {
@@ -3167,17 +3168,17 @@ textarea.form-control.is-valid {
 
 .was-validated .form-control:invalid,
 .form-control.is-invalid {
-  padding-inline-end: calc(1.5em + 0.75rem);
+  padding-inline-end: calc(1.5em + 1.375rem);
   border-color: var(--bs-form-invalid-border-color);
   background-image: url("data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 12 12%27 width=%2712%27 height=%2712%27 fill=%27none%27 stroke=%27%23dc3545%27%3e%3ccircle cx=%276%27 cy=%276%27 r=%274.5%27/%3e%3cpath stroke-linejoin=%27round%27 d=%27M5.8 3.6h.4L6 6.5z%27/%3e%3ccircle cx=%276%27 cy=%278.2%27 r=%27.6%27 fill=%27%23dc3545%27 stroke=%27none%27/%3e%3c/svg%3e");
   background-repeat: no-repeat;
-  background-position: right calc(0.375em + 0.1875rem) center;
-  background-size: calc(0.75em + 0.375rem) calc(0.75em + 0.375rem);
+  background-position: right calc(0.375em + 0.34375rem) center;
+  background-size: calc(0.75em + 0.6875rem) calc(0.75em + 0.6875rem);
 }
 
 :where([dir="rtl"]) .was-validated .form-control:invalid,
 :where([dir="rtl"]) .form-control.is-invalid {
-  background-position: left calc(0.375em + 0.1875rem) center;
+  background-position: left calc(0.375em + 0.34375rem) center;
 }
 
 .was-validated .form-control:invalid:focus,
@@ -3188,13 +3189,13 @@ textarea.form-control.is-valid {
 
 .was-validated textarea.form-control:invalid,
 textarea.form-control.is-invalid {
-  padding-inline-end: calc(1.5em + 0.75rem);
-  background-position: top calc(0.375em + 0.1875rem) right calc(0.375em + 0.1875rem);
+  padding-inline-end: calc(1.5em + 1.375rem);
+  background-position: top calc(0.375em + 0.34375rem) right calc(0.375em + 0.34375rem);
 }
 
 :where([dir="rtl"]) .was-validated textarea.form-control:invalid,
 :where([dir="rtl"]) textarea.form-control.is-invalid {
-  background-position: top calc(0.375em + 0.1875rem) left calc(0.375em + 0.1875rem);
+  background-position: top calc(0.375em + 0.34375rem) left calc(0.375em + 0.34375rem);
 }
 
 .was-validated .form-select:invalid,
@@ -3213,8 +3214,8 @@ textarea.form-control.is-invalid {
     right 0.75rem center,
     center right 2.25rem;
   background-size:
-    16px 12px,
-    calc(0.75em + 0.375rem) calc(0.75em + 0.375rem);
+    1rem 0.75rem,
+    calc(0.75em + 0.6875rem) calc(0.75em + 0.6875rem);
 }
 
 :where([dir="rtl"]) .was-validated .form-select:invalid:not([multiple], [size]),
@@ -3234,7 +3235,7 @@ textarea.form-control.is-invalid {
 
 .was-validated .form-control-color:invalid,
 .form-control-color.is-invalid {
-  width: calc(3rem + calc(1.5em + 0.75rem));
+  width: calc(3rem + calc(1.5em + 1.375rem));
 }
 
 .was-validated .form-check-input:invalid,

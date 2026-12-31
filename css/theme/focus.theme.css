@@ -54,27 +54,21 @@ html {
 :root .form-select:focus {
   border-color: var(--bs-primary);
   outline: 0;
-  box-shadow:
-    0 0 0 1px var(--bs-primary),
-    0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.25);
+  box-shadow: none;
 }
 
 :root .form-control:focus.is-valid,
 :root .form-select:focus.is-valid {
   border-color: var(--bs-success);
   outline: 0;
-  box-shadow:
-    0 0 0 1px var(--bs-success),
-    0 0 0 0.25rem rgba(var(--bs-success-rgb), 0.25);
+  box-shadow: none;
 }
 
 :root .form-control:focus.is-invalid,
 :root .form-select:focus.is-invalid {
   border-color: var(--bs-danger);
   outline: 0;
-  box-shadow:
-    0 0 0 1px var(--bs-danger),
-    0 0 0 0.25rem rgba(var(--bs-danger-rgb), 0.25);
+  box-shadow: none;
 }
 
 @media (forced-colors: active) {

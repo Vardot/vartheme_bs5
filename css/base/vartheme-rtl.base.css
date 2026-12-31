@@ -22,7 +22,7 @@
 }
 
 [dir="rtl"] .iti .form-control:is(.is-invalid, .error) {
-  background-position: right calc(0.375em + 0.1875rem) center;
+  background-position: right calc(0.375em + 0.34375rem) center;
 }
 [dir="rtl"] [data-extlink-placement="append"],
 [dir="rtl"] [data-extlink-placement="after"] {
