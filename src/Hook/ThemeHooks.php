@@ -353,6 +353,7 @@ class ThemeHooks {
       if (isset($form['industry']['#options']['All'])) {
         $form['industry']['#options']['All'] = $this->t('Select industry');
       }
+      $form['#attached']['library'][] = 'vartheme_bs5/filter-reset';
     }
   }
 

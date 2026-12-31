@@ -931,14 +931,23 @@ footer.footer hr {
 .block-views[class*="search-date-block"] .js-form-type-radio label {
   margin-bottom: 0;
   color: inherit;
-  font-size: inherit;
   line-height: inherit;
+}
+
+.facets-soft-limit-link {
+  font-size: 1rem;
 }
 
 .view-search .view-header,
 .vb-result-summary {
   display: block;
   margin-block-end: 1rem;
+  color: rgba(0, 29, 56, 0.7);
+  font-size: 1rem;
+}
+
+.vb-result-summary {
+  margin-block-end: 2rem;
 }
 
 @media (max-width: 991.98px) {

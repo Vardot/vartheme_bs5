@@ -180,6 +180,13 @@ form-result:
     - core/drupal
     - core/once
 
+filter-reset:
+  js:
+    js/filter-reset.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+
 # Messages that a script adds look like the Alert component.
 message:
   css:
