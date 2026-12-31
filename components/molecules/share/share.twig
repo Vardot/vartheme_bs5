@@ -62,8 +62,6 @@
   'webshare--' ~ placement,
   'webshare--align-' ~ alignment,
 ] %}
-{# Without room for one line, the links stand below their label. #}
-{% set classes = classes|merge(orientation == 'horizontal' ? ['flex-wrap'] : []) %}
 {# Beside a text, the links stay above its section. #}
 {% set classes = classes|merge(placement == 'rail-end' ? ['z-3'] : []) %}
 {% set mobile_visibility_map = {
