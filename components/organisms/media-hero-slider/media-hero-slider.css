@@ -1,5 +1,5 @@
 .varbase-heroslider-media > .view-empty {
-  padding: calc(3.625rem + 28.5vw) 0 calc(1.425rem + 2.1vw);
+  padding: calc(9.1666666667rem + 21.1111111111vw) 0 calc(1.8333333333rem + 1.5555555556vw);
   background-color: #e0e0e0;
 }
 
@@ -13,7 +13,7 @@
   text-align: center;
   color: #666;
   background-repeat: no-repeat;
-  background-position: 50% calc(1.625rem + 4.5vw);
+  background-position: 50% calc(2.5rem + 3.3333333333vw);
 }
 
 @media (min-width: 1200px) {
@@ -23,7 +23,7 @@
 }
 
 .varbase-heroslider-media > .view-empty {
-  background-size: calc(2.625rem + 16.5vw);
+  background-size: calc(5.8333333333rem + 12.2222222222vw);
 }
 
 @media (min-width: 1200px) {
@@ -33,7 +33,7 @@
 }
 
 .varbase-heroslider-media > .view-empty {
-  font-size: calc(1.3rem + 0.6vw);
+  font-size: calc(1.4166666667rem + 0.4444444444vw);
 }
 
 @media (min-width: 1200px) {

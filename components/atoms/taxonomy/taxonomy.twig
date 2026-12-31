@@ -33,10 +33,7 @@
 {% set target = target|default('_self') %}
 {% set size = size|default('taxonomy-lg') %}
 
-{# Logic: map size prop to Bootstrap font-size utilities. #}
-{% set size_classes = size == 'taxonomy-sm' ? [] : ['fs-6'] %}
-
-{# Logic: base visual styling — pure Bootstrap utilities, no custom CSS. #}
+{# Logic: base visual styling: Bootstrap utilities. #}
 {% set base_classes = [
   'taxonomy',
   'badge',
@@ -50,27 +47,30 @@
   'bg-dark',
   'text-accent',
   'border',
-  'border-accent',
-]|merge(size_classes) %}
+  'border-secondary-subtle',
+  size,
+] %}
 
 {% set has_url = url is not empty %}
 
-{# Print the HTML. #}
-{% if has_url %}
-  {% set taxonomy_link_classes = base_classes|merge(['text-decoration-none']) %}
-  {% set attributes = attributes.addClass(taxonomy_link_classes) %}
-  <a
-    href="{{ url|e }}"
-    {{ attributes }}
-    {% if target == '_blank' %}
-      target="_blank" rel="noopener noreferrer"
-    {% endif %}
-  >
-    {{ label|e }}
-  </a>
-{% else %}
-  {% set attributes = attributes.addClass(base_classes) %}
-  <span{{ attributes }}>
-    {{ label|e }}
-  </span>
+{# Print the HTML, only when there is a label. #}
+{% if label|default('')|render|trim is not empty %}
+  {% if has_url %}
+    {% set taxonomy_link_classes = base_classes|merge(['text-decoration-none']) %}
+    {% set attributes = attributes.addClass(taxonomy_link_classes) %}
+    <a
+      href="{{ url|e }}"
+      {{ attributes }}
+      {% if target == '_blank' %}
+        target="_blank" rel="noopener noreferrer"
+      {% endif %}
+    >
+      {{ label|e }}
+    </a>
+  {% else %}
+    {% set attributes = attributes.addClass(base_classes) %}
+    <span{{ attributes }}>
+      {{ label|e }}
+    </span>
+  {% endif %}
 {% endif %}

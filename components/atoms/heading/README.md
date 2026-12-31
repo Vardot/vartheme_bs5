@@ -38,7 +38,7 @@ Use this component when you need a reusable heading that can:
 
 ### Typography and appearance
 
-- `text_size`: optional Bootstrap typography utility — `h1`–`h6`, `display-1`–`display-6`; leave empty to match the selected heading level
+- `text_size`: optional Bootstrap typography utility — `h1`–`h6`, `display-1`–`display-6`, `display-numbers`; leave empty to match the selected heading level
 - `text_color`: Bootstrap text color utility — `text-primary`, `text-secondary`, `text-success`, `text-danger`, `text-warning`, `text-info`, `text-muted`, `text-white`, `text-dark`; leave empty for theme default
 - `align`: Bootstrap text alignment utility — `text-start`, `text-center`, `text-end`; leave empty for default alignment
 - `font_weight`: Bootstrap font weight utility — `fw-light`, `fw-normal`, `fw-medium`, `fw-semibold`, `fw-bold`; leave empty for default weight

@@ -3,7 +3,7 @@
   overflow: hidden;
   align-items: center;
   justify-content: center;
-  margin-bottom: calc(1.375rem + 1.5vw);
+  margin-bottom: calc(1.6666666667rem + 1.1111111111vw);
   background-color: #0d6efd;
 }
 
@@ -85,7 +85,7 @@
 }
 
 .vmh-container .vmh-content {
-  padding: calc(1.5rem + 3vw) 1rem;
+  padding: calc(2.0833333333rem + 2.2222222222vw) 1rem;
 }
 
 @media (min-width: 1200px) {
@@ -99,7 +99,7 @@
   padding-left: 0.9375rem;
   text-align: center;
   color: #fff;
-  font-size: calc(1.3125rem + 0.75vw);
+  font-size: calc(1.4583333333rem + 0.5555555556vw);
   font-weight: bolder;
 }
 
@@ -111,7 +111,7 @@
 
 @media screen and (min-width: 992px) {
   .vmh-container .vmh-page-title {
-    font-size: calc(1.4875rem + 2.85vw);
+    font-size: calc(2.0416666667rem + 2.1111111111vw);
   }
 }
 

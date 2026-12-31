@@ -99,7 +99,7 @@
 
 .tabs--active-bg-secondary {
   --tabs-active-bg: var(--bs-secondary);
-  --tabs-active-color: #000;
+  --tabs-active-color: #212529;
 }
 
 .tabs--border-secondary {
@@ -117,7 +117,7 @@
 
 .tabs--active-bg-info {
   --tabs-active-bg: var(--bs-info);
-  --tabs-active-color: #000;
+  --tabs-active-color: #212529;
 }
 
 .tabs--border-info {
@@ -126,7 +126,7 @@
 
 .tabs--active-bg-warning {
   --tabs-active-bg: var(--bs-warning);
-  --tabs-active-color: #000;
+  --tabs-active-color: #212529;
 }
 
 .tabs--border-warning {
@@ -144,7 +144,7 @@
 
 .tabs--active-bg-light {
   --tabs-active-bg: var(--bs-light);
-  --tabs-active-color: #000;
+  --tabs-active-color: #212529;
 }
 
 .tabs--border-light {
@@ -162,7 +162,7 @@
 
 .tabs--active-bg-tertiary {
   --tabs-active-bg: var(--bs-tertiary);
-  --tabs-active-color: #000;
+  --tabs-active-color: #212529;
 }
 
 .tabs--border-tertiary {
@@ -171,7 +171,7 @@
 
 .tabs--active-bg-accent {
   --tabs-active-bg: var(--bs-accent);
-  --tabs-active-color: #000;
+  --tabs-active-color: #212529;
 }
 
 .tabs--border-accent {
@@ -189,7 +189,7 @@
 
 .tabs--active-bg-white {
   --tabs-active-bg: var(--bs-white);
-  --tabs-active-color: #000;
+  --tabs-active-color: #212529;
 }
 
 .tabs--border-white {

@@ -1,0 +1,25 @@
+[data-component-id$=":rich-text"] h2 {
+  font-size: calc(1.3333333333rem + 0.2222222222vw);
+}
+
+@media (min-width: 1200px) {
+  [data-component-id$=":rich-text"] h2 {
+    font-size: 1.5rem;
+  }
+}
+
+[data-component-id$=":rich-text"] h3 {
+  font-size: 1.25rem;
+}
+
+[data-component-id$=":rich-text"] h4 {
+  font-size: 1rem;
+}
+
+[data-component-id$=":rich-text"] h2:not(:first-child) {
+  margin-top: 3.75rem;
+}
+
+[data-component-id$=":rich-text"] :is(h3, h4):not(:first-child) {
+  margin-top: 2rem;
+}
