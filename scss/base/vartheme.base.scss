@@ -632,15 +632,18 @@ footer.footer {
       gap: 2rem;
     }
 
-    // Each root item is a column.
+    // Each root item is a column, as wide as its links need and at most as wide
+    // as in the design.
     > .block__content > ul.nav.level-1 > li.nav-item {
       display: flex;
-      flex: 0 1 16.3125rem;
+      flex: 1 1 auto;
       flex-direction: column;
       min-width: 0;
+      max-width: 16.3125rem;
 
       @include media-breakpoint-down(md) {
         flex-basis: 100%;
+        max-width: none;
       }
     }
 
@@ -687,7 +690,7 @@ footer.footer {
       font-weight: 400;
       font-size: var(--bs-body-font-size);
       line-height: 1.5;
-      white-space: nowrap;
+      white-space: normal;
       text-decoration: none;
       background: transparent;
       transition: color 0.15s ease-in-out;
