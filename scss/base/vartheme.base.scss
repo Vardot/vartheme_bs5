@@ -950,9 +950,12 @@ footer.footer {
   .js-form-type-radio label {
     margin-bottom: 0;
     color: inherit;
-    font-size: inherit;
     line-height: inherit;
   }
+}
+
+.facets-soft-limit-link {
+  font-size: 1rem;
 }
 
 // The number of results stands above the first result, not on it.
@@ -960,6 +963,12 @@ footer.footer {
 .vb-result-summary {
   display: block;
   margin-block-end: $spacer;
+  color: $subtle-text;
+  font-size: 1rem;
+}
+
+.vb-result-summary {
+  margin-block-end: $spacer * 2;
 }
 
 // On small screens, the widest side spacing of a group or a section leaves too
