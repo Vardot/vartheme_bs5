@@ -1,10 +1,34 @@
+@import "../../defaults"; // Global component defaults.
+
 .btn {
   &.btn-md {
-    /* Medium (default) — 16px text with 16px vertical and 32px horizontal
-       padding. */
-    --bs-btn-padding-y: 1rem;
-    --bs-btn-padding-x: 2rem;
+    /* Medium (default): 1rem text, 1rem and 2rem around it with the border. */
+    --bs-btn-padding-y: calc(1rem - var(--bs-btn-border-width));
+    --bs-btn-padding-x: calc(2rem - var(--bs-btn-border-width));
     --bs-btn-font-size: 1rem;
+
+    @include media-breakpoint-down(md) {
+      --bs-btn-padding-y: calc(0.75rem - var(--bs-btn-border-width));
+      --bs-btn-padding-x: calc(1.5rem - var(--bs-btn-border-width));
+      --bs-btn-font-size: 0.875rem;
+    }
+  }
+
+  // A button without a box is a bold link with a line below.
+  &.btn-link {
+    --bs-btn-font-size: var(--bs-body-font-size);
+    --bs-btn-border-width: 0;
+
+    text-decoration-thickness: var(--bs-border-width);
+    text-underline-offset: 0.3em;
+
+    @include media-breakpoint-down(md) {
+      --bs-btn-font-size: 0.875rem;
+    }
+
+    &:hover {
+      text-decoration: none;
+    }
   }
 
   &.btn-lg {
@@ -18,13 +42,6 @@
     /* Small */
     --bs-btn-padding-y: 0.625rem;
     --bs-btn-padding-x: 0.9375rem;
-    --bs-btn-font-size: 0.875rem;
-  }
-}
-
-/* Button text drops to 14px on small viewports. */
-@media (max-width: 767.98px) {
-  .btn.btn-md {
     --bs-btn-font-size: 0.875rem;
   }
 }

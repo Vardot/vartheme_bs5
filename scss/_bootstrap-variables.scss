@@ -155,11 +155,29 @@ $border-radius-xxl: 1.5rem;   // rounded-5
 $breadcrumb-divider: quote("\F285");
 $breadcrumb-divider-flipped: quote("\F284");
 
-// Override border radius for buttons with no radius.
+// Override the default button variables.
+$btn-padding-y: 0.6875rem;
+$btn-padding-x: 1.5rem;
+$btn-font-size: 1rem;
 $btn-font-weight: 700;
-$btn-border-radius: 0;
-$btn-border-radius-sm: 0;
-$btn-border-radius-lg: 0;
+$btn-line-height: 1.35;
+$btn-border-radius: $border-radius-sm;
+$btn-border-radius-sm: $border-radius-sm;
+$btn-border-radius-lg: $border-radius-sm;
+
+// Override the default close button and menu button variables.
+$btn-close-color: $navy-600;
+$btn-close-opacity: 1;
+
+$navbar-toggler-font-size: 1rem;
+$navbar-light-toggler-icon-bg: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='#{$navy-600}' d='M4 9h16v1.67H4zM4 13.33h16V15H4z'/></svg>");
+$navbar-dark-toggler-icon-bg: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='#fff' d='M4 9h16v1.67H4zM4 13.33h16V15H4z'/></svg>");
+
+// Override the default badge variables.
+$badge-font-size: 0.75rem;
+$badge-padding-y: 0.375rem;
+$badge-padding-x: 0.5rem;
+$badge-border-radius: $border-radius-sm;
 
 // Override the color and decoration of links.
 $link-hover-color: $navy-600;

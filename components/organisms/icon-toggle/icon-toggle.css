@@ -22,9 +22,9 @@
   --icon-toggle-bar-page-padding: 1rem;
   --icon-toggle-bar-font-size: 0.875rem;
   --icon-toggle-bar-subtle-color: var(--bs-secondary-color);
-  --icon-toggle-header-toggler-size: 1.6875rem;
+  --icon-toggle-header-toggler-size: 1.5rem;
   --icon-toggle-header-icon-gap: 1.5rem;
-  --icon-toggle-header-icon-offset: 0.40625rem;
+  --icon-toggle-header-icon-offset: 0.5rem;
 
   position: relative;
   display: inline-flex;

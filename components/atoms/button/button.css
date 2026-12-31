@@ -1,9 +1,33 @@
-@charset "UTF-8";
-
 .btn.btn-md {
-  --bs-btn-padding-y: 1rem;
-  --bs-btn-padding-x: 2rem;
+  --bs-btn-padding-y: calc(1rem - var(--bs-btn-border-width));
+  --bs-btn-padding-x: calc(2rem - var(--bs-btn-border-width));
   --bs-btn-font-size: 1rem;
+}
+
+@media (max-width: 767.98px) {
+  .btn.btn-md {
+    --bs-btn-padding-y: calc(0.75rem - var(--bs-btn-border-width));
+    --bs-btn-padding-x: calc(1.5rem - var(--bs-btn-border-width));
+    --bs-btn-font-size: 0.875rem;
+  }
+}
+
+.btn.btn-link {
+  --bs-btn-font-size: var(--bs-body-font-size);
+  --bs-btn-border-width: 0;
+
+  text-decoration-thickness: var(--bs-border-width);
+  text-underline-offset: 0.3em;
+}
+
+@media (max-width: 767.98px) {
+  .btn.btn-link {
+    --bs-btn-font-size: 0.875rem;
+  }
+}
+
+.btn.btn-link:hover {
+  text-decoration: none;
 }
 
 .btn.btn-lg {
@@ -16,9 +40,4 @@
   --bs-btn-padding-y: 0.625rem;
   --bs-btn-padding-x: 0.9375rem;
   --bs-btn-font-size: 0.875rem;
-}
-@media (max-width: 767.98px) {
-  .btn.btn-md {
-    --bs-btn-font-size: 0.875rem;
-  }
 }

@@ -98,8 +98,52 @@ a {
   color: rgba(0, 29, 56, 0.7);
 }
 
-.bg-secondary-subtle .btn-outline-primary {
+.btn-primary,
+.btn-outline-primary {
+  --bs-btn-hover-color: var(--bs-white);
+  --bs-btn-hover-bg: var(--bs-dark);
+  --bs-btn-hover-border-color: var(--bs-dark);
+  --bs-btn-active-color: var(--bs-white);
+  --bs-btn-active-bg: var(--bs-dark);
+  --bs-btn-active-border-color: var(--bs-dark);
+}
+
+.btn-primary:active,
+.btn-outline-primary:active {
+  outline: var(--bs-btn-border-width) solid var(--bs-primary);
+  outline-offset: 0.25rem;
+}
+
+.btn-secondary,
+.btn-outline-secondary {
+  --bs-btn-color: var(--bs-body-color);
+  --bs-btn-hover-color: var(--bs-body-color);
+  --bs-btn-hover-bg: var(--bs-secondary-text-emphasis);
+  --bs-btn-hover-border-color: var(--bs-secondary-text-emphasis);
+  --bs-btn-active-color: var(--bs-body-color);
+  --bs-btn-active-bg: var(--bs-secondary-text-emphasis);
+  --bs-btn-active-border-color: var(--bs-secondary-text-emphasis);
+}
+
+.btn-secondary:active,
+.btn-outline-secondary:active {
+  outline: var(--bs-btn-border-width) solid var(--bs-secondary-border-subtle);
+  outline-offset: 0.25rem;
+}
+
+.btn-outline-primary,
+.btn-outline-secondary {
+  --bs-btn-color: var(--bs-emphasis-color);
+  --bs-btn-disabled-color: var(--bs-emphasis-color);
+}
+
+.bg-secondary-subtle .btn-link {
   --bs-btn-color: rgb(4.5882352941%, 38.8235294118%, 89.2941176471%);
+}
+
+:is(.bg-dark, [data-bs-theme="dark"]) :is(.btn-primary, .btn-outline-primary) {
+  --bs-btn-hover-border-color: var(--bs-primary);
+  --bs-btn-active-border-color: var(--bs-primary);
 }
 
 .bg-dark,
@@ -914,7 +958,7 @@ footer.footer hr {
   content: "";
   background-color: currentColor;
   inset-inline-start: 0.9375rem;
-  mask: url("data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27 fill=%27%23000%27%3e%3cpath d=%27M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414%27/%3e%3c/svg%3e") center/0.5625rem no-repeat;
+  mask: url("data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27 fill=%27%23001d38%27%3e%3cpath d=%27M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414%27/%3e%3c/svg%3e") center/0.5625rem no-repeat;
 }
 
 .invalid-feedback a,
