@@ -133,7 +133,8 @@ blockquote:not([class]) {
 }
 
 // Tables: smaller text, and a background for the header.
-.table {
+.table,
+table:not([class]) {
   font-size: 1rem;
 
   > thead {

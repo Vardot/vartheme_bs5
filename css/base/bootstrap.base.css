@@ -1982,7 +1982,8 @@ progress {
   }
 }
 
-.table {
+.table,
+table:not([class]) {
   --bs-table-color-type: initial;
   --bs-table-bg-type: initial;
   --bs-table-color-state: initial;
@@ -2004,7 +2005,8 @@ progress {
   border-color: var(--bs-table-border-color);
 }
 
-.table > :not(caption) > * > * {
+.table > :not(caption) > * > *,
+table:not([class]) > :not(caption) > * > * {
   padding: 0.5rem 0.5rem;
   color: var(--bs-table-color-state, var(--bs-table-color-type, var(--bs-table-color)));
   border-bottom-width: var(--bs-border-width);
@@ -2012,11 +2014,13 @@ progress {
   box-shadow: inset 0 0 0 9999px var(--bs-table-bg-state, var(--bs-table-bg-type, var(--bs-table-accent-bg)));
 }
 
-.table > tbody {
+.table > tbody,
+table:not([class]) > tbody {
   vertical-align: inherit;
 }
 
-.table > thead {
+.table > thead,
+table:not([class]) > thead {
   vertical-align: bottom;
 }
 
