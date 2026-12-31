@@ -590,14 +590,16 @@ footer.footer .block-system-menu-blocksecondary ul.nav.level-1 {
 
 footer.footer .block-system-menu-blocksecondary > .block__content > ul.nav.level-1 > li.nav-item {
   display: flex;
-  flex: 0 1 16.3125rem;
+  flex: 1 1 auto;
   flex-direction: column;
   min-width: 0;
+  max-width: 16.3125rem;
 }
 
 @media (max-width: 767.98px) {
   footer.footer .block-system-menu-blocksecondary > .block__content > ul.nav.level-1 > li.nav-item {
     flex-basis: 100%;
+    max-width: none;
   }
 }
 
@@ -640,7 +642,7 @@ footer.footer .block-system-menu-blocksecondary a.dropdown-item {
   width: auto;
   padding: 0;
   transition: color 0.15s ease-in-out;
-  white-space: nowrap;
+  white-space: normal;
   text-decoration: none;
   color: var(--bs-body-color);
   background: transparent;
