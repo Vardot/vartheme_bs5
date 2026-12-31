@@ -201,12 +201,13 @@
 {% set media_wrap_classes = ['position-absolute', 'top-0', 'start-0', 'w-100', 'h-100', 'z-0'] %}
 {% set overlay_classes = ['position-absolute', 'top-0', 'start-0', 'w-100', 'h-100', 'bg-dark', 'z-1']|merge(overlay_opacity_classes) %}
 {% set content_wrap_classes = ['position-relative', 'z-2'] %}
-{% set header_classes = ['sdc-section__header', 'mb-4'] %}
-{% set footer_classes = ['sdc-section__footer', 'mt-4'] %}
+{% set header_classes = ['sdc-section__header'] %}
+{% set footer_classes = ['sdc-section__footer'] %}
 
 {# Logic: layout presets mapped to Bootstrap md column widths. #}
 {% set preset_map = {
   '100': [12],
+  '67': [8],
   '50-50': [6, 6],
   '33-33-33': [4, 4, 4],
   '75-25': [9, 3],
@@ -232,7 +233,7 @@
 {% endif %}
 
 {# Logic: row classes, equal-width presets use row-cols utilities. #}
-{% set row_classes = ['row', gutter, vertical_alignment] %}
+{% set row_classes = ['row', gutter, vertical_alignment, cols_key == '67' ? 'justify-content-center' : '']|filter(v => v is not empty) %}
 {% if is_five %}
   {% set row_classes = row_classes|merge(['row-cols-1', 'row-cols-md-5']) %}
 {% elseif is_six %}
