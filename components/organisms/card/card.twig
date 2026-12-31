@@ -97,8 +97,11 @@
 
 {# Logic: merge all card-level classes as arrays. #}
 {% set classes = ['card', 'h-100', 'overflow-hidden'] %}
-{% if card_background|trim %}
-  {% set classes = classes|merge(card_background|split(' ')) %}
+{# A colored background brings the text color that can be read on it. #}
+{% if card_background ends with ' text-white' %}
+  {% set classes = classes|merge(['text-' ~ card_background|replace({' text-white': ''})]) %}
+{% elseif card_background|trim %}
+  {% set classes = classes|merge([card_background]) %}
 {% endif %}
 {% if card_shadow|trim %}
   {% set classes = classes|merge(card_shadow|split(' ')) %}

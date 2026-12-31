@@ -63,8 +63,12 @@
 {% set badge_variant = is_promoted ? 'text-bg-primary' : 'text-bg-secondary' %}
 {% set features_wrapper_class = show_divider ? 'border-top pt-3 mb-4' : 'mb-4' %}
 
+{# Logic: a colored background brings the text color that can be read on it. #}
+{% set is_colored = background_color ends with ' text-white' %}
+{% set background_classes = is_colored ? ['text-' ~ background_color|replace({' text-white': ''})] : [background_color] %}
+{% set opacity_class = is_colored ? 'opacity-100' : 'opacity-75' %}
+
 {# Logic: merge card classes as arrays. #}
-{% set background_classes = background_color|split(' ') %}
 {% set card_classes = [
   'card',
   'h-100',
@@ -82,7 +86,7 @@
 {% set body_attributes = create_attribute().addClass(['card-body', 'd-flex', 'flex-column']) %}
 {% set badge_wrapper_attributes = create_attribute().addClass(['mb-2']) %}
 {% set heading_attributes = create_attribute().addClass(['h5', 'fw-bold', 'mb-1']) %}
-{% set description_attributes = create_attribute().addClass(['mb-3', 'opacity-75']) %}
+{% set description_attributes = create_attribute().addClass(['mb-3', opacity_class]) %}
 {% set price_wrapper_attributes = create_attribute().addClass(['mb-2']) %}
 {% set price_row_attributes = create_attribute().addClass(['d-inline-flex', 'align-items-end', 'gap-2']) %}
 {% set price_heading_attributes = create_attribute().addClass(['display-6', 'fw-semibold', 'mb-0']) %}
@@ -91,8 +95,8 @@
   .setAttribute('data-currency', currency_code)
   .addClass(['d-inline-flex', 'align-items-start', 'gap-1']) %}
 {% set symbol_attributes = create_attribute().addClass(['fs-5']) %}
-{% set period_attributes = create_attribute().addClass(['opacity-75']) %}
-{% set note_attributes = create_attribute().addClass(['small', 'opacity-75', 'mt-1']) %}
+{% set period_attributes = create_attribute().addClass([opacity_class]) %}
+{% set note_attributes = create_attribute().addClass(['small', opacity_class, 'mt-1']) %}
 {% set features_wrapper_attributes = create_attribute().addClass(features_wrapper_class|split(' ')) %}
 {% set features_content_attributes = create_attribute().addClass(['small']) %}
 {% set button_label_value = button_label|default('Get started'|t ~ '') %}
