@@ -107,11 +107,13 @@ blockquote:not([class]) > :last-child {
   margin-bottom: 0;
 }
 
-.table {
+.table,
+table:not([class]) {
   font-size: 1rem;
 }
 
-.table > thead {
+.table > thead,
+table:not([class]) > thead {
   --bs-table-bg: var(--bs-secondary-bg-subtle);
 }
 
