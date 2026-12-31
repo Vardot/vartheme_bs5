@@ -132,9 +132,49 @@ a {
   color: $subtle-text;
 }
 
-// The outline button stays readable (4.5:1) on the light sand cards.
-.bg-secondary-subtle .btn-outline-primary {
+// The states of a button: a new background on hover, and a line around it while
+// it is pressed.
+@mixin button-states($color, $background, $line) {
+  --bs-btn-hover-color: #{$color};
+  --bs-btn-hover-bg: #{$background};
+  --bs-btn-hover-border-color: #{$background};
+  --bs-btn-active-color: #{$color};
+  --bs-btn-active-bg: #{$background};
+  --bs-btn-active-border-color: #{$background};
+
+  &:active {
+    outline: var(--bs-btn-border-width) solid $line;
+    outline-offset: $spacer * 0.25;
+  }
+}
+
+.btn-primary,
+.btn-outline-primary {
+  @include button-states(var(--bs-white), var(--bs-dark), var(--bs-primary));
+}
+
+.btn-secondary,
+.btn-outline-secondary {
+  --bs-btn-color: var(--bs-body-color);
+
+  @include button-states(var(--bs-body-color), var(--bs-secondary-text-emphasis), var(--bs-secondary-border-subtle));
+}
+
+.btn-outline-primary,
+.btn-outline-secondary {
+  --bs-btn-color: var(--bs-emphasis-color);
+  --bs-btn-disabled-color: var(--bs-emphasis-color);
+}
+
+// The link of a card stays readable (4.5:1) on the light sand color.
+.bg-secondary-subtle .btn-link {
   --bs-btn-color: #{shade-color($primary, 10%)};
+}
+
+// On a dark background, its border keeps the hovered button visible.
+:is(.bg-dark, [data-bs-theme="dark"]) :is(.btn-primary, .btn-outline-primary) {
+  --bs-btn-hover-border-color: var(--bs-primary);
+  --bs-btn-active-border-color: var(--bs-primary);
 }
 
 // Auto-adapt foreground colors based on parent background context.
