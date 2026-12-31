@@ -76,7 +76,7 @@
 
 {% set card_body_attributes = create_attribute().addClass([
   'card-body',
-  (padded ? 'p-4' : 'p-0'),
+  (padded ? '' : 'p-0'),
   ((not has_content_slot) and (not padded) ? 'py-4' : ''),
 ]|filter(v => v is not empty)) %}
 

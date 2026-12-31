@@ -1,67 +1,33 @@
 .badge {
-  // -----------------------------
-  // Size: Large
-  // -----------------------------
+  .badge__dot {
+    inline-size: 0.4375rem;
+    block-size: 0.4375rem;
+    padding: 0;
+  }
+
+  .badge__count {
+    --bs-badge-font-size: 0.4375rem;
+    --bs-badge-padding-y: 0.125rem;
+    --bs-badge-padding-x: 0.1875rem;
+  }
+
   &.badge-large {
-    padding-block: 0.3125rem;
-    padding-inline: 0.625rem;
-    font-size: 1rem;
-
-    .badge__dot {
-      inline-size: 0.5rem;
-      block-size: 0.5rem;
-      padding-block: 0;
-      padding-inline: 0;
-    }
+    --bs-badge-font-size: 1rem;
+    --bs-badge-padding-y: 0.5rem;
+    --bs-badge-padding-x: 1rem;
 
     .badge__count {
-      padding-block: 0.0625rem;
-      padding-inline: 0.3125rem;
-      font-size: 0.625rem;
+      --bs-badge-font-size: 0.625rem;
     }
   }
 
-  // -----------------------------
-  // Size: Medium
-  // -----------------------------
-  &.badge-medium {
-    padding-block: 0.3125rem;
-    padding-inline: 0.625rem;
-    font-size: 0.875rem;
-
-    .badge__dot {
-      inline-size: 0.4375rem;
-      block-size: 0.4375rem;
-      padding-block: 0;
-      padding-inline: 0;
-    }
-
-    .badge__count {
-      padding-block: 0.0625rem;
-      padding-inline: 0.1875rem;
-      font-size: 0.4375rem;
-    }
-  }
-
-  // -----------------------------
-  // Size: Small
-  // -----------------------------
   &.badge-small {
-    padding-block: 0.125rem;
-    padding-inline: 0.3125rem;
-    font-size: 0.75rem;
-
-    .badge__dot {
-      inline-size: 0.4375rem;
-      block-size: 0.4375rem;
-      padding-block: 0;
-      padding-inline: 0;
-    }
+    --bs-badge-font-size: 0.625rem;
+    --bs-badge-padding-y: 0.25rem;
+    --bs-badge-padding-x: 0.25rem;
 
     .badge__count {
-      padding-block: 0.0625rem;
-      padding-inline: 0.1875rem;
-      font-size: 0.3125rem;
+      --bs-badge-font-size: 0.3125rem;
     }
   }
 }

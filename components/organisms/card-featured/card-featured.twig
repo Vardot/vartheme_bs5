@@ -160,7 +160,7 @@
    picture when the text beside it is taller. #}
 {% set media_wrap_class_list = [
   'w-100',
-  'align-self-start',
+  (content_vertical_alignment == 'align-items-center' ? 'align-self-center' : 'align-self-start'),
   'position-relative',
   (not card_border ? corner_style : ''),
   (not card_border ? 'overflow-hidden' : ''),
@@ -171,7 +171,7 @@
   'top-0',
   'start-0',
   'z-3',
-  'm-3',
+  'm-2',
   'd-flex',
   'align-items-center',
   'w-25',

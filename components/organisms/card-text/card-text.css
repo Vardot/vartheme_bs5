@@ -1,3 +1,8 @@
+.card-text {
+  --bs-card-spacer-y: 1.5rem;
+  --bs-card-spacer-x: 1.5rem;
+}
+
 .card-text .stretched-link {
   z-index: 99;
 }
@@ -15,6 +20,27 @@
 
 .card-text__icon figure img {
   display: block;
+  width: var(--icon-max-width);
   max-width: 100%;
-  height: auto;
+  height: var(--icon-max-width);
+}
+
+.card-text .card-body > .rich-text:last-child > :last-child {
+  margin-bottom: 0;
+}
+
+.card-text .card-body:has(> .btn-link:last-child, > :last-child > .btn-link) {
+  --bs-card-spacer-y: 2rem;
+  --bs-card-spacer-x: 2rem;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.card-text .card-body:has(> .btn-link:last-child, > :last-child > .btn-link) > :last-child {
+  margin-block-start: auto;
+}
+
+.card-text .card-body:has(> .btn-link:last-child, > :last-child > .btn-link) > .btn-link {
+  align-self: flex-start;
 }
