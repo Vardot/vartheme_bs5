@@ -43,11 +43,11 @@
 {# Logic: background color and resolved content color. A picture with a medium
  # or stronger overlay is dark, so the automatic text color is white there.
  #}
-{% set bg_class = bg_value == 'bg-none' ? '' : bg_value %}
-{% set is_dark_picture = background_image.src is defined
-  and background_image.src is not empty
-  and overlay_opacity_value in ['40%', '60%', '75%'] %}
-{% set auto_content_color = ('text-white' in bg_class or is_dark_picture) ? 'text-white' : 'text-body' %}
+{% set is_colored = bg_value ends with ' text-white' %}
+{% set bg_class = is_colored ? 'text-' ~ bg_value|replace({' text-white': ''}) : (bg_value == 'bg-none' ? '' : bg_value) %}
+{% set has_picture = background_image.src is defined and background_image.src is not empty %}
+{% set is_dark_picture = has_picture and (is_colored or overlay_opacity_value in ['40%', '60%', '75%']) %}
+{% set auto_content_color = is_dark_picture ? 'text-white' : (is_colored ? '' : 'text-body') %}
 {% set resolved_content_color = content_color_value == 'auto' ? auto_content_color : content_color_value %}
 {% set content_text_class = resolved_content_color %}
 
