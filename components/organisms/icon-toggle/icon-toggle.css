@@ -23,6 +23,7 @@
   --icon-toggle-bar-font-size: 0.875rem;
   --icon-toggle-bar-icon-size: 0.875rem;
   --icon-toggle-bar-icon-box: 1rem;
+  --icon-toggle-bar-submit-size: 1.5rem;
   --icon-toggle-bar-subtle-color: rgba(0, 29, 56, 0.7);
   --icon-toggle-header-toggler-size: 1.5rem;
   --icon-toggle-header-icon-gap: 1.5rem;
@@ -117,6 +118,7 @@
 }
 
 .icon-toggle--panel-bar .icon-toggle__panel-inner {
+  position: relative;
   overflow: hidden;
   flex-direction: row;
   align-items: center;
@@ -163,7 +165,7 @@
 
 .icon-toggle--panel-bar .icon-toggle__panel-inner .form-control {
   height: auto;
-  min-height: 0;
+  min-height: 1.5rem;
   padding: 0;
   border: 0;
   border-radius: 0;
@@ -191,11 +193,16 @@
 
 .icon-toggle--panel-bar .icon-toggle__panel-inner .form-actions {
   position: absolute;
-  overflow: hidden;
-  width: 1px;
-  height: 1px;
-  white-space: nowrap;
-  clip-path: inset(50%);
+  inset-inline-start: calc(var(--icon-toggle-bar-padding-inline) + (var(--icon-toggle-bar-icon-box) - var(--icon-toggle-bar-submit-size)) * 0.5);
+}
+
+.icon-toggle--panel-bar .icon-toggle__panel-inner .form-submit {
+  width: var(--icon-toggle-bar-submit-size);
+  height: var(--icon-toggle-bar-submit-size);
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 0;
 }
 
 @media (min-width: 992px) {
