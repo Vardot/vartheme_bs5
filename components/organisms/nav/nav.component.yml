@@ -28,6 +28,11 @@ props:
         - ''
         - fill
         - justify
+    always_open:
+      type: boolean
+      title: Always open
+      default: false
+      description: The sub-lists are always visible, so the titles above them open nothing.
     nav_utility_classes:
       type: array
       title: Utility Classes

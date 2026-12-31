@@ -52,6 +52,7 @@
           .setAttribute('href', item.url|render)
           .addClass(nav_link_classes|merge(['dropdown-toggle']))
           .setAttribute('data-bs-toggle', 'dropdown')
+          .setAttribute('aria-expanded', 'false')
         %}
         <a{{ toggle_attributes }}>{{ item.title }}</a>
         {% if item.below %}

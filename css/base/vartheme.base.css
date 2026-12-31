@@ -603,10 +603,9 @@ footer.footer .block-system-menu-blocksecondary > .block__content > ul.nav.level
   }
 }
 
-footer.footer .block-system-menu-blocksecondary a.nav-link.dropdown-toggle {
+footer.footer .block-system-menu-blocksecondary .nav-link.dropdown-toggle {
   margin-bottom: 1.5rem;
   padding: 0;
-  pointer-events: none;
   color: var(--bs-body-color);
   font-size: 1.25rem;
   font-weight: 700;
@@ -614,12 +613,12 @@ footer.footer .block-system-menu-blocksecondary a.nav-link.dropdown-toggle {
 }
 
 @media (max-width: 767.98px) {
-  footer.footer .block-system-menu-blocksecondary a.nav-link.dropdown-toggle {
+  footer.footer .block-system-menu-blocksecondary .nav-link.dropdown-toggle {
     font-size: 1.125rem;
   }
 }
 
-footer.footer .block-system-menu-blocksecondary a.nav-link.dropdown-toggle::after {
+footer.footer .block-system-menu-blocksecondary .nav-link.dropdown-toggle::after {
   display: none;
 }
 

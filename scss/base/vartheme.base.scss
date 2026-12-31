@@ -648,14 +648,13 @@ footer.footer {
     }
 
     // no dropdown affordance.
-    a.nav-link.dropdown-toggle {
+    .nav-link.dropdown-toggle {
       margin-bottom: 1.5rem;
       padding: 0;
       color: var(--bs-body-color);
       font-weight: 700;
       font-size: 1.25rem;
       line-height: 1.5;
-      pointer-events: none; // heading, not interactive
 
       @include media-breakpoint-down(md) {
         font-size: 1.125rem;
