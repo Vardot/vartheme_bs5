@@ -61,12 +61,23 @@ $breadcrumb-active-color: inherit;
   padding-inline-start: var(--bs-breadcrumb-item-padding-x);
 }
 
-:is([data-bs-theme="dark"], .bg-dark, .text-bg-dark) .breadcrumb {
+:is([data-bs-theme="dark"], .bg-dark, .bg-black, .text-bg-dark) .breadcrumb {
   --bs-breadcrumb-divider-color: var(--bs-secondary-bg-subtle);
 
   color: $light-text;
 
   a:hover {
     color: var(--bs-white);
+  }
+}
+
+// Only plain white can be read on the other colors with white text.
+.text-white:not(.bg-dark, .bg-black) .breadcrumb {
+  --bs-breadcrumb-divider-color: currentColor;
+
+  color: var(--bs-white);
+
+  a:hover {
+    color: inherit;
   }
 }
