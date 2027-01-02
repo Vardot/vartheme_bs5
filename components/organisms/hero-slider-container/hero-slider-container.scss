@@ -135,6 +135,13 @@
 
   .carousel-inner {
     order: 1;
+
+    // The first slide shows until the script marks one as active, so the page
+    // below it does not move.
+    &:not(:has(> .carousel-item.active)) > .carousel-item:first-child {
+      display: block;
+      opacity: 1;
+    }
   }
 
   .hero-slider__nav {

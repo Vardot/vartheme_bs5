@@ -114,6 +114,11 @@
   order: 1;
 }
 
+.hero-slider .carousel-inner:not(:has(> .carousel-item.active)) > .carousel-item:first-child {
+  display: block;
+  opacity: 1;
+}
+
 .hero-slider .hero-slider__nav {
   position: absolute;
   z-index: 5;
