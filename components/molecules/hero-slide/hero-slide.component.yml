@@ -44,7 +44,7 @@ props:
       type: object
       title: Image
       examples:
-        - src: /themes/contrib/vartheme_bs5/components/foundation/images/assets/hero-1.png
+        - src: /themes/contrib/vartheme_bs5/components/foundation/images/assets/hero-1.webp
           alt: Placeholder image
           width: 1600
           height: 700
