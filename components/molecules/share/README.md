@@ -19,7 +19,7 @@ Use this component when you need a sharing UI that can:
 - `share.twig` — component template
 - `share.css` — compiled component styles
 - `share.scss` — component styles source
-- `share.js` — native share / copy-URL behavior
+- `share.js` — native share / copy-URL behavior, and the length of the rail
 - `share.stories.json` — Storybook story configuration
 - `share.stories.twig` — Storybook story templates
 - `README.md` — usage notes and examples
@@ -35,7 +35,7 @@ Use this component when you need a sharing UI that can:
 
 - `alignment`: which side the buttons sit on — `start` or `end` (RTL-aware); defaults to `end`
 - `orientation`: lay the buttons out `horizontal` or `vertical`; defaults to `vertical`
-- `placement`: `inline` keeps the buttons in the content flow; `rail-end` floats them as a sticky column beside the content; defaults to `rail-end`
+- `placement`: `inline` keeps the buttons in the content flow; `rail-end` floats them as a sticky column beside the next component, and stops where it ends; defaults to `rail-end`
 - `mobile_visibility`: `all`, `hide_mobile`, or `mobile_only` (max-width 768px); defaults to `all`
 
 ### Native share

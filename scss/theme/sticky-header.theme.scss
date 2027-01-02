@@ -23,7 +23,7 @@
 // What gets the focus, or is the target of a link, must not end up behind the
 // header. sticky-header.js writes the height.
 :root {
-  scroll-padding-top: calc(var(--drupal-displace-offset-top, 0px) + var(--vartheme-sticky-header-height, 0px) + #{$spacer * 0.5});
+  scroll-padding-top: calc(var(--drupal-displace-offset-top, 0px) + var(--vartheme-sticky-header-height, #{$spacer * 5}) + #{$spacer * 0.5});
 }
 
 // Admin Navigation integration. Bootstrap's $zindex-sticky (1020) sits above the

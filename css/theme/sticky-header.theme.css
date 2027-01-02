@@ -9,7 +9,7 @@
 }
 
 :root {
-  scroll-padding-top: calc(var(--drupal-displace-offset-top, 0px) + var(--vartheme-sticky-header-height, 0px) + 0.5rem);
+  scroll-padding-top: calc(var(--drupal-displace-offset-top, 0px) + var(--vartheme-sticky-header-height, 5rem) + 0.5rem);
 }
 
 .gin--core-navigation .page > header[role="banner"] {

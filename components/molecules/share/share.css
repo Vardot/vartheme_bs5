@@ -253,11 +253,24 @@
 
 @media (min-width: 992px) {
   .webshare--rail-end {
+    float: inline-end;
+    margin-block-end: calc(1rem - var(--webshare-rail-rest, 0rem));
+    margin-inline-start: var(--webshare-rail-gap);
+  }
+
+  .webshare--rail-end::after {
+    display: block;
+    content: "";
+    block-size: var(--webshare-rail-rest, 0);
+  }
+
+  .webshare--rail-end > .webshare__content {
     position: sticky;
     top: var(--webshare-rail-top);
-    float: inline-end;
-    margin-block-end: 1rem;
-    margin-inline-start: var(--webshare-rail-gap);
+  }
+
+  .webshare--rail-end + * .sdc-section__inner > .row {
+    margin-inline: 0;
   }
 }
 

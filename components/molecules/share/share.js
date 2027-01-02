@@ -130,4 +130,28 @@
       });
     },
   };
+
+  /**
+   * Links beside a text go along with it, and stop where it ends.
+   */
+  Drupal.behaviors.webshareRail = {
+    attach(context) {
+      once('webshare-rail', '.webshare--rail-end', context).forEach((rail) => {
+        const text = rail.nextElementSibling || rail.parentElement;
+        const links = rail.firstElementChild;
+        const observer = new ResizeObserver(() => {
+          const rest =
+            text.getBoundingClientRect().bottom -
+            rail.getBoundingClientRect().top -
+            links.offsetHeight;
+          rail.style.setProperty(
+            '--webshare-rail-rest',
+            `${Math.max(0, rest)}px`,
+          );
+        });
+        observer.observe(text);
+        observer.observe(links);
+      });
+    },
+  };
 })(Drupal, once);

@@ -273,11 +273,26 @@
 // ── Rail-end placement (sticky right rail on ≥ lg viewports) ─────
 @include media-breakpoint-up(lg) {
   .webshare--rail-end {
-    position: sticky;
-    top: var(--webshare-rail-top);
     float: inline-end;
     margin-inline-start: var(--webshare-rail-gap);
-    margin-block-end: $spacer;
+    margin-block-end: calc(#{$spacer} - var(--webshare-rail-rest, 0rem));
+
+    // share.js sets how far the links go along with the text.
+    &::after {
+      content: "";
+      display: block;
+      block-size: var(--webshare-rail-rest, 0rem);
+    }
+
+    > .webshare__content {
+      position: sticky;
+      top: var(--webshare-rail-top);
+    }
+
+    // Without this, Safari sets the text below the links.
+    + * .sdc-section__inner > .row {
+      margin-inline: 0;
+    }
   }
 }
 

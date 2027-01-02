@@ -13,6 +13,7 @@
  *
  * Available attributes:
  * - attributes: HTML attributes for the <nav> wrapper element.
+ * - content_attributes: HTML attributes for the title and the links.
  * - heading_attributes: HTML attributes for the title heading element.
  * - list_attributes: HTML attributes for the <ul> list element.
  * - native_item_attributes: HTML attributes for the native share <li>.
@@ -62,8 +63,6 @@
   'webshare--' ~ placement,
   'webshare--align-' ~ alignment,
 ] %}
-{# Beside a text, the links stay above its section. #}
-{% set classes = classes|merge(placement == 'rail-end' ? ['z-3'] : []) %}
 {% set mobile_visibility_map = {
   'hide_mobile': 'webshare--hide-mobile',
   'mobile_only': 'webshare--mobile-only',
@@ -115,6 +114,11 @@
   .setAttribute('data-webshare-text', share_text)
 %}
 
+{# Beside a text, the links stay above its section. #}
+{% set content_attributes = create_attribute()
+  .addClass(['webshare__content']|merge(placement == 'rail-end' ? ['z-3'] : []))
+%}
+
 {% set heading_attributes = create_attribute()
   .setAttribute('id', heading_id)
   .addClass('webshare__heading')
@@ -130,91 +134,93 @@
 
 {# Print the HTML. #}
 <nav{{ attributes }}>
-  {% if _show_heading %}
-    <h{{ heading_level }}{{ heading_attributes }}>{{ heading }}</h{{ heading_level }}>
-  {% endif %}
-  <ul{{ list_attributes }}>
-    {% if native_share %}
-      {% set native_item_attributes = create_attribute()
-        .addClass(['webshare__item', 'webshare__item--native'])
-        .setAttribute('data-webshare-native', true)
-      %}
-      {% set native_button_attributes = create_attribute()
-        .setAttribute('type', 'button')
-        .addClass('webshare__native-button')
-        .setAttribute('aria-label', native_label|default('Share this page'|t))
-      %}
-      <li{{ native_item_attributes }}>
-        <button{{ native_button_attributes }}>
-          {% if native_icon_html %}
-            {% set native_icon_span_attributes = create_attribute()
-              .addClass('webshare__native-icon')
-              .setAttribute('aria-hidden', 'true')
-            %}
-            <span{{ native_icon_span_attributes }}>{{ native_icon_html|raw }}</span>
-          {% else %}
-            {% set native_icon_attributes = create_attribute()
-              .addClass(['bi', 'bi-share-fill', 'webshare__native-icon'])
-              .setAttribute('aria-hidden', 'true')
-            %}
-            <i{{ native_icon_attributes }}></i>
-          {% endif %}
-          {% set native_hidden_label_attributes = create_attribute().addClass('visually-hidden') %}
-          <span{{ native_hidden_label_attributes }}>{{ native_label|default('Share'|t) }}</span>
-        </button>
-      </li>
+  <div{{ content_attributes }}>
+    {% if _show_heading %}
+      <h{{ heading_level }}{{ heading_attributes }}>{{ heading }}</h{{ heading_level }}>
     {% endif %}
-    {% for platform in platforms|default([]) %}
-      {% set bi_class = bi_icons[platform.key]|default('bi-share') %}
-      {% set platform_item_attributes = create_attribute()
-        .addClass(['webshare__item', 'webshare__item--' ~ platform.key])
-      %}
-      <li{{ platform_item_attributes }}>
-        {% if platform.is_copy %}
-          {% set copy_button_attributes = create_attribute()
-            .setAttribute('type', 'button')
-            .addClass('webshare-copy-url')
-            .setAttribute('data-url', url)
-            .setAttribute('data-clipboard', url)
-            .setAttribute('aria-label', platform.title|default('Copy URL'|t))
-          %}
-          <button{{ copy_button_attributes }}>
-            {% if platform.icon_html %}
-              {% set platform_icon_span_attributes = create_attribute().setAttribute('aria-hidden', 'true') %}
-              <span{{ platform_icon_span_attributes }}>{{ platform.icon_html|raw }}</span>
-            {% else %}
-              {% set platform_icon_attributes = create_attribute()
-                .addClass(['bi', bi_class])
+    <ul{{ list_attributes }}>
+      {% if native_share %}
+        {% set native_item_attributes = create_attribute()
+          .addClass(['webshare__item', 'webshare__item--native'])
+          .setAttribute('data-webshare-native', true)
+        %}
+        {% set native_button_attributes = create_attribute()
+          .setAttribute('type', 'button')
+          .addClass('webshare__native-button')
+          .setAttribute('aria-label', native_label|default('Share this page'|t))
+        %}
+        <li{{ native_item_attributes }}>
+          <button{{ native_button_attributes }}>
+            {% if native_icon_html %}
+              {% set native_icon_span_attributes = create_attribute()
+                .addClass('webshare__native-icon')
                 .setAttribute('aria-hidden', 'true')
               %}
-              <i{{ platform_icon_attributes }}></i>
+              <span{{ native_icon_span_attributes }}>{{ native_icon_html|raw }}</span>
+            {% else %}
+              {% set native_icon_attributes = create_attribute()
+                .addClass(['bi', 'bi-share-fill', 'webshare__native-icon'])
+                .setAttribute('aria-hidden', 'true')
+              %}
+              <i{{ native_icon_attributes }}></i>
             {% endif %}
-            {% set platform_hidden_label_attributes = create_attribute().addClass('visually-hidden') %}
-            <span{{ platform_hidden_label_attributes }}>{{ platform.title|default('Copy URL'|t) }}</span>
+            {% set native_hidden_label_attributes = create_attribute().addClass('visually-hidden') %}
+            <span{{ native_hidden_label_attributes }}>{{ native_label|default('Share'|t) }}</span>
           </button>
-        {% else %}
-          {% set platform_link_attributes = create_attribute()
-            .setAttribute('href', platform.url)
-            .setAttribute('target', '_blank')
-            .setAttribute('rel', 'noopener noreferrer')
-            .setAttribute('aria-label', platform.title ~ ' ' ~ '(opens in a new tab)'|t)
-          %}
-          <a{{ platform_link_attributes }}>
-            {% if platform.icon_html %}
-              {% set platform_icon_span_attributes = create_attribute().setAttribute('aria-hidden', 'true') %}
-              <span{{ platform_icon_span_attributes }}>{{ platform.icon_html|raw }}</span>
-            {% else %}
-              {% set platform_icon_attributes = create_attribute()
-                .addClass(['bi', bi_class])
-                .setAttribute('aria-hidden', 'true')
-              %}
-              <i{{ platform_icon_attributes }}></i>
-            {% endif %}
-            {% set platform_hidden_label_attributes = create_attribute().addClass('visually-hidden') %}
-            <span{{ platform_hidden_label_attributes }}>{{ platform.title }} {{ '(opens in a new tab)'|t }}</span>
-          </a>
-        {% endif %}
-      </li>
-    {% endfor %}
-  </ul>
+        </li>
+      {% endif %}
+      {% for platform in platforms|default([]) %}
+        {% set bi_class = bi_icons[platform.key]|default('bi-share') %}
+        {% set platform_item_attributes = create_attribute()
+          .addClass(['webshare__item', 'webshare__item--' ~ platform.key])
+        %}
+        <li{{ platform_item_attributes }}>
+          {% if platform.is_copy %}
+            {% set copy_button_attributes = create_attribute()
+              .setAttribute('type', 'button')
+              .addClass('webshare-copy-url')
+              .setAttribute('data-url', url)
+              .setAttribute('data-clipboard', url)
+              .setAttribute('aria-label', platform.title|default('Copy URL'|t))
+            %}
+            <button{{ copy_button_attributes }}>
+              {% if platform.icon_html %}
+                {% set platform_icon_span_attributes = create_attribute().setAttribute('aria-hidden', 'true') %}
+                <span{{ platform_icon_span_attributes }}>{{ platform.icon_html|raw }}</span>
+              {% else %}
+                {% set platform_icon_attributes = create_attribute()
+                  .addClass(['bi', bi_class])
+                  .setAttribute('aria-hidden', 'true')
+                %}
+                <i{{ platform_icon_attributes }}></i>
+              {% endif %}
+              {% set platform_hidden_label_attributes = create_attribute().addClass('visually-hidden') %}
+              <span{{ platform_hidden_label_attributes }}>{{ platform.title|default('Copy URL'|t) }}</span>
+            </button>
+          {% else %}
+            {% set platform_link_attributes = create_attribute()
+              .setAttribute('href', platform.url)
+              .setAttribute('target', '_blank')
+              .setAttribute('rel', 'noopener noreferrer')
+              .setAttribute('aria-label', platform.title ~ ' ' ~ '(opens in a new tab)'|t)
+            %}
+            <a{{ platform_link_attributes }}>
+              {% if platform.icon_html %}
+                {% set platform_icon_span_attributes = create_attribute().setAttribute('aria-hidden', 'true') %}
+                <span{{ platform_icon_span_attributes }}>{{ platform.icon_html|raw }}</span>
+              {% else %}
+                {% set platform_icon_attributes = create_attribute()
+                  .addClass(['bi', bi_class])
+                  .setAttribute('aria-hidden', 'true')
+                %}
+                <i{{ platform_icon_attributes }}></i>
+              {% endif %}
+              {% set platform_hidden_label_attributes = create_attribute().addClass('visually-hidden') %}
+              <span{{ platform_hidden_label_attributes }}>{{ platform.title }} {{ '(opens in a new tab)'|t }}</span>
+            </a>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
 </nav>
