@@ -50,6 +50,7 @@ Varbase Starter content. A rename there is a suite change here.
 | `01-06-short-pager.feature` | The short pager of a listing (Views "Mini pager") |
 | `01-07-page-loading.feature` | The files of the home page |
 | `01-08-share-links.feature` | The share links beside the text of a blog post |
+| `01-09-search-page.feature` | The filters of the search page |
 
 ## What the scenarios cannot say themselves
 

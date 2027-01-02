@@ -17,9 +17,16 @@
   background-color: unset !important;
 }
 
-// A long word or address goes on in the next line.
+// A long word or address goes on in the next line. From md a title keeps its
+// words, also in a narrow column.
 body {
   overflow-wrap: break-word;
+}
+
+@include media-breakpoint-up(md) {
+  :is(h1, h2, h3, h4, h5, h6):not(.card *) {
+    overflow-wrap: normal;
+  }
 }
 
 // Texts are smaller on phones.
@@ -961,6 +968,14 @@ footer.footer {
     .form-actions .btn {
       width: auto;
     }
+  }
+}
+
+// Search rail: without filters below, a heading and the line after it stay hidden.
+div:has(> .block-views-exposed-filter-blocksearch-date-block) > h2:not(:has(+ .block)) {
+  &,
+  & + * {
+    display: none;
   }
 }
 

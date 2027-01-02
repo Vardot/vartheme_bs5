@@ -32,6 +32,11 @@
     }
   }
 
+  // On paper, without its picture, the banner is as high as its text.
+  @media print {
+    min-height: 0;
+  }
+
   // A wider band than the content. Its text stays on the line of the page.
   @include media-breakpoint-up(xl) {
     margin-inline: -#{$spacer * 2.5};

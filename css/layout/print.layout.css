@@ -3,12 +3,21 @@
     content: none !important;
   }
 
-  *,
-  *:before,
-  *:after {
+  :root:root body *,
+  :root:root body *:before,
+  :root:root body *:after {
     color: #000 !important;
     background: transparent !important;
     box-shadow: none !important;
     text-shadow: none !important;
+  }
+
+  :root:root body :is(.badge, .card-img-overlay > .card-body) {
+    background: #fff !important;
+    print-color-adjust: exact;
+  }
+
+  .card.h-100 {
+    height: auto !important;
   }
 }

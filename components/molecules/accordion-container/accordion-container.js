@@ -29,6 +29,17 @@
               if (!target) {
                 return;
               }
+              // Items in the slot are rendered without their container. They
+              // learn here that opening one closes the others.
+              const container = target.closest('.accordion');
+              if (
+                container?.hasAttribute('data-accordion-single') &&
+                target.matches(
+                  '.accordion-item:not(.collapse) > .accordion-collapse:not([data-bs-parent])',
+                )
+              ) {
+                target.setAttribute('data-bs-parent', `#${container.id}`);
+              }
               try {
                 // Create instance if not already present. Prevent auto-toggle on attach.
                 Collapse.getOrCreateInstance(target, { toggle: false });

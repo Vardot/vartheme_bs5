@@ -66,6 +66,9 @@
 
 {# Logic: build attributes. #}
 {% set attributes = attributes.setAttribute('id', accordion_id).addClass(container_classes) %}
+{% if not always_open %}
+  {% set attributes = attributes.setAttribute('data-accordion-single', true) %}
+{% endif %}
 
 {% set demo_1_item_attributes = create_attribute({
   'class': ['accordion-item'],

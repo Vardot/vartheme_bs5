@@ -228,6 +228,13 @@
     }
   }
 
+  // On paper, without its picture, a slide is as high as its text.
+  @media print {
+    [data-hero-layout='overlay'] .hero-slider__item {
+      min-height: 0 !important;
+    }
+  }
+
   // Without a script no slide would show, and no button would work.
   @media (scripting: none) {
     @include hero-slider-all-slides;

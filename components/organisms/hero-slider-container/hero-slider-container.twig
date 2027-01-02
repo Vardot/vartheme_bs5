@@ -147,7 +147,7 @@
 {% endif %}
 
 {% set carousel_inner_attributes = create_attribute({class: ['carousel-inner']}) %}
-{% set nav_attributes = create_attribute({class: ['hero-slider__nav'], 'aria-hidden': 'false'}) %}
+{% set nav_attributes = create_attribute({class: ['hero-slider__nav', 'd-print-none'], 'aria-hidden': 'false'}) %}
 {% set content_container_attributes = create_attribute({class: [content_container_class]}) %}
 {% set nav_row_attributes = create_attribute({class: ['row']}) %}
 {% set nav_col_attributes = create_attribute({class: nav_col_class|split(' '), 'data-hero-nav-col': true}) %}

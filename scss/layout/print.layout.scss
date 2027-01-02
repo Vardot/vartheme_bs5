@@ -6,10 +6,24 @@
     content: none !important;
   }
 
-  *, *:before, *:after {
+  // Stronger than the colors of Bootstrap and of the brand kit.
+  :root:root body *,
+  :root:root body *:before,
+  :root:root body *:after {
     color: #000 !important;
     background: transparent !important;
     box-shadow: none !important;
     text-shadow: none !important;
+  }
+
+  // Texts over a picture.
+  :root:root body :is(.badge, .card-img-overlay > .card-body) {
+    background: $white !important;
+    print-color-adjust: exact;
+  }
+
+  // A card that goes on to the next page keeps its last line.
+  .card.h-100 {
+    height: auto !important;
   }
 }

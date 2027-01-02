@@ -120,7 +120,7 @@
 {% set attributes = attributes.addClass(section_classes) %}
 
 {% set background_media_attributes = create_attribute({
-  class: ['hero-cta__media', 'position-absolute', 'top-0', 'start-0', 'w-100', 'h-100'],
+  class: ['hero-cta__media', 'position-absolute', 'top-0', 'start-0', 'w-100', 'h-100', 'd-print-none'],
 }).setAttribute('aria-hidden', 'true') %}
 {% set overlay_attributes = create_attribute({
   class: ['position-absolute', 'top-0', 'start-0', 'w-100', 'h-100', overlay_class]|filter(v => v is not empty),

@@ -45,7 +45,7 @@ Use this component when you need a sharing UI that can:
 ### Implementation props (auto-populated at render time)
 
 - `url`: explicit URL to share; leave empty to use the current page URL; defaults to `''`
-- `share_title`: title forwarded to the Web Share API payload; defaults to `''`
+- `share_title`: title of the page for the share links and the Web Share API payload; defaults to `''`
 - `share_text`: text forwarded to the Web Share API payload; defaults to `''`
 
 ## Mobile visibility

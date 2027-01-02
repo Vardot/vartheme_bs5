@@ -368,7 +368,7 @@
       {% if resolved_media_position == 'overlay' or resolved_media_position == 'none' %}
         {% if has_media %}
           {{ include('vartheme_bs5:image', {
-            attributes: create_attribute({class: ['position-absolute', 'top-0', 'bottom-0', 'start-0']}),
+            attributes: create_attribute({class: ['position-absolute', 'top-0', 'bottom-0', 'start-0', 'd-print-none']}),
             media: { src: src_final, alt: alt_final },
             fit: 'object-fit-' ~ img_fit,
             width: 'w-100',

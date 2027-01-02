@@ -37,6 +37,8 @@
 {% endif %}
 
 {% set body_classes = ['card-body', 'p-4', 'p-lg-5', align_value] %}
+{# The text starts below the quote mark, also on phones. #}
+{% set body_classes = body_classes|merge(show_icon ? ['pt-5'] : []) %}
 {% set blockquote_classes = ['mb-0'] %}
 {% set quote_text_classes = ['lead', 'mb-4'] %}
 {% set footer_classes = ['d-flex', 'align-items-center', 'gap-3', align_value == 'text-center' ? 'justify-content-center' : 'justify-content-start'] %}

@@ -314,7 +314,7 @@ function vartheme_bs5_form_alter(&$form, $form_state, $form_id) {
       $form['type']['#options']['All'] = t('Select type');
     }
     if (isset($form['industry']['#options']['All'])) {
-      $form['industry']['#options']['All'] = t('Select industry');
+      $form['industry']['#options']['All'] = t('Select tag');
     }
     $form['#attached']['library'][] = 'vartheme_bs5/filter-reset';
   }

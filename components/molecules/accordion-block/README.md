@@ -104,9 +104,9 @@ Use this component when you need a reusable accordion item that can:
 
 ## Notes
 
-- An item in the slot of an Accordion container is rendered before the container and does not receive its values: set `parent_id`, `always_open` and `color` on the item.
+- An item in the slot of an Accordion container is rendered before the container and does not receive its values: set `always_open` and `color` on the item. `parent_id` is optional, the container binds its items.
 - When `item_id` is empty, a unique ID is generated so the `heading-*` / `collapse-*` IDs stay unique on the page.
-- `data-bs-parent` is only added when a parent ID is resolved and the item is not in always-open mode.
+- An item in always-open mode gets no `data-bs-parent`, and stays open when another one opens.
 - In the Canvas / SDC component preview, items are forced open so their body content is visible while editing.
 - When `accordion_content` is empty, a placeholder body is rendered via the `vartheme_bs5:text` component.
 - Boolean props (`open_by_default`, `always_open`) are validated by SDC and arrive as real booleans.

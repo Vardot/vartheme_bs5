@@ -9,6 +9,12 @@ body {
   overflow-wrap: break-word;
 }
 
+@media (min-width: 768px) {
+  :is(h1, h2, h3, h4, h5, h6):not(.card *) {
+    overflow-wrap: normal;
+  }
+}
+
 @media (max-width: 767.98px) {
   :root {
     --bs-body-font-size: 1rem;
@@ -945,6 +951,11 @@ footer.footer hr {
   #views-exposed-form-search-results-block .form-actions .btn {
     width: auto;
   }
+}
+
+div:has(> .block-views-exposed-filter-blocksearch-date-block) > h2:not(:has(+ .block)),
+div:has(> .block-views-exposed-filter-blocksearch-date-block) > h2:not(:has(+ .block)) + * {
+  display: none;
 }
 
 .block-views[class*="search-date-block"] .fieldgroup.card {

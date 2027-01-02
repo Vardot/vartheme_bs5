@@ -212,6 +212,12 @@
   }
 }
 
+@media print {
+  .hero-slider [data-hero-layout="overlay"] .hero-slider__item {
+    min-height: 0 !important;
+  }
+}
+
 @media (scripting: none) {
   .hero-slider .carousel-item {
     display: block;

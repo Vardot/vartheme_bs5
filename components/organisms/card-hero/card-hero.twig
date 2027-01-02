@@ -201,10 +201,10 @@
   {% set bottom_media_wrapper_classes = bottom_media_wrapper_classes|merge(['mt-3', 'rounded-3']) %}
 {% endif %}
 
-{% set overlay_background_media_classes = ['card-img', 'position-absolute', 'top-0', 'start-0', 'w-100', 'h-100', 'z-0'] %}
+{% set overlay_background_media_classes = ['card-img', 'position-absolute', 'top-0', 'start-0', 'w-100', 'h-100', 'z-0', 'd-print-none'] %}
 {% set overlay_media_wrapper_classes = ['card-img', 'w-100', 'h-100'] %}
 {% set overlay_empty_slot_classes = ['position-absolute', 'top-0', 'start-0', 'w-100'] %}
-{% set overlay_layer_classes = ['position-absolute', 'top-0', 'start-0', 'w-100', 'h-100'] %}
+{% set overlay_layer_classes = ['position-absolute', 'top-0', 'start-0', 'w-100', 'h-100', 'd-print-none'] %}
 {% set overlay_color_layer_classes = overlay_layer_classes|merge([overlay_bg, overlay_opacity, 'z-0']) %}
 
 {% set title_classes = ['card-title', 'mb-3'] %}

@@ -24,6 +24,12 @@
   }
 }
 
+@media print {
+  .media-banner {
+    min-height: 0;
+  }
+}
+
 @media (min-width: 1200px) {
   .media-banner {
     margin-inline: -2.5rem;
